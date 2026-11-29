@@ -6,17 +6,24 @@
   "scripts": {
     "dev": "next dev --port 3000",
     "build": "next build",
-    "start": "next start --port 3000",
-    "typecheck": "next typegen && tsc --noEmit"
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "i18n:check": "node scripts/i18n-check.js",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@imgalchemy/formats": "workspace:*",
+    "lucide-react": "1.84.0",
     "next": "16.4.6",
+    "next-intl": "4.16.2",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@imgalchemy/config": "workspace:*",
+    "@playwright/test": "1.63.0",
     "@tailwindcss/postcss": "4.3.5",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",

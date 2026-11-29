@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "title": "ImgAlchemy — Kostenloser, privater Bildkonverter",
+    "description": "Wandle jedes Bild in jedes Format um: HEIC, WebP, AVIF, PNG, JPG und mehr. Kostenlos, ohne Anmeldung, und deine Dateien bleiben auf deinem Gerät."
+  },
+  "a11y": {
+    "skipToContent": "Zum Inhalt springen"
+  },
+  "header": {
+    "home": "ImgAlchemy Startseite",
+    "nav": {
+      "label": "Hauptmenü",
+      "tools": "Werkzeuge",
+      "converter": "Bildkonverter",
+      "formats": "Formate"
+    }
+  },
+  "language": {
+    "label": "Sprache: {language}. Sprache ändern",
+    "suggestion": {
+      "showing": "Angezeigt auf {language}",
+      "switchBack": "Zurück zu {language}",
+      "dismiss": "Schließen"
+    }
+  },
+  "theme": {
+    "toDark": "Zum dunklen Design wechseln",
+    "toLight": "Zum hellen Design wechseln"
+  },
+  "footer": {
+    "tagline": "ImgAlchemy · Jedes Bild in jedes Format. Privat, sofort, kostenlos.",
+    "github": "Quellcode auf GitHub"
+  },
+  "home": {
+    "hero": {
+      "title": "Wandle jedes Bild in jedes Format um",
+      "subtitle": "HEIC, WebP, AVIF, PNG, JPG und mehr. Deine Dateien verlassen nie dein Gerät.",
+      "free": "Kostenlos · Ohne Anmeldung · Ohne Werbung"
+    },
+    "comingSoon": "Der Konverter kommt bald und unterstützt {count, plural, one {# Format} other {# Formate}}."
+  },
+  "formats": {
+    "title": "Unterstützte Formate",
+    "intro": "Alle Formate, die ImgAlchemy lesen und schreiben kann. Die meisten Umwandlungen laufen auf deinem Gerät; einige wenige brauchen unseren sicheren Server, der deine Dateien innerhalb von 1 Stunde löscht.",
+    "format": "Format",
+    "extensions": "Dateiendungen",
+    "read": "Lesen",
+    "write": "Schreiben",
+    "local": "Auf deinem Gerät",
+    "cloud": "Sichere Cloud",
+    "none": "—"
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "text": "Diese Seite existiert nicht oder wurde verschoben.",
+    "back": "Zurück zum Konverter"
+  }
+}

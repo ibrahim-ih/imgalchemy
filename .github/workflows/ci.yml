@@ -47,6 +47,9 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
+      - name: Translations
+        run: pnpm i18n:check
+
       - name: Unit tests (with coverage thresholds)
         run: pnpm test:coverage
 
@@ -54,3 +57,19 @@ jobs:
         run: pnpm build
         env:
           NEXT_TELEMETRY_DISABLED: '1'
+
+      - name: Install Playwright browser
+        run: pnpm --filter @imgalchemy/web exec playwright install --with-deps chromium
+
+      - name: E2E tests
+        run: pnpm test:e2e
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: apps/web/test-results/
+          retention-days: 7
