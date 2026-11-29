@@ -1,15 +1,19 @@
 ## What
+
 <!-- short description -->
 
 ## Why
+
 Closes #
 
 ## How to test
+
 1.
 
 ## Screenshots (UI changes)
 
 ## Checklist
+
 - [ ] Lint, typecheck, tests pass
 - [ ] Tested on Chrome, Firefox, Safari (+ mobile if UI)
 - [ ] Keyboard accessible, no console errors

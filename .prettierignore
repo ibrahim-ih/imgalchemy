@@ -1,0 +1,5 @@
+pnpm-lock.yaml
+PROJECT_PROMPT.md
+.next/
+dist/
+coverage/
