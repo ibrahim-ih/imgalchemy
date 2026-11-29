@@ -2,7 +2,7 @@
 
 _Turn any image into any format. Private, instant, free._
 
-> Work in progress — roadmap step 1 of the v1.0.0 MVP. The full specification lives in [`PROJECT_PROMPT.md`](./PROJECT_PROMPT.md).
+> Work in progress — roadmap step 2 of the v1.0.0 MVP. The full specification lives in [`PROJECT_PROMPT.md`](./PROJECT_PROMPT.md).
 
 ## For developers
 
@@ -40,7 +40,7 @@ apps/
   web/        Next.js app
   api/        Fastify API (src/app.ts builds the app, src/server.ts listens)
 packages/
-  formats/    format registry types (registry + route() in step 2)
+  formats/    format registry, route() (local vs cloud) and detect() (magic bytes)
   types/      shared API types and error codes
   config/     tsconfig, ESLint and Prettier presets
 ```

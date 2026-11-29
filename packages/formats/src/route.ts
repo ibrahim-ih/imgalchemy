@@ -1,0 +1,67 @@
+import { FORMATS } from './registry.ts';
+import type { ConvertOptions, Engine, FormatId } from './types.ts';
+
+const isLocal = (e: Engine) => e !== 'server';
+
+/** Output options the browser's native encoders can't honour: they need our wasm encoders. */
+function needsWasmEncoder(to: FormatId, opts: ConvertOptions): boolean {
+  switch (to) {
+    case 'jpg':
+      return opts.progressive === true; // MozJPEG
+    case 'png':
+      return opts.optimize === true || opts.palette === true; // OxiPNG / quantization
+    case 'webp':
+      return opts.lossless === true;
+    default:
+      return false;
+  }
+}
+
+/** Output options only the server can honour. */
+function needsServer(from: FormatId, to: FormatId, opts: ConvertOptions): boolean {
+  if (to === 'avif' && Number(opts.bitDepth) === 10) return true;
+  if (keepsAnimation(from, to, opts)) {
+    // Only GIF has an animated encoder in the browser (gifsicle), fed by our wasm GIF decoder.
+    return !(from === 'gif' && to === 'gif');
+  }
+  return false;
+}
+
+/** True when the input is animated and the output can keep the animation. */
+export function keepsAnimation(from: FormatId, to: FormatId, opts: ConvertOptions): boolean {
+  return (
+    opts.animated === true && FORMATS[from].features.animation && FORMATS[to].features.animation
+  );
+}
+
+function canServer(from: FormatId, to: FormatId): boolean {
+  return FORMATS[from].decode.includes('server') && FORMATS[to].encode.includes('server');
+}
+
+/**
+ * Picks the engine for converting `from` to `to` with these options (PROJECT_PROMPT.md 8.1).
+ * Local engines are preferred: `native` when the browser's own codecs can do both ends,
+ * `wasm` when the pipeline needs our worker codecs, `server` only when the device can't.
+ * Returns null if the pair is impossible.
+ *
+ * This is the static answer from the registry. The web app's engine router also checks
+ * what the current browser supports (e.g. native AVIF decoding) and falls back from there.
+ */
+export function route(from: FormatId, to: FormatId, opts: ConvertOptions = {}): Engine | null {
+  const src = FORMATS[from];
+  const dst = FORMATS[to];
+  if (src.decode.length === 0 || dst.encode.length === 0) return null;
+
+  // Every animated format is decoded and encoded by the server, so this only returns null for
+  // options the server can't honour for this input (e.g. SVG to 10-bit AVIF).
+  if (needsServer(from, to, opts)) return canServer(from, to) ? 'server' : null;
+
+  const decodesLocally = src.decode.some(isLocal);
+  const encodesLocally = dst.encode.some(isLocal);
+  if (decodesLocally && encodesLocally) {
+    const nativeBothEnds = src.decode.includes('native') && dst.encode.includes('native');
+    return nativeBothEnds && !needsWasmEncoder(to, opts) ? 'native' : 'wasm';
+  }
+
+  return canServer(from, to) ? 'server' : null;
+}
