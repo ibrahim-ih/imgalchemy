@@ -36,8 +36,7 @@
       "title": "Convierte cualquier imagen a cualquier formato",
       "subtitle": "HEIC, WebP, AVIF, PNG, JPG y más. Tus archivos nunca salen de tu dispositivo.",
       "free": "Gratis · Sin registro · Sin anuncios"
-    },
-    "comingSoon": "El conversor llegará pronto, con {count, plural, one {# formato compatible} other {# formatos compatibles}}."
+    }
   },
   "formats": {
     "title": "Formatos compatibles",
@@ -54,5 +53,35 @@
     "title": "Página no encontrada",
     "text": "Esta página no existe o se ha movido.",
     "back": "Volver al conversor"
+  },
+  "dropzone": {
+    "title": "Suelta tus imágenes aquí",
+    "dropping": "Suelta para añadir tus imágenes",
+    "or": "o",
+    "choose": "Elegir imágenes",
+    "chooseFolder": "Elegir una carpeta",
+    "paste": "También puedes pegar una imagen con {shortcut}.",
+    "privacy": "Tus archivos nunca salen de tu dispositivo",
+    "accepted": "Formatos aceptados: {formats}"
+  },
+  "queue": {
+    "title": "{count, plural, one {# archivo} other {# archivos}}",
+    "clear": "Borrar todo",
+    "added": "{count, plural, one {# archivo añadido} other {# archivos añadidos}}",
+    "manyFiles": "Son muchos archivos ({count}). La conversión tardará un poco y puedes seguir usando la página."
+  },
+  "card": {
+    "remove": "Quitar {name}",
+    "detectedAs": "Detectado como {format}",
+    "large": "Archivo grande: la conversión puede ser lenta en este dispositivo."
+  },
+  "rejected": {
+    "title": "{count, plural, one {No se pudo añadir # archivo} other {No se pudieron añadir # archivos}}",
+    "unsupported": "formato de imagen no compatible",
+    "empty": "archivo vacío",
+    "unreadable": "no se pudo leer",
+    "more": "{count, plural, one {y # más} other {y # más}}",
+    "supported": "Formatos compatibles: {formats}.",
+    "dismiss": "Cerrar"
   }
 }

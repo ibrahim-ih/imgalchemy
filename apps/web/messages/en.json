@@ -36,8 +36,7 @@
       "title": "Turn any image into any format",
       "subtitle": "Convert HEIC, WebP, AVIF, PNG, JPG and more. Your files never leave your device.",
       "free": "Free · No sign-up · No ads"
-    },
-    "comingSoon": "The converter is on its way. {count, plural, one {# format} other {# formats}} will be supported."
+    }
   },
   "formats": {
     "title": "Supported formats",
@@ -54,5 +53,35 @@
     "title": "Page not found",
     "text": "This page doesn't exist or has moved.",
     "back": "Back to the converter"
+  },
+  "dropzone": {
+    "title": "Drop your images here",
+    "dropping": "Drop to add your images",
+    "or": "or",
+    "choose": "Choose images",
+    "chooseFolder": "Choose a folder",
+    "paste": "You can also paste an image with {shortcut}.",
+    "privacy": "Your files never leave your device",
+    "accepted": "Accepted: {formats}"
+  },
+  "queue": {
+    "title": "{count, plural, one {# file} other {# files}}",
+    "clear": "Clear all",
+    "added": "{count, plural, one {# file added} other {# files added}}",
+    "manyFiles": "That's a lot of files ({count}). Conversion will take a while, and you can keep using the page."
+  },
+  "card": {
+    "remove": "Remove {name}",
+    "detectedAs": "Detected as {format}",
+    "large": "Large file: conversion may be slow on this device."
+  },
+  "rejected": {
+    "title": "{count, plural, one {# file couldn't be added} other {# files couldn't be added}}",
+    "unsupported": "not an image format we support",
+    "empty": "empty file",
+    "unreadable": "couldn't be read",
+    "more": "{count, plural, one {and # more} other {and # more}}",
+    "supported": "Supported formats: {formats}.",
+    "dismiss": "Dismiss"
   }
 }
