@@ -1,10 +1,28 @@
 @import 'tailwindcss';
 
+/* Dark mode follows the `dark` class set by THEME_INIT_SCRIPT / ThemeToggle. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-accent: #6d28d9;
   --color-accent-light: #a855f7;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --radius-card: 12px;
+  --radius-input: 8px;
 }
 
-:root {
-  color-scheme: light dark;
+:lang(ar) {
+  --font-sans: var(--font-noto-arabic), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Format chip colors come from the registry as inline CSS variables. */
+.format-chip {
+  background-color: color-mix(in srgb, var(--chip) 14%, transparent);
+  color: color-mix(in srgb, var(--chip) 50%, black);
+}
+
+.dark .format-chip {
+  background-color: color-mix(in srgb, var(--chip) 22%, transparent);
+  color: color-mix(in srgb, var(--chip) 60%, white);
 }
