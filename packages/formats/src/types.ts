@@ -1,4 +1,4 @@
-/** Format registry types (PROJECT_PROMPT.md section 8.1). The registry itself and `route()` land in roadmap step 2. */
+/** Format registry types (PROJECT_PROMPT.md section 8.1). */
 
 export const FORMAT_IDS = [
   'jpg',
@@ -20,7 +20,21 @@ export const FORMAT_IDS = [
 
 export type FormatId = (typeof FORMAT_IDS)[number];
 
+/**
+ * - `native`: the browser's own codecs (`createImageBitmap`, `OffscreenCanvas.convertToBlob`)
+ * - `wasm`: our WebAssembly codecs in a Web Worker (still 100 % on the device)
+ * - `server`: our cloud API
+ */
 export type Engine = 'native' | 'wasm' | 'server';
+
+/**
+ * Magic-byte signature: `bytes` must match at `offset`. `null` is a wildcard byte.
+ * A format matches when ANY of its signatures matches.
+ */
+export interface MagicSignature {
+  offset: number;
+  bytes: Array<number | null>;
+}
 
 export type OptionDef =
   | {
@@ -47,7 +61,8 @@ export interface FormatDef {
   mime: string[];
   /** Chip color (hex). */
   color: string;
-  magic: Array<{ offset: number; bytes: number[] }>;
+  /** Empty when the format has no reliable signature (SVG is sniffed as text, TGA by extension). */
+  magic: MagicSignature[];
   /** Engines that can read it, by preference. */
   decode: Engine[];
   /** Engines that can write it, by preference ([] = input only). */
@@ -85,7 +100,17 @@ export interface ConvertOptions {
   pages?: 'all' | number[];
   /** Pattern, default '{name}.{ext}'. */
   rename?: string;
-  /** Format-specific options (e.g. icoSizes). */
+  /** PNG: OxiPNG optimization (needs the wasm encoder). */
+  optimize?: boolean;
+  /** PNG: palette quantization (needs the wasm encoder). */
+  palette?: boolean;
+  /** JPG: progressive encoding (needs the MozJPEG wasm encoder). */
+  progressive?: boolean;
+  /** AVIF: 8 or 10 bits (10 = server only). */
+  bitDepth?: 8 | 10;
+  /** Set by the app when the input is animated (GIF/WebP), so the animation can be kept. */
+  animated?: boolean;
+  /** Format-specific options (e.g. ICO sizes). */
   [k: string]: unknown;
 }
 
