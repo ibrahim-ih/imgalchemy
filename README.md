@@ -2,7 +2,7 @@
 
 _Turn any image into any format. Private, instant, free._
 
-> Work in progress — roadmap step 4 of the v1.0.0 MVP. The full specification lives in [`PROJECT_PROMPT.md`](./PROJECT_PROMPT.md).
+> Work in progress — roadmap step 5 of the v1.0.0 MVP. The full specification lives in [`PROJECT_PROMPT.md`](./PROJECT_PROMPT.md).
 
 ## For developers
 
