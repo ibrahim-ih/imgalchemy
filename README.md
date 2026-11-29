@@ -1,5 +1,57 @@
 # ImgAlchemy
 
-*Turn any image into any format. Private, instant, free.*
+_Turn any image into any format. Private, instant, free._
 
-Work in progress. See [`PROJECT_PROMPT.md`](./PROJECT_PROMPT.md) for the full specification.
+> Work in progress — roadmap step 1 of the v1.0.0 MVP. The full specification lives in [`PROJECT_PROMPT.md`](./PROJECT_PROMPT.md).
+
+## For developers
+
+### Stack
+
+- **Web**: Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS 4
+- **API**: Node.js 24 LTS, Fastify 5, zod 4
+- **Shared**: `packages/formats` (format registry), `packages/types` (API types), `packages/config` (TS, ESLint, Prettier)
+- **Tooling**: TypeScript 6 (strict), pnpm 12 workspaces, ESLint 9, Prettier, Vitest, Husky + commitlint
+
+### Quick start
+
+```bash
+git clone https://github.com/ibrahim-ih/imgalchemy.git && cd imgalchemy
+nvm use && corepack enable && pnpm install
+cp .env.example .env
+pnpm dev            # web → http://localhost:3000 · api → http://localhost:4000/v1/health
+```
+
+### Scripts
+
+| Script                         | What it does                                                        |
+| ------------------------------ | ------------------------------------------------------------------- |
+| `pnpm dev`                     | Runs the web app (:3000) and the API (:4000) in watch mode          |
+| `pnpm build`                   | Builds every package (Next.js build, API bundle in `apps/api/dist`) |
+| `pnpm lint`                    | ESLint on the whole repo (fails on warnings)                        |
+| `pnpm format` / `format:check` | Prettier write / check                                              |
+| `pnpm typecheck`               | `tsc --noEmit` in every package                                     |
+| `pnpm test`                    | Vitest unit and API integration tests                               |
+
+### Project structure
+
+```
+apps/
+  web/        Next.js app
+  api/        Fastify API (src/app.ts builds the app, src/server.ts listens)
+packages/
+  formats/    format registry types (registry + route() in step 2)
+  types/      shared API types and error codes
+  config/     tsconfig, ESLint and Prettier presets
+```
+
+### Conventions
+
+- **Git Flow**: `develop` is the default branch; work happens on `feature/<issue>-<slug>` branches merged by squash PR. See section 17 of the spec.
+- **Commits and PR titles** follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat(web): …`), checked by commitlint in a Git hook and in CI.
+- **RTL-safe styles**: ESLint rejects physical Tailwind utilities (`ml-*`, `pr-*`, `left-*`…) in the web app; use logical ones (`ms-*`, `pe-*`, `start-*`).
+- **Install scripts**: pnpm only runs the build scripts of packages listed under `allowBuilds` in `pnpm-workspace.yaml`.
+
+## License
+
+[MIT](./LICENSE)
