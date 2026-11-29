@@ -2,7 +2,7 @@
 
 _Turn any image into any format. Private, instant, free._
 
-> Work in progress — roadmap step 2 of the v1.0.0 MVP. The full specification lives in [`PROJECT_PROMPT.md`](./PROJECT_PROMPT.md).
+> Work in progress — roadmap step 3 of the v1.0.0 MVP. The full specification lives in [`PROJECT_PROMPT.md`](./PROJECT_PROMPT.md).
 
 ## For developers
 
@@ -50,6 +50,7 @@ packages/
 - **Git Flow**: `develop` is the default branch; work happens on `feature/<issue>-<slug>` branches merged by squash PR. See section 17 of the spec.
 - **Commits and PR titles** follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat(web): …`), checked by commitlint in a Git hook and in CI.
 - **RTL-safe styles**: ESLint rejects physical Tailwind utilities (`ml-*`, `pr-*`, `left-*`…) in the web app; use logical ones (`ms-*`, `pe-*`, `start-*`).
+- **Languages**: en (default, no URL prefix), fr, es, de, pt, ar (RTL), configured in `apps/web/i18n/config.ts`. UI strings live in `apps/web/messages/*.json`; `en.json` is the source of truth. Use `t('full.key')` from `useTranslations()` / `getTranslations()` without a namespace so `i18n:check` can find unused keys.
 - **Install scripts**: pnpm only runs the build scripts of packages listed under `allowBuilds` in `pnpm-workspace.yaml`.
 
 ## License

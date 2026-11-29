@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "title": "ImgAlchemy — Conversor de imágenes gratis y privado",
+    "description": "Convierte cualquier imagen a cualquier formato: HEIC, WebP, AVIF, PNG, JPG y más. Gratis, sin registro y tus archivos nunca salen de tu dispositivo."
+  },
+  "a11y": {
+    "skipToContent": "Ir al contenido"
+  },
+  "header": {
+    "home": "Inicio de ImgAlchemy",
+    "nav": {
+      "label": "Principal",
+      "tools": "Herramientas",
+      "converter": "Conversor de imágenes",
+      "formats": "Formatos"
+    }
+  },
+  "language": {
+    "label": "Idioma: {language}. Cambiar idioma",
+    "suggestion": {
+      "showing": "Mostrando en {language}",
+      "switchBack": "Volver a {language}",
+      "dismiss": "Cerrar"
+    }
+  },
+  "theme": {
+    "toDark": "Cambiar al tema oscuro",
+    "toLight": "Cambiar al tema claro"
+  },
+  "footer": {
+    "tagline": "ImgAlchemy · Convierte cualquier imagen a cualquier formato. Privado, instantáneo y gratis.",
+    "github": "Código fuente en GitHub"
+  },
+  "home": {
+    "hero": {
+      "title": "Convierte cualquier imagen a cualquier formato",
+      "subtitle": "HEIC, WebP, AVIF, PNG, JPG y más. Tus archivos nunca salen de tu dispositivo.",
+      "free": "Gratis · Sin registro · Sin anuncios"
+    },
+    "comingSoon": "El conversor llegará pronto, con {count, plural, one {# formato compatible} other {# formatos compatibles}}."
+  },
+  "formats": {
+    "title": "Formatos compatibles",
+    "intro": "Todos los formatos que ImgAlchemy puede leer y escribir. La mayoría de las conversiones se hacen en tu dispositivo; unas pocas usan nuestro servidor seguro, que borra tus archivos en menos de 1 hora.",
+    "format": "Formato",
+    "extensions": "Extensiones",
+    "read": "Lectura",
+    "write": "Escritura",
+    "local": "En tu dispositivo",
+    "cloud": "Nube segura",
+    "none": "—"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "text": "Esta página no existe o se ha movido.",
+    "back": "Volver al conversor"
+  }
+}

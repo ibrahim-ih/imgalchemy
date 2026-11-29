@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "title": "ImgAlchemy — Free & Private Image Converter",
+    "description": "Turn any image into any format: HEIC, WebP, AVIF, PNG, JPG and more. Free, no sign-up, and your files never leave your device."
+  },
+  "a11y": {
+    "skipToContent": "Skip to content"
+  },
+  "header": {
+    "home": "ImgAlchemy home",
+    "nav": {
+      "label": "Main",
+      "tools": "Tools",
+      "converter": "Image converter",
+      "formats": "Formats"
+    }
+  },
+  "language": {
+    "label": "Language: {language}. Change language",
+    "suggestion": {
+      "showing": "Showing in {language}",
+      "switchBack": "Switch back to {language}",
+      "dismiss": "Close"
+    }
+  },
+  "theme": {
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme"
+  },
+  "footer": {
+    "tagline": "ImgAlchemy · Turn any image into any format. Private, instant, free.",
+    "github": "Source code on GitHub"
+  },
+  "home": {
+    "hero": {
+      "title": "Turn any image into any format",
+      "subtitle": "Convert HEIC, WebP, AVIF, PNG, JPG and more. Your files never leave your device.",
+      "free": "Free · No sign-up · No ads"
+    },
+    "comingSoon": "The converter is on its way. {count, plural, one {# format} other {# formats}} will be supported."
+  },
+  "formats": {
+    "title": "Supported formats",
+    "intro": "Every format ImgAlchemy can read and write. Most conversions happen on your device; a few need our secure server, which deletes your files within 1 hour.",
+    "format": "Format",
+    "extensions": "Extensions",
+    "read": "Read",
+    "write": "Write",
+    "local": "On your device",
+    "cloud": "Secure cloud",
+    "none": "—"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page doesn't exist or has moved.",
+    "back": "Back to the converter"
+  }
+}
