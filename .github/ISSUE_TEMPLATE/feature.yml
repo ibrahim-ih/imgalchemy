@@ -1,7 +1,7 @@
 name: Feature / task
 description: A feature or task from the roadmap (one issue = one branch = one PR)
-title: "feat: "
-labels: ["type:feature"]
+title: 'feat: '
+labels: ['type:feature']
 body:
   - type: textarea
     id: goal

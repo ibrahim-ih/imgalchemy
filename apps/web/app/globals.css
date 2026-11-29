@@ -1,0 +1,10 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-accent: #6d28d9;
+  --color-accent-light: #a855f7;
+}
+
+:root {
+  color-scheme: light dark;
+}
