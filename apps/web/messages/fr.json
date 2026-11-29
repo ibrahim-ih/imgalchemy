@@ -36,8 +36,7 @@
       "title": "Convertissez n'importe quelle image, dans n'importe quel format",
       "subtitle": "HEIC, WebP, AVIF, PNG, JPG et bien d'autres. Vos fichiers ne quittent jamais votre appareil.",
       "free": "Gratuit · Sans inscription · Sans pub"
-    },
-    "comingSoon": "Le convertisseur arrive bientôt. {count, plural, one {# format sera pris} other {# formats seront pris}} en charge."
+    }
   },
   "formats": {
     "title": "Formats pris en charge",
@@ -54,5 +53,35 @@
     "title": "Page introuvable",
     "text": "Cette page n'existe pas ou a été déplacée.",
     "back": "Retour au convertisseur"
+  },
+  "dropzone": {
+    "title": "Déposez vos images ici",
+    "dropping": "Relâchez pour ajouter vos images",
+    "or": "ou",
+    "choose": "Choisir des images",
+    "chooseFolder": "Choisir un dossier",
+    "paste": "Vous pouvez aussi coller une image avec {shortcut}.",
+    "privacy": "Vos fichiers ne quittent jamais votre appareil",
+    "accepted": "Formats acceptés : {formats}"
+  },
+  "queue": {
+    "title": "{count, plural, one {# fichier} other {# fichiers}}",
+    "clear": "Tout effacer",
+    "added": "{count, plural, one {# fichier ajouté} other {# fichiers ajoutés}}",
+    "manyFiles": "Cela fait beaucoup de fichiers ({count}). La conversion prendra un moment, et vous pouvez continuer à utiliser la page."
+  },
+  "card": {
+    "remove": "Retirer {name}",
+    "detectedAs": "Détecté comme {format}",
+    "large": "Fichier volumineux : la conversion peut être lente sur cet appareil."
+  },
+  "rejected": {
+    "title": "{count, plural, one {# fichier n'a pas pu être ajouté} other {# fichiers n'ont pas pu être ajoutés}}",
+    "unsupported": "format d'image non pris en charge",
+    "empty": "fichier vide",
+    "unreadable": "impossible à lire",
+    "more": "{count, plural, one {et # autre} other {et # autres}}",
+    "supported": "Formats pris en charge : {formats}.",
+    "dismiss": "Fermer"
   }
 }

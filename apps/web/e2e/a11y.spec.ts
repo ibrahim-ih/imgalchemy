@@ -30,3 +30,24 @@ test('keyboard users can skip to the content and open the language menu', async 
   await expect(page.getByRole('banner').getByRole('link', { name: 'Français' })).toBeHidden();
   await expect(summary).toBeFocused();
 });
+
+test('the queue and the rejected-files notice have no accessibility violations', async ({
+  page,
+}) => {
+  await page.goto('/ar');
+  const png = Buffer.from(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+    'base64',
+  );
+  await page.getByTestId('file-input').setInputFiles([
+    { name: 'pixel.png', mimeType: 'image/png', buffer: png },
+    { name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('hello') },
+  ]);
+  await expect(page.getByRole('img', { name: 'pixel.png' })).toBeVisible();
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+  expect(
+    results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`),
+  ).toEqual([]);
+});
