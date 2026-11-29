@@ -36,8 +36,7 @@
       "title": "Wandle jedes Bild in jedes Format um",
       "subtitle": "HEIC, WebP, AVIF, PNG, JPG und mehr. Deine Dateien verlassen nie dein Gerät.",
       "free": "Kostenlos · Ohne Anmeldung · Ohne Werbung"
-    },
-    "comingSoon": "Der Konverter kommt bald und unterstützt {count, plural, one {# Format} other {# Formate}}."
+    }
   },
   "formats": {
     "title": "Unterstützte Formate",
@@ -54,5 +53,35 @@
     "title": "Seite nicht gefunden",
     "text": "Diese Seite existiert nicht oder wurde verschoben.",
     "back": "Zurück zum Konverter"
+  },
+  "dropzone": {
+    "title": "Bilder hier ablegen",
+    "dropping": "Loslassen, um deine Bilder hinzuzufügen",
+    "or": "oder",
+    "choose": "Bilder auswählen",
+    "chooseFolder": "Ordner auswählen",
+    "paste": "Du kannst ein Bild auch mit {shortcut} einfügen.",
+    "privacy": "Deine Dateien verlassen nie dein Gerät",
+    "accepted": "Unterstützt: {formats}"
+  },
+  "queue": {
+    "title": "{count, plural, one {# Datei} other {# Dateien}}",
+    "clear": "Alle entfernen",
+    "added": "{count, plural, one {# Datei hinzugefügt} other {# Dateien hinzugefügt}}",
+    "manyFiles": "Das sind viele Dateien ({count}). Die Umwandlung dauert etwas, du kannst die Seite weiter nutzen."
+  },
+  "card": {
+    "remove": "{name} entfernen",
+    "detectedAs": "Erkannt als {format}",
+    "large": "Große Datei: Die Umwandlung kann auf diesem Gerät langsam sein."
+  },
+  "rejected": {
+    "title": "{count, plural, one {# Datei konnte nicht hinzugefügt werden} other {# Dateien konnten nicht hinzugefügt werden}}",
+    "unsupported": "kein unterstütztes Bildformat",
+    "empty": "leere Datei",
+    "unreadable": "konnte nicht gelesen werden",
+    "more": "{count, plural, one {und # weitere} other {und # weitere}}",
+    "supported": "Unterstützte Formate: {formats}.",
+    "dismiss": "Schließen"
   }
 }

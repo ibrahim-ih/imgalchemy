@@ -22,3 +22,10 @@ Use logical utilities (`ms-*`, `pe-*`, `start-*`, `text-start`…). ESLint rejec
 
 - Unit (Vitest): `i18n/*.test.ts`, `lib/*.test.ts`, run by `pnpm test` at the root.
 - E2E (Playwright, `e2e/`): `pnpm build && pnpm test:e2e`. Covers language detection, crawlers, the language button, RTL overflow, the theme and axe accessibility checks (WCAG 2.2 AA) in light and dark mode, on desktop and mobile.
+
+## Converter state
+
+- `lib/store.ts`: Zustand store for the queue (items, rejected files). Every way in (drop, click, paste, folder) calls `addFiles`.
+- `lib/inspect.ts`: reads the first bytes of each file and runs `detect()` from `@imgalchemy/formats`; the extension is only a hint.
+- Thumbnails are object URLs for formats the browser can show (JPG, PNG, WebP, GIF, AVIF, BMP, SVG, ICO); they are revoked when files are removed. Other formats (HEIC, TIFF…) show their format chip until their codecs arrive (step 8).
+- `FileQueue` switches to a window virtualizer (`@tanstack/react-virtual`) above 50 files.
