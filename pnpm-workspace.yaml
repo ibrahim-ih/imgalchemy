@@ -11,3 +11,5 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - lucide-react@1.84.0
+  - '@tanstack/react-virtual@3.14.29'
+  - '@tanstack/virtual-core@3.19.14'

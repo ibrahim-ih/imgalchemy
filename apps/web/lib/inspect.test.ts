@@ -1,0 +1,50 @@
+import { describe, expect, it } from 'vitest';
+
+import { LARGE_FILE_BYTES, inspectFile } from './inspect.ts';
+
+const PNG = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0x0d];
+const file = (bytes: number[], name: string) => new File([Uint8Array.from(bytes)], name);
+
+describe('inspectFile', () => {
+  it('finds the real format and whether the browser can show it', async () => {
+    expect(await inspectFile(file(PNG, 'a.png'))).toEqual({
+      ok: true,
+      format: 'png',
+      claimed: null,
+      displayable: true,
+      large: false,
+    });
+  });
+
+  it('reports a lying extension', async () => {
+    expect(await inspectFile(file(PNG, 'photo.jpg'))).toMatchObject({
+      format: 'png',
+      claimed: 'jpg',
+    });
+  });
+
+  it('marks formats the browser cannot show (HEIC)', async () => {
+    const heic = [0, 0, 0, 0x18, ...'ftypheic'.split('').map((c) => c.charCodeAt(0)), 0, 0, 0, 0];
+    expect(await inspectFile(file(heic, 'IMG_0001.HEIC'))).toMatchObject({
+      format: 'heic',
+      displayable: false,
+    });
+  });
+
+  it('rejects empty and unsupported files', async () => {
+    expect(await inspectFile(file([], 'a.png'))).toEqual({ ok: false, reason: 'empty' });
+    expect(await inspectFile(file([0x50, 0x4b, 3, 4, 0, 0], 'doc.docx'))).toEqual({
+      ok: false,
+      reason: 'unsupported',
+    });
+  });
+
+  it('flags files above the local warning size', async () => {
+    const big = {
+      name: 'big.png',
+      size: LARGE_FILE_BYTES + 1,
+      slice: () => new Blob([Uint8Array.from(PNG)]),
+    };
+    expect(await inspectFile(big as unknown as File)).toMatchObject({ ok: true, large: true });
+  });
+});
