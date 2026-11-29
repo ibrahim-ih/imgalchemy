@@ -21,6 +21,7 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "pnpm --filter @imgalchemy/web test:e2e",
     "i18n:check": "pnpm --filter @imgalchemy/web i18n:check",
+    "js-budget": "pnpm --filter @imgalchemy/web js-budget",
     "prepare": "husky"
   },
   "devDependencies": {
