@@ -3,7 +3,7 @@
 > Paste this file at the start of a new conversation, or keep it in the repo as `PROJECT_PROMPT.md` (and/or `CLAUDE.md`), so the assistant has the full context before writing any code.
 > This document is the **single source of truth**. If the code and this document disagree, ask me which one wins, then update this document.
 
-**Spec version:** 1.3 · **Last updated:** 2026-11-29 · *v1 = free, no account, multilingual (English first), simple.*
+**Spec version:** 1.4 · **Last updated:** 2026-11-29 · *v1 = free, no account, multilingual (English first), simple.*
 
 ---
 
@@ -251,7 +251,7 @@ imgalchemy/
 │  │  │  ├─ zip.ts                  # streaming ZIP (client-zip)
 │  │  │  └─ store.ts                # Zustand store
 │  │  ├─ i18n/                      # locales config, routing, request config (next-intl)
-│  │  ├─ middleware.ts              # locale detection + redirect (section 14)
+│  │  ├─ proxy.ts                   # locale detection + redirect (section 14; Next.js 16 name of middleware.ts)
 │  │  ├─ content/{en,fr,es,de,pt,ar}/  # SEO texts per pair/format (JSON or MDX)
 │  │  ├─ messages/{en,fr,es,de,pt,ar}.json  # UI strings; en.json is the source of truth
 │  │  └─ public/wasm/               # self-hosted .wasm codecs
@@ -590,7 +590,7 @@ All locales live in **one config file** (`apps/web/i18n/config.ts`: code, native
 How the language is chosen, in order:
 1. **URL wins.** `/fr/heic-to-jpg` is always French. Deep links are never redirected.
 2. **Saved choice.** If the visitor picked a language with the button, it's stored in the `NEXT_LOCALE` cookie (functional, 1 year) and used on their next visit to an unprefixed URL.
-3. **Automatic detection (first visit only).** On an unprefixed URL with no saved choice, `middleware.ts` reads `Accept-Language`; if it matches a supported locale other than English, it redirects **once** (307) to the same page in that language and shows the `LanguageSuggestion` bar ("Showing in Français · Switch back to English"). Clicking "back to English" saves `en`. The redirect also sets `NEXT_LOCALE` to the detected language, so it happens only once and the visitor is never bounced back and forth.
+3. **Automatic detection (first visit only).** On an unprefixed URL with no saved choice, `proxy.ts` (Next.js 16's name for `middleware.ts`) reads `Accept-Language`; if it matches a supported locale other than English, it redirects **once** (307) to the same page in that language and shows the `LanguageSuggestion` bar ("Showing in Français · Switch back to English"). Clicking "back to English" saves `en`. The redirect also sets `NEXT_LOCALE` to the detected language, so it happens only once and the visitor is never bounced back and forth.
 - **Caching:** the redirect lives only in middleware, never in the static pages themselves. Redirect responses send `Vary: Accept-Language, Cookie` and `Cache-Control: private, no-store`, so the CDN never serves one visitor's language redirect to another. Prefixed and unprefixed pages stay fully static and cacheable.
 4. **Otherwise English.**
 - **Bots are never redirected**: requests without `Accept-Language` or with a known crawler user-agent (Googlebot, Bingbot, AI search bots from section 13.2) get the URL they asked for, so every language version is indexed.
@@ -815,7 +815,7 @@ Before adding a codec, record its license in `THIRD_PARTY_LICENSES.md`. Pay atte
 
 ### 19.1 Tooling & conventions
 - **TypeScript strict** (+ `noUncheckedIndexedAccess`), ESLint (typescript-eslint, react, jsx-a11y), Prettier, Husky + lint-staged + commitlint.
-- Node 22 LTS (`.nvmrc`), pnpm via Corepack (`packageManager` field).
+- Node 24 LTS (`.nvmrc`), pnpm via Corepack (`packageManager` field). TypeScript 6 and ESLint 9 until typescript-eslint and the React/a11y plugins support TS 7 / ESLint 10.
 - Naming: components `PascalCase.tsx`, utilities `camelCase.ts`, one component per file, named exports.
 - No `any`; validate all external input with **zod** (API bodies, options JSON, env vars).
 
@@ -826,7 +826,7 @@ Before adding a codec, record its license in `THIRD_PARTY_LICENSES.md`. Pay atte
 - Coverage target: ≥ 80 % for `packages/formats` and `apps/api`.
 
 ### 19.3 Performance budgets
-- Landing page initial JS ≤ 120 KB gzipped; codecs only on demand.
+- Landing page initial JS ≤ 220 KB gzipped (React DOM + the Next.js runtime are ~155 KB of it), checked in CI by `pnpm js-budget`; codecs only on demand. *(v1.4: was 120 KB, not reachable with React/Next.js.)*
 - Lighthouse ≥ 95 (performance, accessibility, best practices), SEO = 100 on pair pages.
 
 ### 19.4 CI/CD (GitHub Actions)
@@ -900,8 +900,8 @@ The free, no-account experience of v1 stays exactly as it is forever; anything p
 ---
 
 ## 23. Open decisions (ask me when we reach them)
-0. **Language list for v1**: default is en, fr, es, de, pt, ar. Confirm or change (e.g. add Italian, Turkish, Hindi, Indonesian) at step 3 — it's one config entry per language plus translations.
-1. **License**: open source (MIT / AGPL-3.0) or private repo with "All rights reserved"? Affects step 0 and the third-party license review.
+0. ✅ *Decided 2026-11-29: en, fr, es, de, pt, ar.* **Language list for v1**: default is en, fr, es, de, pt, ar. Confirm or change (e.g. add Italian, Turkish, Hindi, Indonesian) at step 3 — it's one config entry per language plus translations.
+1. ✅ *Decided 2026-11-29: MIT.* **License**: open source (MIT / AGPL-3.0) or private repo with "All rights reserved"? Affects step 0 and the third-party license review.
 2. **AI training crawlers** (GPTBot, ClaudeBot, Google-Extended): allow (default — more brand presence) or block (search bots stay allowed either way)?
 3. **Hosting**: Vercel vs Cloudflare Pages for web; Hetzner vs Fly.io for the API.
 4. **Analytics**: Plausible (paid, hosted) vs Umami (self-hosted).
