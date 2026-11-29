@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "title": "ImgAlchemy — Convertisseur d'images gratuit et privé",
+    "description": "Convertissez n'importe quelle image dans n'importe quel format : HEIC, WebP, AVIF, PNG, JPG et plus. Gratuit, sans inscription, vos fichiers restent sur votre appareil."
+  },
+  "a11y": {
+    "skipToContent": "Aller au contenu"
+  },
+  "header": {
+    "home": "Accueil ImgAlchemy",
+    "nav": {
+      "label": "Principal",
+      "tools": "Outils",
+      "converter": "Convertisseur d'images",
+      "formats": "Formats"
+    }
+  },
+  "language": {
+    "label": "Langue : {language}. Changer de langue",
+    "suggestion": {
+      "showing": "Affiché en {language}",
+      "switchBack": "Revenir en {language}",
+      "dismiss": "Fermer"
+    }
+  },
+  "theme": {
+    "toDark": "Passer au thème sombre",
+    "toLight": "Passer au thème clair"
+  },
+  "footer": {
+    "tagline": "ImgAlchemy · Convertissez n'importe quelle image dans n'importe quel format. Privé, instantané, gratuit.",
+    "github": "Code source sur GitHub"
+  },
+  "home": {
+    "hero": {
+      "title": "Convertissez n'importe quelle image, dans n'importe quel format",
+      "subtitle": "HEIC, WebP, AVIF, PNG, JPG et bien d'autres. Vos fichiers ne quittent jamais votre appareil.",
+      "free": "Gratuit · Sans inscription · Sans pub"
+    },
+    "comingSoon": "Le convertisseur arrive bientôt. {count, plural, one {# format sera pris} other {# formats seront pris}} en charge."
+  },
+  "formats": {
+    "title": "Formats pris en charge",
+    "intro": "Tous les formats qu'ImgAlchemy sait lire et écrire. La plupart des conversions se font sur votre appareil ; quelques-unes passent par notre serveur sécurisé, qui supprime vos fichiers sous 1 heure.",
+    "format": "Format",
+    "extensions": "Extensions",
+    "read": "Lecture",
+    "write": "Écriture",
+    "local": "Sur votre appareil",
+    "cloud": "Cloud sécurisé",
+    "none": "—"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "Cette page n'existe pas ou a été déplacée.",
+    "back": "Retour au convertisseur"
+  }
+}

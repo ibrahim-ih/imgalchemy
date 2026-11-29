@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "title": "ImgAlchemy — Conversor de imagens grátis e privado",
+    "description": "Converta qualquer imagem para qualquer formato: HEIC, WebP, AVIF, PNG, JPG e mais. Grátis, sem cadastro, e seus arquivos nunca saem do seu dispositivo."
+  },
+  "a11y": {
+    "skipToContent": "Ir para o conteúdo"
+  },
+  "header": {
+    "home": "Início do ImgAlchemy",
+    "nav": {
+      "label": "Principal",
+      "tools": "Ferramentas",
+      "converter": "Conversor de imagens",
+      "formats": "Formatos"
+    }
+  },
+  "language": {
+    "label": "Idioma: {language}. Mudar de idioma",
+    "suggestion": {
+      "showing": "Exibindo em {language}",
+      "switchBack": "Voltar para {language}",
+      "dismiss": "Fechar"
+    }
+  },
+  "theme": {
+    "toDark": "Mudar para o tema escuro",
+    "toLight": "Mudar para o tema claro"
+  },
+  "footer": {
+    "tagline": "ImgAlchemy · Converta qualquer imagem para qualquer formato. Privado, instantâneo e grátis.",
+    "github": "Código-fonte no GitHub"
+  },
+  "home": {
+    "hero": {
+      "title": "Converta qualquer imagem para qualquer formato",
+      "subtitle": "HEIC, WebP, AVIF, PNG, JPG e mais. Seus arquivos nunca saem do seu dispositivo.",
+      "free": "Grátis · Sem cadastro · Sem anúncios"
+    },
+    "comingSoon": "O conversor está chegando, com {count, plural, one {# formato compatível} other {# formatos compatíveis}}."
+  },
+  "formats": {
+    "title": "Formatos compatíveis",
+    "intro": "Todos os formatos que o ImgAlchemy lê e grava. A maioria das conversões acontece no seu dispositivo; algumas usam nosso servidor seguro, que apaga seus arquivos em até 1 hora.",
+    "format": "Formato",
+    "extensions": "Extensões",
+    "read": "Leitura",
+    "write": "Gravação",
+    "local": "No seu dispositivo",
+    "cloud": "Nuvem segura",
+    "none": "—"
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "text": "Esta página não existe ou foi movida.",
+    "back": "Voltar ao conversor"
+  }
+}
