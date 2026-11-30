@@ -1,7 +1,11 @@
 import type { FormatId } from '@imgalchemy/formats';
 
+import ar from '@/content/seo/ar.ts';
+import de from '@/content/seo/de.ts';
 import en from '@/content/seo/en.ts';
-import empty from '@/content/seo/empty.ts';
+import es from '@/content/seo/es.ts';
+import fr from '@/content/seo/fr.ts';
+import pt from '@/content/seo/pt.ts';
 import type { Locale } from '@/i18n/config.ts';
 
 import type { PairSlug } from './pairs.ts';
@@ -58,11 +62,11 @@ export interface SeoContent {
  */
 const CONTENT: Record<Locale, SeoContent> = {
   en,
-  fr: empty,
-  es: empty,
-  de: empty,
-  pt: empty,
-  ar: empty,
+  fr,
+  es,
+  de,
+  pt,
+  ar,
 };
 
 export async function seoContent(locale: Locale): Promise<SeoContent> {
