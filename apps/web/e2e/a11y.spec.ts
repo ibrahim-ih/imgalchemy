@@ -44,6 +44,10 @@ test('the queue and the rejected-files notice have no accessibility violations',
     { name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('hello') },
   ]);
   await expect(page.getByRole('img', { name: 'pixel.png' })).toBeVisible();
+  // Settings panel open (RTL), with every kind of control: range, switch, color.
+  await page.getByLabel('التحويل إلى').selectOption('jpg');
+  await page.getByRole('button', { name: /^الإعدادات/ }).click();
+  await expect(page.getByRole('heading', { name: 'إعدادات JPEG' })).toBeVisible();
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .analyze();

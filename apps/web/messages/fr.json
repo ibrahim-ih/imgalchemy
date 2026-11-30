@@ -75,7 +75,10 @@
     "detectedAs": "Détecté comme {format}",
     "large": "Fichier volumineux : la conversion peut être lente sur cet appareil.",
     "download": "Télécharger {name}",
-    "downloadShort": "Télécharger"
+    "downloadShort": "Télécharger",
+    "stop": "Arrêter la conversion de {name}",
+    "retry": "Convertir {name} à nouveau",
+    "retryShort": "Réessayer"
   },
   "rejected": {
     "title": "{count, plural, one {# fichier n'a pas pu être ajouté} other {# fichiers n'ont pas pu être ajoutés}}",
@@ -91,11 +94,14 @@
     "button": "{count, plural, one {Convertir # fichier} other {Convertir # fichiers}}",
     "allDone": "Tout est converti",
     "cancel": "Annuler",
-    "progress": "{done} sur {total} convertis"
+    "progress": "{done} sur {total} convertis",
+    "settings": "Réglages",
+    "progressLabel": "Progression de la conversion"
   },
   "status": {
     "queued": "En attente…",
     "converting": "Conversion…",
+    "cancelled": "Annulé",
     "done": "Converti en {format}",
     "problem": {
       "corrupt": "Ce fichier semble endommagé et n'a pas pu être lu.",
@@ -105,5 +111,30 @@
       "cloud": "Cette conversion nécessite notre serveur sécurisé, bientôt disponible.",
       "pending": "La conversion depuis {format} arrive bientôt."
     }
+  },
+  "settings": {
+    "title": "Réglages {format}",
+    "close": "Fermer les réglages",
+    "metadata": "La position, les infos de l'appareil photo et les autres métadonnées sont toujours supprimées.",
+    "autoConvert": "Convertir automatiquement",
+    "autoConvertHint": "Désactivé : un bouton Convertir lance la conversion.",
+    "reset": "Rétablir les valeurs par défaut",
+    "effortHint": "Plus élevé = plus lent, mais des fichiers plus légers.",
+    "summary": {
+      "value": "{label} {value}",
+      "whiteBackground": "Fond blanc",
+      "blackBackground": "Fond noir",
+      "background": "Fond {color}",
+      "noMetadata": "Sans métadonnées"
+    }
+  },
+  "options": {
+    "quality": "Qualité",
+    "progressive": "Progressif",
+    "background": "Fond",
+    "optimize": "Optimiser avec OxiPNG",
+    "lossless": "Sans perte",
+    "effort": "Effort",
+    "icoSizes": "Tailles"
   }
 }

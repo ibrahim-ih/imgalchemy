@@ -75,7 +75,10 @@
     "detectedAs": "Detected as {format}",
     "large": "Large file: conversion may be slow on this device.",
     "download": "Download {name}",
-    "downloadShort": "Download"
+    "downloadShort": "Download",
+    "stop": "Stop converting {name}",
+    "retry": "Convert {name} again",
+    "retryShort": "Retry"
   },
   "rejected": {
     "title": "{count, plural, one {# file couldn't be added} other {# files couldn't be added}}",
@@ -91,11 +94,14 @@
     "button": "{count, plural, one {Convert # file} other {Convert # files}}",
     "allDone": "All converted",
     "cancel": "Cancel",
-    "progress": "{done} of {total} converted"
+    "progress": "{done} of {total} converted",
+    "settings": "Settings",
+    "progressLabel": "Conversion progress"
   },
   "status": {
     "queued": "Waiting…",
     "converting": "Converting…",
+    "cancelled": "Cancelled",
     "done": "Converted to {format}",
     "problem": {
       "corrupt": "This file seems damaged and couldn't be read.",
@@ -105,5 +111,30 @@
       "cloud": "This conversion needs our secure server, coming soon.",
       "pending": "Converting from {format} is coming soon."
     }
+  },
+  "settings": {
+    "title": "{format} settings",
+    "close": "Close settings",
+    "metadata": "Location, camera details and other metadata are always removed.",
+    "autoConvert": "Convert automatically",
+    "autoConvertHint": "When off, a Convert button starts the conversion.",
+    "reset": "Reset to defaults",
+    "effortHint": "Higher is slower but gives smaller files.",
+    "summary": {
+      "value": "{label} {value}",
+      "whiteBackground": "White background",
+      "blackBackground": "Black background",
+      "background": "Background {color}",
+      "noMetadata": "No metadata"
+    }
+  },
+  "options": {
+    "quality": "Quality",
+    "progressive": "Progressive",
+    "background": "Background",
+    "optimize": "Optimize with OxiPNG",
+    "lossless": "Lossless",
+    "effort": "Effort",
+    "icoSizes": "Sizes"
   }
 }

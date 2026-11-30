@@ -1,10 +1,13 @@
 import { type Page, expect, test } from '@playwright/test';
 
-/** PNGs with noisy content (so encoders have real work), encoded by the browser itself. */
-async function makePngs(page: Page, count: number, w: number, h: number) {
-  const list = await page.evaluate(
+/**
+ * PNGs with noisy content (so encoders have real work), encoded by the browser itself and kept
+ * in the page as `File`s (window.__pngs).
+ */
+async function generatePngs(page: Page, count: number, w: number, h: number) {
+  await page.evaluate(
     async ({ count, w, h }) => {
-      const out: number[][] = [];
+      const files: File[] = [];
       for (let n = 0; n < count; n++) {
         const canvas = new OffscreenCanvas(w, h);
         const ctx = canvas.getContext('2d');
@@ -18,11 +21,23 @@ async function makePngs(page: Page, count: number, w: number, h: number) {
         }
         ctx.putImageData(img, 0, 0);
         const blob = await canvas.convertToBlob({ type: 'image/png' });
-        out.push([...new Uint8Array(await blob.arrayBuffer())]);
+        files.push(new File([blob], `photo-${n + 1}.png`, { type: 'image/png' }));
       }
-      return out;
+      (window as unknown as { __pngs: File[] }).__pngs = files;
     },
     { count, w, h },
+  );
+}
+
+/** The generated PNGs as Playwright file payloads (for `setInputFiles`). */
+async function makePngs(page: Page, count: number, w: number, h: number) {
+  await generatePngs(page, count, w, h);
+  const list = await page.evaluate(() =>
+    Promise.all(
+      (window as unknown as { __pngs: File[] }).__pngs.map(async (f) => [
+        ...new Uint8Array(await f.arrayBuffer()),
+      ]),
+    ),
   );
   return list.map((bytes, i) => ({
     name: `photo-${i + 1}.png`,
@@ -30,6 +45,21 @@ async function makePngs(page: Page, count: number, w: number, h: number) {
     buffer: Buffer.from(bytes),
   }));
 }
+
+/**
+ * Picks the generated PNGs with the file input, like a user would. Unlike `setInputFiles`, the
+ * files are already in the page: Playwright doesn't have to push megabytes of buffers through
+ * the renderer's main thread, which the jank probe would otherwise blame on the app.
+ */
+const pickGeneratedPngs = (page: Page) =>
+  page.evaluate(() => {
+    const transfer = new DataTransfer();
+    for (const file of (window as unknown as { __pngs: File[] }).__pngs) transfer.items.add(file);
+    const input = document.querySelector<HTMLInputElement>('[data-testid="file-input"]');
+    if (!input) throw new Error('file input missing');
+    input.files = transfer.files;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  });
 
 /** Records the longest gap between animation frames: a frozen UI shows up as a long gap. */
 async function startJankProbe(page: Page) {
@@ -79,19 +109,31 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
 });
 
+/** Starts on a given target, as if it was the last one used (section 3, rule 3). */
+async function startWithTarget(page: Page, target: string) {
+  await page.evaluate((t) => localStorage.setItem('imgalchemy:target', t), target);
+  await page.reload();
+}
+
+const summary = (page: Page) => page.getByTestId('settings-summary');
+const settingsButton = (page: Page) => page.getByRole('button', { name: /^Settings/ });
+
 for (const [target, label, count] of [
   ['webp', 'WebP', 50],
   ['jpg', 'JPEG', 50],
   ['avif', 'AVIF', 50],
 ] as const) {
-  test(`converts ${count} PNGs to ${label} without freezing the page`, async ({ page }) => {
+  test(`converts ${count} PNGs to ${label} automatically without freezing the page`, async ({
+    page,
+  }) => {
     test.slow();
-    await page.getByTestId('file-input').setInputFiles(await makePngs(page, count, 320, 240));
-    await expect(page.getByRole('heading', { name: `${count} files` })).toBeVisible();
-
-    await page.getByLabel('Convert to').selectOption(target);
+    await startWithTarget(page, target);
+    await generatePngs(page, count, 320, 240);
     await startJankProbe(page);
-    await page.getByRole('button', { name: `Convert ${count} files` }).click();
+    await pickGeneratedPngs(page);
+    await expect(page.getByRole('heading', { name: `${count} files` })).toBeVisible();
+    await expect(page.getByLabel('Convert to')).toHaveValue(target);
+    // Section 3, rule 4: no Convert click needed.
     await expect(page.getByRole('button', { name: 'All converted' })).toBeVisible({
       timeout: 120_000,
     });
@@ -112,14 +154,84 @@ for (const [target, label, count] of [
 test('remembers the last format and can cancel a batch', async ({ page }) => {
   await page.getByTestId('file-input').setInputFiles(await makePngs(page, 12, 320, 240));
   await page.getByLabel('Convert to').selectOption('avif');
-  await page.getByRole('button', { name: 'Convert 12 files' }).click();
   await page.getByRole('button', { name: 'Cancel' }).click();
-  await expect(page.getByRole('button', { name: /^Convert \d+ files?$/ })).toBeEnabled();
   await expect(page.getByText('Converting…')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /^Convert \d+ files?$/ })).toBeVisible();
+  await expect(page.getByText('Cancelled').first()).toBeVisible();
 
   await page.reload();
   await page.getByTestId('file-input').setInputFiles(await makePngs(page, 1, 32, 32));
   await expect(page.getByLabel('Convert to')).toHaveValue('avif');
+  await expect(page.getByText('Converted to AVIF')).toBeVisible();
+});
+
+test('changing a setting converts the files again and the summary follows', async ({ page }) => {
+  await page.getByTestId('file-input').setInputFiles(await makePngs(page, 2, 64, 48));
+  await expect(page.getByText('Converted to WebP')).toHaveCount(2);
+  await expect(summary(page)).toHaveText('Quality 80 · Effort 4 · No metadata');
+  const before = await page
+    .locator('a[download]')
+    .evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
+
+  await settingsButton(page).click();
+  await expect(page.getByRole('heading', { name: 'WebP settings' })).toBeVisible();
+  await page.getByLabel('Quality').fill('50');
+  await page.getByLabel('Lossless').check();
+  await expect(summary(page)).toHaveText('Quality 50 · Lossless · Effort 4 · No metadata');
+  await expect(page.getByText('Converted to WebP')).toHaveCount(2);
+  await expect
+    .poll(() =>
+      page.locator('a[download]').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href)),
+    )
+    .not.toEqual(expect.arrayContaining(before));
+
+  // Each format keeps its own settings.
+  await page.getByLabel('Convert to').selectOption('jpg');
+  await expect(summary(page)).toHaveText(
+    'Quality 82 · Progressive · White background · No metadata',
+  );
+  await expect(page.getByText('Converted to JPEG')).toHaveCount(2);
+
+  // Remembered on the device.
+  await page.reload();
+  await page.getByTestId('file-input').setInputFiles(await makePngs(page, 1, 32, 32));
+  await page.getByLabel('Convert to').selectOption('webp');
+  await expect(summary(page)).toHaveText('Quality 50 · Lossless · Effort 4 · No metadata');
+
+  await settingsButton(page).click();
+  await page.getByRole('button', { name: 'Reset to defaults' }).click();
+  await expect(summary(page)).toHaveText('Quality 80 · Effort 4 · No metadata');
+  await expect(page.getByRole('button', { name: 'Reset to defaults' })).toBeDisabled();
+});
+
+test('auto-convert can be turned off for a manual Convert button', async ({ page }) => {
+  await page.getByTestId('file-input').setInputFiles(await makePngs(page, 1, 32, 32));
+  await expect(page.getByText('Converted to WebP')).toBeVisible();
+  await settingsButton(page).click();
+  await page.getByLabel('Convert automatically').uncheck();
+
+  await page.reload();
+  await page.getByTestId('file-input').setInputFiles(await makePngs(page, 2, 32, 32));
+  await expect(page.getByRole('button', { name: 'Convert 2 files' })).toBeVisible();
+  await expect(page.getByText('Converted to WebP')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Convert 2 files' }).click();
+  await expect(page.getByText('Converted to WebP')).toHaveCount(2);
+
+  await settingsButton(page).click();
+  await expect(page.getByLabel('Convert automatically')).not.toBeChecked();
+});
+
+test('the settings panel works with the keyboard', async ({ page }) => {
+  await page.getByTestId('file-input').setInputFiles(await makePngs(page, 1, 32, 32));
+  const button = settingsButton(page);
+  await button.focus();
+  await page.keyboard.press('Enter');
+  await expect(button).toHaveAttribute('aria-expanded', 'true');
+  await page.getByLabel('Quality').focus();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('heading', { name: 'WebP settings' })).toBeHidden();
+  await expect(button).toBeFocused();
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
 });
 
 test('explains formats whose converter is not available yet', async ({ page }) => {
@@ -128,7 +240,6 @@ test('explains formats whose converter is not available yet', async ({ page }) =
     mimeType: 'image/tiff',
     buffer: Buffer.from([0x49, 0x49, 0x2a, 0, 8, 0, 0, 0, 0, 0]),
   });
-  await page.getByRole('button', { name: 'Convert 1 file' }).click();
   await expect(page.getByText('Converting from TIFF is coming soon.')).toBeVisible();
 });
 
@@ -140,6 +251,5 @@ test('reports a damaged file', async ({ page }) => {
     name: 'broken.png',
     buffer: png.buffer.subarray(0, 60),
   });
-  await page.getByRole('button', { name: 'Convert 1 file' }).click();
   await expect(page.getByText("This file seems damaged and couldn't be read.")).toBeVisible();
 });

@@ -75,7 +75,10 @@
     "detectedAs": "Erkannt als {format}",
     "large": "Große Datei: Die Umwandlung kann auf diesem Gerät langsam sein.",
     "download": "{name} herunterladen",
-    "downloadShort": "Herunterladen"
+    "downloadShort": "Herunterladen",
+    "stop": "Umwandlung von {name} stoppen",
+    "retry": "{name} erneut umwandeln",
+    "retryShort": "Erneut versuchen"
   },
   "rejected": {
     "title": "{count, plural, one {# Datei konnte nicht hinzugefügt werden} other {# Dateien konnten nicht hinzugefügt werden}}",
@@ -91,11 +94,14 @@
     "button": "{count, plural, one {# Datei umwandeln} other {# Dateien umwandeln}}",
     "allDone": "Alles umgewandelt",
     "cancel": "Abbrechen",
-    "progress": "{done} von {total} umgewandelt"
+    "progress": "{done} von {total} umgewandelt",
+    "settings": "Einstellungen",
+    "progressLabel": "Fortschritt der Umwandlung"
   },
   "status": {
     "queued": "Wartet…",
     "converting": "Wird umgewandelt…",
+    "cancelled": "Abgebrochen",
     "done": "In {format} umgewandelt",
     "problem": {
       "corrupt": "Diese Datei scheint beschädigt zu sein und konnte nicht gelesen werden.",
@@ -105,5 +111,30 @@
       "cloud": "Diese Umwandlung braucht unseren sicheren Server, bald verfügbar.",
       "pending": "Die Umwandlung aus {format} kommt bald."
     }
+  },
+  "settings": {
+    "title": "{format}-Einstellungen",
+    "close": "Einstellungen schließen",
+    "metadata": "Standort, Kameradaten und andere Metadaten werden immer entfernt.",
+    "autoConvert": "Automatisch umwandeln",
+    "autoConvertHint": "Wenn aus, startet eine Schaltfläche „Umwandeln“ die Umwandlung.",
+    "reset": "Auf Standard zurücksetzen",
+    "effortHint": "Höher ist langsamer, ergibt aber kleinere Dateien.",
+    "summary": {
+      "value": "{label} {value}",
+      "whiteBackground": "Weißer Hintergrund",
+      "blackBackground": "Schwarzer Hintergrund",
+      "background": "Hintergrund {color}",
+      "noMetadata": "Ohne Metadaten"
+    }
+  },
+  "options": {
+    "quality": "Qualität",
+    "progressive": "Progressiv",
+    "background": "Hintergrund",
+    "optimize": "Mit OxiPNG optimieren",
+    "lossless": "Verlustfrei",
+    "effort": "Aufwand",
+    "icoSizes": "Größen"
   }
 }

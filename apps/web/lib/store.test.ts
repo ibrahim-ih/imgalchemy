@@ -1,11 +1,56 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import type { ConvertOptions, FormatId } from '@imgalchemy/formats';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { defaultTarget, outputName, useQueue } from './store.ts';
+import { defaultTarget, outputName, parseStoredSettings, useQueue } from './store.ts';
+
+/** Every call the fake engine received, still pending until `finish` is called. */
+interface Call {
+  to: FormatId;
+  options: ConvertOptions;
+  signal: AbortSignal;
+  finish: () => void;
+}
+const calls: Call[] = [];
+
+vi.mock('./engine/pool.ts', () => ({ poolSize: () => 2 }));
+vi.mock('./engine/convert.ts', () => ({
+  convertLocally: (
+    _file: Blob,
+    _from: FormatId,
+    to: FormatId,
+    _engine: string,
+    options: ConvertOptions,
+    signal: AbortSignal,
+  ) =>
+    new Promise((resolve, reject) => {
+      signal.addEventListener('abort', () => reject(new DOMException('stop', 'AbortError')));
+      calls.push({
+        to,
+        options,
+        signal,
+        finish: () =>
+          resolve({ output: new ArrayBuffer(4), mime: 'image/webp', width: 1, height: 1 }),
+      });
+    }),
+}));
 
 const PNG = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0x0d]);
 const TIFF = Uint8Array.from([0x49, 0x49, 0x2a, 0, 8, 0, 0, 0]);
 
-beforeEach(() => useQueue.getState().clear());
+beforeEach(() => {
+  useQueue.getState().clear();
+  useQueue.setState({ target: 'webp', settings: {}, autoConvert: true });
+  calls.length = 0;
+});
+
+const statuses = () => useQueue.getState().items.map((i) => i.conversion.status);
+const idle = () => vi.waitFor(() => expect(useQueue.getState().converting).toBe(false));
+/** Lets the runner pick the next files (it awaits the engine import first). */
+const settle = () => new Promise((r) => setTimeout(r, 0));
+const addPngs = (count: number) =>
+  useQueue
+    .getState()
+    .addFiles(Array.from({ length: count }, (_, n) => new File([PNG], `${n + 1}.png`)));
 
 describe('queue store', () => {
   it('adds supported files and rejects the others', async () => {
@@ -83,5 +128,171 @@ describe('conversion helpers', () => {
     const state = useQueue.getState();
     expect(state.target).toBe('png');
     expect(state.items[0]?.conversion).toEqual({ status: 'idle' });
+  });
+});
+
+describe('conversion runner', () => {
+  it('converts new files with the settings of the target format', async () => {
+    useQueue.getState().setOption('webp', 'quality', 55);
+    await addPngs(2);
+    useQueue.getState().convertNew();
+    await settle();
+    expect(statuses()).toEqual(['converting', 'converting']);
+    expect(calls.map((c) => [c.to, c.options.quality])).toEqual([
+      ['webp', 55],
+      ['webp', 55],
+    ]);
+    for (const call of calls) call.finish();
+    await idle();
+    expect(useQueue.getState().items.map((i) => i.conversion)).toEqual([
+      expect.objectContaining({ status: 'done', name: '1.webp', format: 'webp' }),
+      expect.objectContaining({ status: 'done', name: '2.webp', format: 'webp' }),
+    ]);
+  });
+
+  it('feeds the workers a few files at a time and picks up files added meanwhile', async () => {
+    await addPngs(5);
+    useQueue.getState().convertNew();
+    await settle();
+    // poolSize (2) + 1 lane reading the next file.
+    expect(calls).toHaveLength(3);
+    await addPngs(1);
+    useQueue.getState().convertNew();
+    for (let n = 0; n < 6; n++) {
+      await vi.waitFor(() => expect(calls[n]).toBeDefined());
+      calls[n]?.finish();
+    }
+    await idle();
+    expect(statuses()).toEqual(Array(6).fill('done'));
+  });
+
+  it('re-runs the files when a setting of the target changes, not for other formats', async () => {
+    await addPngs(1);
+    useQueue.getState().convertNew();
+    await settle();
+    calls[0]?.finish();
+    await idle();
+
+    useQueue.getState().setOption('jpg', 'quality', 40);
+    expect(statuses()).toEqual(['done']);
+
+    useQueue.getState().setOption('webp', 'quality', 40);
+    expect(statuses()).toEqual(['idle']);
+    expect(useQueue.getState().settings).toEqual({ jpg: { quality: 40 }, webp: { quality: 40 } });
+  });
+
+  it('restarts a running file with the new settings', async () => {
+    await addPngs(1);
+    useQueue.getState().convertNew();
+    await settle();
+    const first = calls[0];
+    useQueue.getState().setOption('webp', 'lossless', true);
+    expect(first?.signal.aborted).toBe(true);
+    await vi.waitFor(() => expect(calls).toHaveLength(2));
+    expect(calls[1]?.options.lossless).toBe(true);
+    calls[1]?.finish();
+    await idle();
+    expect(statuses()).toEqual(['done']);
+  });
+
+  it('ignores invalid values and resets a format to its defaults', () => {
+    useQueue.getState().setOption('webp', 'quality', 'loud');
+    useQueue.getState().setOption('webp', 'palette', true);
+    expect(useQueue.getState().settings).toEqual({});
+    useQueue.getState().setOption('webp', 'quality', 30);
+    useQueue.getState().resetOptions('webp');
+    expect(useQueue.getState().settings).toEqual({});
+  });
+
+  it('cancels everything; auto-convert leaves cancelled files alone, Convert restarts them', async () => {
+    await addPngs(4);
+    useQueue.getState().convertNew();
+    await settle();
+    useQueue.getState().cancel();
+    expect(statuses()).toEqual(Array(4).fill('cancelled'));
+    expect(calls.every((c) => c.signal.aborted)).toBe(true);
+    await idle();
+
+    useQueue.getState().convertNew();
+    expect(statuses()).toEqual(Array(4).fill('cancelled'));
+
+    useQueue.getState().convertAll();
+    expect(statuses()).toEqual(Array(4).fill('queued'));
+    useQueue.getState().cancel();
+    await idle();
+  });
+
+  it('stops and retries one file', async () => {
+    await addPngs(2);
+    useQueue.getState().convertNew();
+    await settle();
+    const [a] = useQueue.getState().items;
+    if (!a) throw new Error('item missing');
+
+    useQueue.getState().cancelOne(a.id);
+    expect(statuses()).toEqual(['cancelled', 'converting']);
+    expect(calls[0]?.signal.aborted).toBe(true);
+    calls[1]?.finish();
+    await idle();
+    expect(statuses()).toEqual(['cancelled', 'done']);
+
+    useQueue.getState().retry(a.id);
+    await vi.waitFor(() => expect(calls).toHaveLength(3));
+    calls[2]?.finish();
+    await idle();
+    expect(statuses()).toEqual(['done', 'done']);
+  });
+
+  it('reports formats the device cannot convert yet', async () => {
+    await useQueue.getState().addFiles([new File([TIFF], 'scan.tif')]);
+    useQueue.getState().convertNew();
+    await idle();
+    expect(useQueue.getState().items[0]?.conversion).toEqual({
+      status: 'error',
+      problem: 'pending',
+    });
+    expect(calls).toHaveLength(0);
+  });
+});
+
+describe('target changes', () => {
+  it('re-runs the files when the smart default target is replaced (stored last target)', async () => {
+    const memory = new Map<string, string>();
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => memory.get(k) ?? null,
+      setItem: (k: string, v: string) => memory.set(k, v),
+    });
+    try {
+      useQueue.setState({ target: null });
+      await addPngs(1);
+      useQueue.setState((s) => ({
+        items: s.items.map((i) => ({
+          ...i,
+          conversion: { status: 'done', url: 'blob:x', name: '1.webp', size: 1, format: 'webp' },
+        })),
+      }));
+      useQueue.getState().setTarget('jpg');
+      expect(memory.get('imgalchemy:target')).toBe('jpg');
+      expect(statuses()).toEqual(['idle']);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});
+
+describe('stored settings', () => {
+  it('reads valid settings and the auto-convert choice', () => {
+    expect(
+      parseStoredSettings(
+        JSON.stringify({ formats: { jpg: { quality: 60, x: 1 } }, autoConvert: false }),
+      ),
+    ).toEqual({ settings: { jpg: { quality: 60 } }, autoConvert: false });
+  });
+
+  it('falls back to the defaults on missing or broken data', () => {
+    const defaults = { settings: {}, autoConvert: true };
+    expect(parseStoredSettings(null)).toEqual(defaults);
+    expect(parseStoredSettings('{not json')).toEqual(defaults);
+    expect(parseStoredSettings('42')).toEqual(defaults);
   });
 });
