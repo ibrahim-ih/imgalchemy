@@ -1,11 +1,10 @@
-import { writeFile } from 'node:fs/promises';
-
 import sharp from 'sharp';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { FastifyInstance } from 'fastify';
 
 import { magickEncodeArgs, parseFrames, parseRawSize, pickFrame } from '../src/lib/external.ts';
-import { type RunTool, hasTool, runTool, toolError } from '../src/lib/tools.ts';
+import { hasTool, runTool, toolError } from '../src/lib/tools.ts';
+import { createFakeTools } from './fake-tools.ts';
 import { convert, resultOf, testApp, waitForJob } from './helpers.ts';
 
 describe('ImageMagick helpers', () => {
@@ -82,29 +81,7 @@ describe('tool runner', () => {
  * sharp, so the API flow (checks, scratch files, cleanup) runs end to end without them.
  * The real tools are exercised by the Docker smoke tests in CI.
  */
-const calls: string[][] = [];
-const fakeTools: RunTool = async (file, args) => {
-  calls.push([file, ...args]);
-  const out = (prefixed: string) => prefixed.replace(/^[a-z0-9]+:/, '');
-  const gradient = () =>
-    sharp({ create: { width: 64, height: 48, channels: 3, background: '#3366cc' } });
-  if (file === 'magick' && args[0] === '-version') return 'Version: ImageMagick 7.1.2';
-  if (file === 'magick' && args[0] === 'identify') return '0 64 48\n';
-  if (file === 'magick') {
-    const target = String(args.at(-1));
-    if (target.startsWith('png32:')) await gradient().png().toFile(out(target));
-    else await writeFile(out(target), Buffer.from(target.startsWith('bmp3:') ? 'BMfake' : 'fake'));
-    return '';
-  }
-  if (file === 'raw-identify') return 'Image size:  64 x 48\n';
-  if (file === 'dcraw_emu') {
-    await gradient()
-      .tiff()
-      .toFile(String(args[args.indexOf('-Z') + 1]));
-    return '';
-  }
-  throw Object.assign(new Error('missing'), { code: 'ENOENT' });
-};
+const { run: fakeTools, calls } = createFakeTools();
 
 describe('formats through native tools (fake tools)', () => {
   let app: FastifyInstance;
