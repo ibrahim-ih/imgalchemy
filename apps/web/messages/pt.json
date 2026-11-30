@@ -81,7 +81,10 @@
     "downloadShort": "Baixar",
     "stop": "Parar a conversão de {name}",
     "retry": "Converter {name} novamente",
-    "retryShort": "Tentar de novo"
+    "retryShort": "Tentar de novo",
+    "badgeDevice": "No seu dispositivo",
+    "badgeCloud": "Nuvem segura",
+    "deleteFromServer": "Excluir {name} do nosso servidor agora"
   },
   "rejected": {
     "title": "{count, plural, one {Não foi possível adicionar # arquivo} other {Não foi possível adicionar # arquivos}}",
@@ -104,6 +107,10 @@
   "status": {
     "queued": "Aguardando…",
     "converting": "Convertendo…",
+    "uploading": "Enviando… {percent}",
+    "serverConverting": "Convertendo no nosso servidor seguro…",
+    "awaitingConsent": "Precisa do nosso servidor seguro: aguardando sua confirmação",
+    "skipped": "Ignorado: precisa do nosso servidor seguro",
     "cancelled": "Cancelado",
     "done": "Convertido para {format}",
     "smaller": "{percent} menor",
@@ -111,13 +118,19 @@
     "largerTip": "Maior que o original: tente outro formato ou uma qualidade menor.",
     "firstPage": "Só a primeira página foi convertida (o arquivo tem {pages} páginas).",
     "firstFrame": "GIF animado: só o primeiro quadro foi mantido.",
+    "deletedFromServer": "Excluído do nosso servidor.",
     "problem": {
       "corrupt": "Este arquivo parece danificado e não pôde ser lido.",
       "tooLarge": "Esta imagem é grande demais para converter neste dispositivo.",
       "unsupported": "Esta conversão não é possível.",
       "internal": "Algo deu errado. Tente novamente.",
-      "cloud": "Esta conversão precisa do nosso servidor seguro, em breve.",
-      "pending": "A conversão a partir de {format} chega em breve."
+      "cloud": "Nosso servidor seguro não está acessível agora. Tente novamente em instantes.",
+      "pending": "A conversão a partir de {format} chega em breve.",
+      "quota": "As conversões gratuitas na nuvem de hoje acabaram. Os formatos que o seu navegador converte continuam funcionando.",
+      "cloudTooLarge": "Este arquivo é grande demais para a conversão na nuvem (máx. {max}). Tente reduzi-lo primeiro.",
+      "offline": "Você está offline — tentaremos de novo quando voltar.",
+      "expired": "O arquivo convertido já foi excluído do nosso servidor. Converta-o novamente.",
+      "timeout": "A conversão demorou demais. Tente com um arquivo menor."
     }
   },
   "settings": {
@@ -148,5 +161,11 @@
     "effort": "Esforço",
     "icoSizes": "Tamanhos",
     "colors": "Cores"
+  },
+  "cloud": {
+    "notice": "{count, plural, one {# arquivo precisa do nosso servidor seguro.} other {# arquivos precisam do nosso servidor seguro.}} Eles são excluídos em até 1 hora.",
+    "learnMore": "Saiba mais",
+    "continue": "Continuar",
+    "skip": "{count, plural, one {Ignorar este arquivo} other {Ignorar estes arquivos}}"
   }
 }

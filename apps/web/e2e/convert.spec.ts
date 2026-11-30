@@ -234,15 +234,13 @@ test('the settings panel works with the keyboard', async ({ page }) => {
   await expect(button).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('sends formats without a local codec to the secure server path', async ({ page }) => {
+test('asks before sending formats without a local codec to the secure server', async ({ page }) => {
   await page.getByTestId('file-input').setInputFiles({
     name: 'layers.psd',
     mimeType: 'image/vnd.adobe.photoshop',
     buffer: Buffer.from([0x38, 0x42, 0x50, 0x53, 0, 1, 0, 0, 0, 0, 0, 0]),
   });
-  await expect(
-    page.getByText('This conversion needs our secure server, coming soon.'),
-  ).toBeVisible();
+  await expect(page.getByText('Needs our secure server: waiting for your OK')).toBeVisible();
 });
 
 test('reports a damaged file', async ({ page }) => {

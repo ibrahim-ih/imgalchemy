@@ -2,7 +2,9 @@ import { type FormatId, getFormat, isFormatId } from '@imgalchemy/formats';
 import { create } from 'zustand';
 
 import { LOCAL_ENCODABLE } from './engine/capabilities.ts';
+import type * as Cloud from './cloud/client.ts';
 import type * as Engine from './engine/convert.ts';
+import type * as Pool from './engine/pool.ts';
 import { planConversion } from './engine/router.ts';
 import { inspectFile } from './inspect.ts';
 import { cleanPattern, renderName, uniqueNames } from './naming.ts';
@@ -21,15 +23,34 @@ export type ConversionProblem =
   | 'tooLarge'
   | 'unsupported'
   | 'internal'
-  /** Needs the secure cloud (roadmap step 11). */
+  /** Our secure server can't be reached (but the device is online). */
   | 'cloud'
   /** The local codec for this format isn't shipped yet. */
-  | 'pending';
+  | 'pending'
+  /** Free daily cloud quota or rate limit reached (spec §10). */
+  | 'quota'
+  /** Over the cloud file size limit (spec §10: 50 MB). */
+  | 'cloudTooLarge'
+  /** No network: retried automatically when the device is back online (spec §5.2). */
+  | 'offline'
+  /** The result was deleted from the server before it could be downloaded. */
+  | 'expired'
+  | 'timeout';
 
 export type Conversion =
   | { status: 'idle' }
   | { status: 'queued' }
-  | { status: 'converting' }
+  | {
+      status: 'converting';
+      /** Cloud path only: sending the file, then converting on the server. */
+      stage?: 'upload' | 'server';
+      /** 0–100, when known. */
+      progress?: number;
+    }
+  /** Needs the secure server; waits for the user's answer to the cloud notice (spec §5.1). */
+  | { status: 'awaitingConsent' }
+  /** Needs the secure server and the user chose "Skip these files". */
+  | { status: 'skipped' }
   /** Stopped by the user: auto-convert leaves it alone until Retry or Convert. */
   | { status: 'cancelled' }
   /** The name isn't stored: it follows the rename pattern (see `downloadNames`). */
@@ -43,8 +64,16 @@ export type Conversion =
       pages?: number;
       /** Frames in an animated input (GIF): only the first one was kept. */
       frames?: number;
+      /** Converted by our server: its job, for "Delete from our server now". */
+      cloudJobId?: string;
+      cloudDeleted?: boolean;
     }
-  | { status: 'error'; problem: ConversionProblem };
+  | {
+      status: 'error';
+      problem: ConversionProblem;
+      /** Limit in bytes for `cloudTooLarge`. */
+      limit?: number;
+    };
 
 export interface QueueItem {
   id: string;
@@ -61,7 +90,12 @@ export interface QueueItem {
   conversion: Conversion;
   /** The current result was downloaded (alone or in a ZIP): no leave-page warning for it. */
   downloaded: boolean;
+  /** Where it is converted, once known (badge "On your device" / "Secure cloud"). */
+  where: 'device' | 'cloud' | null;
 }
+
+/** Answer to the cloud notice, remembered for the browser session (spec §5.1). */
+export type CloudConsent = 'ask' | 'granted' | 'denied';
 
 export interface RejectedFile {
   id: string;
@@ -82,6 +116,11 @@ interface QueueState {
   rename: string;
   /** True while files are being converted. */
   converting: boolean;
+  cloudConsent: CloudConsent;
+  /** "Continue" / "Skip these files" on the cloud notice. */
+  setCloudConsent: (consent: 'granted' | 'denied') => void;
+  /** "Delete from our server now" on a cloud result. */
+  deleteFromServer: (id: string) => Promise<void>;
   setTarget: (format: FormatId) => void;
   setOption: (format: FormatId, key: string, value: OptionValue) => void;
   resetOptions: (format: FormatId) => void;
@@ -130,6 +169,26 @@ function writeStorage(key: string, value: string) {
     localStorage.setItem(key, value);
   } catch {
     // Same as above: nothing to remember, nothing breaks.
+  }
+}
+
+const CLOUD_CONSENT_KEY = 'imgalchemy:cloud-consent';
+
+function readConsent(): CloudConsent {
+  try {
+    const value =
+      typeof sessionStorage === 'undefined' ? null : sessionStorage.getItem(CLOUD_CONSENT_KEY);
+    return value === 'granted' || value === 'denied' ? value : 'ask';
+  } catch {
+    return 'ask';
+  }
+}
+
+function saveConsent(consent: CloudConsent) {
+  try {
+    sessionStorage.setItem(CLOUD_CONSENT_KEY, consent);
+  } catch {
+    // Not remembered: the notice will simply ask again.
   }
 }
 
@@ -200,11 +259,35 @@ const PROBLEM_BY_CODE: Record<string, ConversionProblem> = {
   CORRUPT_FILE: 'corrupt',
   TOO_MANY_PIXELS: 'tooLarge',
   UNSUPPORTED_PAIR: 'unsupported',
-  NEEDS_SERVER: 'cloud',
 };
 
-/** One controller per running file; aborting it kills that file's worker job. */
+/** API error codes (spec §9) → what the card says. NETWORK: see `cloudProblem`. */
+const CLOUD_PROBLEM: Record<string, ConversionProblem> = {
+  QUOTA_EXCEEDED: 'quota',
+  RATE_LIMITED: 'quota',
+  FILE_TOO_LARGE: 'cloudTooLarge',
+  TOO_MANY_PIXELS: 'tooLarge',
+  CORRUPT_FILE: 'corrupt',
+  UNSUPPORTED_INPUT: 'unsupported',
+  UNSUPPORTED_OUTPUT: 'unsupported',
+  UNSUPPORTED_PAIR: 'unsupported',
+  MISMATCHED_TYPE: 'unsupported',
+  JOB_EXPIRED: 'expired',
+  JOB_NOT_FOUND: 'expired',
+  TIMEOUT: 'timeout',
+};
+
+export function cloudProblem(code: string, online: boolean): ConversionProblem {
+  if (code === 'NETWORK') return online ? 'cloud' : 'offline';
+  return CLOUD_PROBLEM[code] ?? 'internal';
+}
+
+const isOnline = () => typeof navigator === 'undefined' || navigator.onLine !== false;
+
+/** One controller per running file; aborting it kills that file's worker job or upload. */
 const running = new Map<string, AbortController>();
+/** Server jobs of the files being converted in the cloud, deleted if the user cancels. */
+const cloudJobs = new Map<string, string>();
 
 /** Aborts the running conversions (all, or the given ids) without touching their status. */
 function abortRunning(ids?: readonly string[]) {
@@ -212,6 +295,13 @@ function abortRunning(ids?: readonly string[]) {
     if (!ids || ids.includes(id)) {
       controller.abort();
       running.delete(id);
+    }
+  }
+  // Don't leave abandoned files on the server for an hour: delete them now (best effort).
+  for (const [id, jobId] of cloudJobs) {
+    if (!ids || ids.includes(id)) {
+      cloudJobs.delete(id);
+      void import('./cloud/client.ts').then((c) => c.deleteJob(jobId)).catch(() => undefined);
     }
   }
 }
@@ -236,7 +326,9 @@ export const useQueue = create<QueueState>()((set, get) => {
         switch (i.conversion.status) {
           case 'done':
           case 'error':
-            return { ...i, conversion: { status: 'idle' } };
+          case 'awaitingConsent':
+          case 'skipped':
+            return { ...i, conversion: { status: 'idle' }, where: null };
           case 'converting':
             return { ...i, conversion: { status: 'queued' } };
           default:
@@ -252,6 +344,10 @@ export const useQueue = create<QueueState>()((set, get) => {
     const to = targetFor(get());
     const options = optionsFor(to, get().settings[to]);
     const plan = planConversion(item.format, to, options);
+    if (plan.kind === 'cloud') {
+      await viaCloud(item, to, options);
+      return;
+    }
     if (plan.kind !== 'local') {
       const problem = plan.kind === 'impossible' ? 'unsupported' : plan.kind;
       update(item.id, { status: 'error', problem });
@@ -259,7 +355,11 @@ export const useQueue = create<QueueState>()((set, get) => {
     }
     const controller = new AbortController();
     running.set(item.id, controller);
-    update(item.id, { status: 'converting' });
+    set((s) => ({
+      items: s.items.map((i) =>
+        i.id === item.id ? { ...i, where: 'device', conversion: { status: 'converting' } } : i,
+      ),
+    }));
     try {
       const result = await engineModule.convertLocally(
         item.file,
@@ -294,7 +394,100 @@ export const useQueue = create<QueueState>()((set, get) => {
     } catch (error) {
       if (controller.signal.aborted) return;
       const code = error instanceof Error && 'code' in error ? String(error.code) : '';
+      if (running.get(item.id) === controller) running.delete(item.id);
+      // e.g. a HEIC that Safari's decoder refuses: our server can still read it.
+      if (code === 'NEEDS_SERVER') {
+        await viaCloud(item, to, options);
+        return;
+      }
       update(item.id, { status: 'error', problem: PROBLEM_BY_CODE[code] ?? 'internal' });
+    } finally {
+      if (running.get(item.id) === controller) running.delete(item.id);
+    }
+  };
+
+  const setItem = (id: string, patch: Partial<QueueItem>) =>
+    set((s) => ({ items: s.items.map((i) => (i.id === id ? { ...i, ...patch } : i)) }));
+
+  /**
+   * The cloud path (spec §5.1, §7.3): only with the user's consent; upload with progress, server
+   * progress over SSE, then the result comes back into the queue like a local one.
+   */
+  const viaCloud = async (
+    item: QueueItem,
+    to: FormatId,
+    options: ReturnType<typeof optionsFor>,
+  ) => {
+    const consent = get().cloudConsent;
+    if (consent !== 'granted') {
+      setItem(item.id, {
+        where: 'cloud',
+        conversion: { status: consent === 'denied' ? 'skipped' : 'awaitingConsent' },
+      });
+      return;
+    }
+    const controller = new AbortController();
+    running.set(item.id, controller);
+    const progress = (stage: 'upload' | 'server', percent: number) =>
+      setItem(item.id, {
+        where: 'cloud',
+        conversion: { status: 'converting', stage, progress: Math.round(percent) },
+      });
+    progress('upload', 0);
+    let client: typeof Cloud | null = null;
+    try {
+      client = await import('./cloud/client.ts');
+      const { jobId } = await client.upload(
+        item.file,
+        to,
+        options,
+        (fraction) => progress('upload', fraction * 100),
+        controller.signal,
+      );
+      cloudJobs.set(item.id, jobId);
+      progress('server', 0);
+      const job = await client.follow(jobId, controller.signal, (j) =>
+        progress('server', j.progress),
+      );
+      if (job.status !== 'done' || !job.result) {
+        throw new client.CloudError(
+          job.status === 'expired' ? 'JOB_EXPIRED' : (job.error?.code ?? 'INTERNAL'),
+          job.error?.message ?? 'The conversion failed.',
+        );
+      }
+      const blob = await client.fetchResult(job.result.url, controller.signal);
+      if (controller.signal.aborted) return;
+      cloudJobs.delete(item.id);
+      setItem(item.id, {
+        downloaded: false,
+        conversion: {
+          status: 'done',
+          blob,
+          url: URL.createObjectURL(blob),
+          size: blob.size,
+          format: to,
+          cloudJobId: jobId,
+        },
+      });
+    } catch (error) {
+      if (controller.signal.aborted) return;
+      cloudJobs.delete(item.id);
+      const code = error instanceof Error && 'code' in error ? String(error.code) : 'INTERNAL';
+      const details =
+        error instanceof Error && 'details' in error
+          ? (error.details as { limit?: unknown } | undefined)
+          : undefined;
+      // Offline, every failure (upload, stream, even loading this code) is "offline".
+      const problem = isOnline() ? cloudProblem(code, true) : 'offline';
+      setItem(item.id, {
+        conversion: {
+          status: 'error',
+          problem,
+          ...(problem === 'cloudTooLarge' && typeof details?.limit === 'number'
+            ? { limit: details.limit }
+            : {}),
+        },
+      });
     } finally {
       if (running.get(item.id) === controller) running.delete(item.id);
     }
@@ -311,10 +504,25 @@ export const useQueue = create<QueueState>()((set, get) => {
     runner ??= (async () => {
       set({ converting: true });
       // The engine (workers, codecs) is only downloaded once the user converts something.
-      const [engineModule, { poolSize }] = await Promise.all([
-        import('./engine/convert.ts'),
-        import('./engine/pool.ts'),
-      ]);
+      let modules: [typeof Engine, typeof Pool];
+      try {
+        modules = await Promise.all([import('./engine/convert.ts'), import('./engine/pool.ts')]);
+      } catch {
+        // Its code couldn't be downloaded (offline before the first conversion): say so on every
+        // waiting file; they go again when the device is back online.
+        const problem: ConversionProblem = isOnline() ? 'internal' : 'offline';
+        set((s) => ({
+          converting: false,
+          items: s.items.map((i) =>
+            i.conversion.status === 'queued'
+              ? { ...i, conversion: { status: 'error', problem } }
+              : i,
+          ),
+        }));
+        runner = null;
+        return;
+      }
+      const [engineModule, { poolSize }] = modules;
       // Which inputs this browser reads by itself (HEIC on Safari), before planning any file.
       await engineModule.probeBrowserDecoders();
       const claimed = new Set<string>();
@@ -352,6 +560,13 @@ export const useQueue = create<QueueState>()((set, get) => {
 
   const stopped = (status: Conversion['status']) => status === 'queued' || status === 'converting';
 
+  // Spec §5.2: files that failed because the device was offline go again once it's back.
+  if (typeof window !== 'undefined') {
+    window.addEventListener('online', () =>
+      enqueue((i) => i.conversion.status === 'error' && i.conversion.problem === 'offline'),
+    );
+  }
+
   return {
     items: [],
     rejected: [],
@@ -360,6 +575,37 @@ export const useQueue = create<QueueState>()((set, get) => {
     autoConvert: stored.autoConvert,
     rename: stored.rename,
     converting: false,
+    cloudConsent: readConsent(),
+
+    setCloudConsent: (consent) => {
+      saveConsent(consent);
+      set({ cloudConsent: consent });
+      if (consent === 'granted') {
+        enqueue((i) => i.conversion.status === 'awaitingConsent');
+      } else {
+        set((s) => ({
+          items: s.items.map((i) =>
+            i.conversion.status === 'awaitingConsent'
+              ? { ...i, conversion: { status: 'skipped' } }
+              : i,
+          ),
+        }));
+      }
+    },
+
+    deleteFromServer: async (id) => {
+      const item = get().items.find((i) => i.id === id);
+      if (item?.conversion.status !== 'done' || !item.conversion.cloudJobId) return;
+      const client = await import('./cloud/client.ts');
+      await client.deleteJob(item.conversion.cloudJobId);
+      set((s) => ({
+        items: s.items.map((i) =>
+          i.id === id && i.conversion.status === 'done'
+            ? { ...i, conversion: { ...i.conversion, cloudDeleted: true } }
+            : i,
+        ),
+      }));
+    },
 
     setTarget: (format) => {
       // Compare first: the smart default reads the stored last target.
@@ -458,6 +704,7 @@ export const useQueue = create<QueueState>()((set, get) => {
           height: null,
           conversion: { status: 'idle' },
           downloaded: false,
+          where: null,
         });
       }
       set((s) => ({ items: [...s.items, ...items], rejected: [...s.rejected, ...rejected] }));

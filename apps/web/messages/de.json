@@ -81,7 +81,10 @@
     "downloadShort": "Herunterladen",
     "stop": "Umwandlung von {name} stoppen",
     "retry": "{name} erneut umwandeln",
-    "retryShort": "Erneut versuchen"
+    "retryShort": "Erneut versuchen",
+    "badgeDevice": "Auf deinem Gerät",
+    "badgeCloud": "Sichere Cloud",
+    "deleteFromServer": "{name} jetzt von unserem Server löschen"
   },
   "rejected": {
     "title": "{count, plural, one {# Datei konnte nicht hinzugefügt werden} other {# Dateien konnten nicht hinzugefügt werden}}",
@@ -104,6 +107,10 @@
   "status": {
     "queued": "Wartet…",
     "converting": "Wird umgewandelt…",
+    "uploading": "Wird hochgeladen… {percent}",
+    "serverConverting": "Umwandlung auf unserem sicheren Server…",
+    "awaitingConsent": "Braucht unseren sicheren Server: wartet auf dein OK",
+    "skipped": "Übersprungen: braucht unseren sicheren Server",
     "cancelled": "Abgebrochen",
     "done": "In {format} umgewandelt",
     "smaller": "{percent} kleiner",
@@ -111,13 +118,19 @@
     "largerTip": "Größer als das Original: Versuche ein anderes Format oder eine niedrigere Qualität.",
     "firstPage": "Nur die erste Seite wurde umgewandelt (die Datei hat {pages} Seiten).",
     "firstFrame": "Animiertes GIF: Nur das erste Bild wurde übernommen.",
+    "deletedFromServer": "Von unserem Server gelöscht.",
     "problem": {
       "corrupt": "Diese Datei scheint beschädigt zu sein und konnte nicht gelesen werden.",
       "tooLarge": "Dieses Bild ist zu groß, um es auf diesem Gerät umzuwandeln.",
       "unsupported": "Diese Umwandlung ist nicht möglich.",
       "internal": "Etwas ist schiefgelaufen. Versuche es erneut.",
-      "cloud": "Diese Umwandlung braucht unseren sicheren Server, bald verfügbar.",
-      "pending": "Die Umwandlung aus {format} kommt bald."
+      "cloud": "Unser sicherer Server ist gerade nicht erreichbar. Versuche es gleich noch einmal.",
+      "pending": "Die Umwandlung aus {format} kommt bald.",
+      "quota": "Die kostenlosen Cloud-Umwandlungen für heute sind aufgebraucht. Formate, die dein Browser umwandelt, funktionieren weiterhin.",
+      "cloudTooLarge": "Diese Datei ist zu groß für die Umwandlung in der Cloud (max. {max}). Verkleinere sie zuerst.",
+      "offline": "Du bist offline – neuer Versuch, sobald du wieder online bist.",
+      "expired": "Die umgewandelte Datei wurde bereits von unserem Server gelöscht. Wandle sie erneut um.",
+      "timeout": "Die Umwandlung hat zu lange gedauert. Versuche es mit einer kleineren Datei."
     }
   },
   "settings": {
@@ -148,5 +161,11 @@
     "effort": "Aufwand",
     "icoSizes": "Größen",
     "colors": "Farben"
+  },
+  "cloud": {
+    "notice": "{count, plural, one {# Datei braucht unseren sicheren Server.} other {# Dateien brauchen unseren sicheren Server.}} Sie werden innerhalb von 1 Stunde gelöscht.",
+    "learnMore": "Mehr erfahren",
+    "continue": "Weiter",
+    "skip": "{count, plural, one {Diese Datei überspringen} other {Diese Dateien überspringen}}"
   }
 }

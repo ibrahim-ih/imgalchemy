@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   defaultTarget,
   downloadNames,
+  cloudProblem,
   hasUnsavedWork,
   parseStoredSettings,
   useQueue,
@@ -17,6 +18,32 @@ interface Call {
   finish: (pages?: number) => void;
 }
 const calls: Call[] = [];
+
+/** The fake API: what each cloud call does, set per test. */
+const cloud = {
+  upload: vi.fn(),
+  follow: vi.fn(),
+  fetchResult: vi.fn(),
+  deleteJob: vi.fn(),
+};
+vi.mock('./cloud/client.ts', () => {
+  class CloudError extends Error {
+    constructor(
+      readonly code: string,
+      message: string,
+      readonly details?: Record<string, unknown>,
+    ) {
+      super(message);
+    }
+  }
+  return {
+    CloudError,
+    upload: (...args: unknown[]) => cloud.upload(...args),
+    follow: (...args: unknown[]) => cloud.follow(...args),
+    fetchResult: (...args: unknown[]) => cloud.fetchResult(...args),
+    deleteJob: (...args: unknown[]) => cloud.deleteJob(...args),
+  };
+});
 
 vi.mock('./engine/pool.ts', () => ({ poolSize: () => 2 }));
 vi.mock('./engine/convert.ts', () => ({
@@ -46,8 +73,24 @@ const TIFF = Uint8Array.from([0x49, 0x49, 0x2a, 0, 8, 0, 0, 0]);
 
 beforeEach(() => {
   useQueue.getState().clear();
-  useQueue.setState({ target: 'webp', settings: {}, autoConvert: true });
+  useQueue.setState({ target: 'webp', settings: {}, autoConvert: true, cloudConsent: 'ask' });
   calls.length = 0;
+  for (const fn of Object.values(cloud)) fn.mockReset();
+  cloud.upload.mockImplementation(async (_f, _to, _o, onProgress: (n: number) => void) => {
+    onProgress(0.5);
+    return { jobId: 'job-1', expiresAt: '2026-11-30T13:00:00.000Z' };
+  });
+  cloud.follow.mockImplementation(async (_id, _signal, onUpdate: (j: unknown) => void) => {
+    onUpdate({ status: 'processing', progress: 40 });
+    return {
+      id: 'job-1',
+      status: 'done',
+      progress: 100,
+      result: { url: '/v1/files/t', size: 3, width: 2, height: 2, format: 'webp' },
+    };
+  });
+  cloud.fetchResult.mockResolvedValue(new Blob(['abc'], { type: 'image/webp' }));
+  cloud.deleteJob.mockResolvedValue(undefined);
 });
 
 const statuses = () => useQueue.getState().items.map((i) => i.conversion.status);
@@ -245,16 +288,16 @@ describe('conversion runner', () => {
     expect(statuses()).toEqual(['done', 'done']);
   });
 
-  it('sends formats without a local codec to the cloud path', async () => {
-    const PSD = Uint8Array.from([0x38, 0x42, 0x50, 0x53, 0, 1, 0, 0]);
+  it('asks before sending formats without a local codec to the cloud', async () => {
     await useQueue.getState().addFiles([new File([PSD], 'layers.psd')]);
     useQueue.getState().convertNew();
     await idle();
-    expect(useQueue.getState().items[0]?.conversion).toEqual({
-      status: 'error',
-      problem: 'cloud',
+    expect(useQueue.getState().items[0]).toMatchObject({
+      where: 'cloud',
+      conversion: { status: 'awaitingConsent' },
     });
     expect(calls).toHaveLength(0);
+    expect(cloud.upload).not.toHaveBeenCalled();
   });
 
   it('converts TIFF on the device and keeps the page count', async () => {
@@ -272,10 +315,119 @@ describe('conversion runner', () => {
     await useQueue.getState().addFiles([new File([HEIC], 'IMG_0001.HEIC')]);
     useQueue.getState().convertNew();
     await idle();
+    expect(useQueue.getState().items[0]?.conversion).toEqual({ status: 'awaitingConsent' });
+  });
+});
+
+const PSD = Uint8Array.from([0x38, 0x42, 0x50, 0x53, 0, 1, 0, 0]);
+
+describe('cloud path', () => {
+  const addPsd = async () => {
+    await useQueue.getState().addFiles([new File([PSD], 'layers.psd')]);
+    useQueue.getState().convertNew();
+    await idle();
+  };
+
+  it('converts on the server once the user continues, with progress, into the same queue', async () => {
+    await addPsd();
+    const seen: unknown[] = [];
+    const stop = useQueue.subscribe((s) => seen.push(s.items[0]?.conversion));
+    useQueue.getState().setCloudConsent('granted');
+    await idle();
+    stop();
+    expect(seen).toContainEqual({ status: 'converting', stage: 'upload', progress: 50 });
+    expect(seen).toContainEqual({ status: 'converting', stage: 'server', progress: 40 });
+    expect(useQueue.getState().items[0]).toMatchObject({
+      where: 'cloud',
+      downloaded: false,
+      conversion: { status: 'done', format: 'webp', size: 3, cloudJobId: 'job-1' },
+    });
+    // Only API options are sent along (registry + keepMetadata, no "rename").
+    expect(cloud.upload.mock.calls[0]?.[1]).toBe('webp');
+    const { items, rename } = useQueue.getState();
+    expect([...downloadNames(items, rename).values()]).toEqual(['layers.webp']);
+  });
+
+  it('skips the files when the user says no, and remembers it for the next ones', async () => {
+    await addPsd();
+    useQueue.getState().setCloudConsent('denied');
+    expect(statuses()).toEqual(['skipped']);
+    await addPsd();
+    expect(statuses()).toEqual(['skipped', 'skipped']);
+    expect(cloud.upload).not.toHaveBeenCalled();
+  });
+
+  it('translates API errors for the card', async () => {
+    useQueue.setState({ cloudConsent: 'granted' });
+    cloud.upload.mockRejectedValueOnce(
+      Object.assign(new Error('big'), { code: 'FILE_TOO_LARGE', details: { limit: 52428800 } }),
+    );
+    await addPsd();
     expect(useQueue.getState().items[0]?.conversion).toEqual({
       status: 'error',
-      problem: 'cloud',
+      problem: 'cloudTooLarge',
+      limit: 52428800,
     });
+    expect(cloudProblem('QUOTA_EXCEEDED', true)).toBe('quota');
+    expect(cloudProblem('RATE_LIMITED', true)).toBe('quota');
+    expect(cloudProblem('NETWORK', false)).toBe('offline');
+    expect(cloudProblem('NETWORK', true)).toBe('cloud');
+    expect(cloudProblem('JOB_EXPIRED', true)).toBe('expired');
+    expect(cloudProblem('UNSUPPORTED_INPUT', true)).toBe('unsupported');
+    expect(cloudProblem('WHATEVER', true)).toBe('internal');
+  });
+
+  it('reports a failed server job', async () => {
+    useQueue.setState({ cloudConsent: 'granted' });
+    cloud.follow.mockResolvedValueOnce({
+      status: 'error',
+      progress: 0,
+      error: { code: 'CORRUPT_FILE', message: 'x' },
+    });
+    await addPsd();
+    expect(useQueue.getState().items[0]?.conversion).toEqual({
+      status: 'error',
+      problem: 'corrupt',
+    });
+  });
+
+  it('deletes a result from the server on request', async () => {
+    useQueue.setState({ cloudConsent: 'granted' });
+    await addPsd();
+    const [item] = useQueue.getState().items;
+    if (!item) throw new Error('item missing');
+    await useQueue.getState().deleteFromServer(item.id);
+    expect(cloud.deleteJob).toHaveBeenCalledWith('job-1');
+    expect(useQueue.getState().items[0]?.conversion).toMatchObject({ cloudDeleted: true });
+  });
+
+  it('cancelling a cloud conversion deletes its server job', async () => {
+    useQueue.setState({ cloudConsent: 'granted' });
+    cloud.follow.mockImplementationOnce(
+      (_id, signal: AbortSignal) =>
+        new Promise((_, reject) => signal.addEventListener('abort', () => reject(new Error('x')))),
+    );
+    await useQueue.getState().addFiles([new File([PSD], 'layers.psd')]);
+    useQueue.getState().convertNew();
+    await vi.waitFor(() => expect(cloud.follow).toHaveBeenCalled());
+    useQueue.getState().cancel();
+    await idle();
+    await vi.waitFor(() => expect(cloud.deleteJob).toHaveBeenCalledWith('job-1'));
+    expect(statuses()).toEqual(['cancelled']);
+  });
+
+  it('remembers the answer for the browser session', () => {
+    const memory = new Map<string, string>();
+    vi.stubGlobal('sessionStorage', {
+      getItem: (k: string) => memory.get(k) ?? null,
+      setItem: (k: string, v: string) => memory.set(k, v),
+    });
+    try {
+      useQueue.getState().setCloudConsent('denied');
+      expect(memory.get('imgalchemy:cloud-consent')).toBe('denied');
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
 
