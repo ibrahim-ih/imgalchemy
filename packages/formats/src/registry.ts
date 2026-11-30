@@ -222,10 +222,11 @@ export const FORMATS: Readonly<Record<FormatId, FormatDef>> = {
     magic: ['heic', 'heix', 'heim', 'heis', 'hevc', 'hevx', 'mif1', 'msf1'].map(ftyp),
     // Native = Safari's own decoder (macOS, iOS); the web app checks the browser at runtime.
     decode: ['native', 'wasm', 'server'],
-    // HEIC output is server only and waits on the HEVC legal check (open decision #5).
-    encode: ['server'],
+    // Input only: no HEVC encoder anywhere (x265 is GPL, and HEIC output waits on the HEVC
+    // legal check, open decision #5; decided for step 10).
+    encode: [],
     features: { ...NO_FEATURES, transparency: true, lossy: true, metadata: true },
-    options: [quality(80)],
+    options: [],
     seo: { popularAsSource: true, popularAsTarget: false },
   },
   svg: {

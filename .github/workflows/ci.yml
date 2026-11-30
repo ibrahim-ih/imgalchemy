@@ -89,3 +89,41 @@ jobs:
           name: playwright-report
           path: apps/web/test-results/
           retention-days: 7
+
+  # API image with the native codecs (roadmap step 10), in parallel with `ci`.
+  docker:
+    name: docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: docker/setup-buildx-action@v4
+
+      - name: Build the API image (layer cache in GitHub Actions)
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/api.Dockerfile
+          tags: imgalchemy-api:local
+          load: true
+          cache-from: type=gha,scope=api-image
+          cache-to: type=gha,mode=max,scope=api-image
+
+      - name: Start api + redis
+        run: docker compose -f docker/docker-compose.yml up -d --no-build --wait --wait-timeout 120
+        env:
+          # Every smoke-test request comes from one IP: raise the per-IP limits (not removed).
+          RATE_LIMIT_PER_MINUTE: '1000'
+          FREE_DAILY_QUOTA: '1000'
+
+      - name: Smoke tests (every native codec, magic bytes, hardening)
+        run: docker/smoke-test.sh http://localhost:4000
+
+      - name: API logs
+        if: failure()
+        run: docker compose -f docker/docker-compose.yml logs api
+
+      - name: Stop
+        if: always()
+        run: docker compose -f docker/docker-compose.yml down -v

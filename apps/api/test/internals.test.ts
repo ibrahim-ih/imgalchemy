@@ -12,7 +12,7 @@ import { RedisQuota } from '../src/lib/quota.ts';
 import { parseFailure } from '../src/queue/bullmq.ts';
 import { MemoryQueue } from '../src/queue/memory.ts';
 import type { JobData, JobResult } from '../src/queue/types.ts';
-import { form, png, testApp } from './helpers.ts';
+import { form, noTools, png, testApp } from './helpers.ts';
 
 const NOW = Date.UTC(2026, 10, 30, 12);
 const job = (id: string): JobData => ({
@@ -154,9 +154,12 @@ describe('convertImage', () => {
         path.join(dir, 'out.avif'),
         'avif',
         { effort: 9 },
+        { maxPixels: 1e8, timeoutMs: 1 },
         {
-          maxPixels: 1e8,
-          timeoutMs: 1,
+          from: 'png',
+          run: noTools,
+          temp: (n) => path.join(dir, n),
+          quantizeWithMagick: new Set(),
         },
       ),
     ).rejects.toMatchObject({ code: 'TIMEOUT' });
@@ -178,6 +181,12 @@ describe('convertImage', () => {
         'psd',
         {},
         { maxPixels: 1e8, timeoutMs: 5000 },
+        {
+          from: 'png',
+          run: noTools,
+          temp: (n) => path.join(dir, n),
+          quantizeWithMagick: new Set(),
+        },
       ),
     ).rejects.toMatchObject({ code: 'UNSUPPORTED_OUTPUT' });
   });

@@ -11,6 +11,7 @@ import { ApiError } from './lib/errors.ts';
 import { CLEANUP_EVERY_MS, cleanup, makeProcessor } from './lib/jobs.ts';
 import { MemoryQuota, RedisQuota } from './lib/quota.ts';
 import { LocalStorage } from './lib/storage.ts';
+import { type RunTool, runTool } from './lib/tools.ts';
 import { BullQueue } from './queue/bullmq.ts';
 import { MemoryQueue } from './queue/memory.ts';
 import { convertRoutes } from './routes/convert.ts';
@@ -26,6 +27,9 @@ export interface BuildAppOptions {
   now?: () => number;
   /** Redis key prefix for BullMQ and quotas (tests isolate their runs with it). */
   redisPrefix?: string;
+  /** Native tools runner and PATH lookup, replaced in tests. */
+  run?: RunTool;
+  which?: (name: string) => Promise<boolean>;
 }
 
 declare module 'fastify' {
@@ -45,6 +49,8 @@ export async function buildApp({
   logger,
   now = Date.now,
   redisPrefix,
+  run = runTool,
+  which,
 }: BuildAppOptions): Promise<FastifyInstance> {
   // Spec §11: no IPs, file names or download tokens in the logs.
   const serializers = {
@@ -67,7 +73,8 @@ export async function buildApp({
 
   const storage = new LocalStorage(env.STORAGE_LOCAL_DIR);
   await storage.init();
-  const processor = makeProcessor(env, storage);
+  const capabilities = await detectCapabilities(run, which);
+  const processor = makeProcessor(env, storage, run, capabilities);
   const bull = env.REDIS_URL
     ? new BullQueue(processor, {
         url: env.REDIS_URL,
@@ -80,10 +87,11 @@ export async function buildApp({
     env,
     storage,
     queue: bull ?? new MemoryQueue(processor, env.WORKER_CONCURRENCY),
-    capabilities: await detectCapabilities(),
+    capabilities,
     quota: bull
       ? new RedisQuota(bull.redis, `${redisPrefix ?? 'imgalchemy'}:quota`)
       : new MemoryQuota(),
+    run,
     now,
   };
   app.decorate('ctx', ctx);

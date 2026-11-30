@@ -4,10 +4,19 @@ import type { ApiContext } from '../context.ts';
 import type { Env } from '../env.ts';
 import type { Processor } from '../queue/types.ts';
 import { convertImage } from './convert.ts';
+import type { Capabilities } from './capabilities.ts';
 import type { LocalStorage } from './storage.ts';
+import type { RunTool } from './tools.ts';
 
-/** Runs a conversion job. The input is deleted as soon as the job ends, whatever happened. */
-export function makeProcessor(env: Env, storage: LocalStorage): Processor {
+const TEMPS = ['decoded.png', 'decoded.tiff', 'encoded.png'] as const;
+
+/** Runs a conversion job. Input and scratch files are deleted as soon as the job ends. */
+export function makeProcessor(
+  env: Env,
+  storage: LocalStorage,
+  run: RunTool,
+  capabilities: Capabilities,
+): Processor {
   return async (data, progress) => {
     const file = `output.${getFormat(data.to).extensions[0] ?? data.to}`;
     try {
@@ -18,13 +27,19 @@ export function makeProcessor(env: Env, storage: LocalStorage): Processor {
         data.to,
         data.options,
         { maxPixels: env.MAX_PIXELS, timeoutMs: env.JOB_TIMEOUT_MS },
+        {
+          from: data.from,
+          run,
+          temp: (name) => storage.path(data.id, name),
+          quantizeWithMagick: capabilities.quantizeWithMagick,
+        },
       );
       return { format: data.to, file, ...output };
     } catch (error) {
       await storage.remove(data.id, file);
       throw error;
     } finally {
-      await storage.remove(data.id, 'input');
+      await Promise.all(['input', ...TEMPS].map((name) => storage.remove(data.id, name)));
     }
   };
 }

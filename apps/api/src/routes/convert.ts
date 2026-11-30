@@ -35,6 +35,9 @@ export function convertRoutes(ctx: ApiContext): FastifyPluginAsync {
         let to: unknown;
         let rawOptions = '{}';
         let hasFile = false;
+        // Only used as an extension hint for formats without a reliable signature (TGA,
+        // TIFF-based RAW like DNG/NEF). Never logged or stored.
+        let fileName = '';
         for await (const part of request.parts()) {
           if (part.type === 'file') {
             if (part.fieldname !== 'file' || hasFile) {
@@ -42,6 +45,7 @@ export function convertRoutes(ctx: ApiContext): FastifyPluginAsync {
               throw new ApiError('VALIDATION_ERROR', 'Send exactly one file, in the "file" field.');
             }
             hasFile = true;
+            fileName = part.filename;
             await storage.write(id, 'input', part.file);
           } else if (part.fieldname === 'to') {
             to = part.value;
@@ -69,7 +73,7 @@ export function convertRoutes(ctx: ApiContext): FastifyPluginAsync {
         }
 
         // Never trust the extension or the sent type: magic bytes only (spec §11).
-        const from = detect(await readHead(storage.path(id, 'input')));
+        const from = detect(await readHead(storage.path(id, 'input')), fileName);
         if (!from || !capabilities.decode.has(from)) {
           throw new ApiError(
             'UNSUPPORTED_INPUT',
@@ -86,7 +90,13 @@ export function convertRoutes(ctx: ApiContext): FastifyPluginAsync {
             { format: target },
           );
         }
-        await checkInput(storage.path(id, 'input'), env.MAX_PIXELS);
+        await checkInput(
+          storage.path(id, 'input'),
+          from,
+          env.MAX_PIXELS,
+          ctx.run,
+          env.JOB_TIMEOUT_MS,
+        );
 
         const at = now();
         if (

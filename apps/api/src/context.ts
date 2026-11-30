@@ -2,6 +2,7 @@ import type { Env } from './env.ts';
 import type { Capabilities } from './lib/capabilities.ts';
 import type { QuotaStore } from './lib/quota.ts';
 import type { LocalStorage } from './lib/storage.ts';
+import type { RunTool } from './lib/tools.ts';
 import type { JobQueue, JobState } from './queue/types.ts';
 
 /** What the routes share. `now` is injectable so tests can move time (TTL, quotas). */
@@ -11,6 +12,8 @@ export interface ApiContext {
   queue: JobQueue;
   capabilities: Capabilities;
   quota: QuotaStore;
+  /** Native tools runner (ImageMagick, LibRaw), injectable for tests. */
+  run: RunTool;
   now: () => number;
 }
 
