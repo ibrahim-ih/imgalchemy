@@ -27,5 +27,12 @@ Use logical utilities (`ms-*`, `pe-*`, `start-*`, `text-start`…). ESLint rejec
 
 - `lib/store.ts`: Zustand store for the queue (items, rejected files). Every way in (drop, click, paste, folder) calls `addFiles`.
 - `lib/inspect.ts`: reads the first bytes of each file and runs `detect()` from `@imgalchemy/formats`; the extension is only a hint.
-- Thumbnails are object URLs for formats the browser can show (JPG, PNG, WebP, GIF, AVIF, BMP, SVG, ICO); they are revoked when files are removed. Other formats (HEIC, TIFF…) show their format chip until their codecs arrive (step 8).
+- Thumbnails are object URLs for formats the browser may show (JPG, PNG, WebP, GIF, AVIF, BMP, SVG, ICO, plus HEIC and TIFF in Safari); they are revoked when files are removed. When the browser can't show one, the card shows the format chip.
+
+## Local codecs
+
+- `lib/engine/local/codecs.ts` (in the worker): browser decoder first, then our decoders, all loaded on first use: jSquash JPEG/PNG/WebP/AVIF, JPEG XL (`@jsquash/jxl`, decoder only), TIFF (`utif2`, first page; the card says when a file has more pages). Encoders: native canvas, jSquash, `gifenc` (static GIF), and small BMP/ICO writers.
+- HEIC is decoded by the browser itself (Safari on macOS and iOS), detected once with a 622-byte sample (`lib/engine/probe.ts`). Other browsers, JPEG XL output and animated GIF go to the cloud path.
+- Animated GIF input: only the first frame is converted, and the card says so.
+- Licenses of every codec: [`THIRD_PARTY_LICENSES.md`](../../THIRD_PARTY_LICENSES.md). Test fixtures are generated (see `e2e/fixtures/README.md`).
 - `FileQueue` switches to a window virtualizer (`@tanstack/react-virtual`) above 50 files.
