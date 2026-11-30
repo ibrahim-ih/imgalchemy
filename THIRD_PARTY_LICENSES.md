@@ -28,6 +28,22 @@ Before adding a codec, add it here and check its license (see the project spec, 
 | [comlink](https://github.com/GoogleChromeLabs/comlink)                         | 4.4.2   | Apache-2.0 | Web Worker messaging       |
 | [wasm-feature-detect](https://github.com/GoogleChromeLabs/wasm-feature-detect) | 1.10.1  | Apache-2.0 | WebAssembly feature checks |
 
+## API server (not shipped to browsers)
+
+| Package                                                                                             | Version              | License           | Used for                               |
+| --------------------------------------------------------------------------------------------------- | -------------------- | ----------------- | -------------------------------------- |
+| [sharp](https://github.com/lovell/sharp)                                                            | 0.35.6               | Apache-2.0        | image conversion                       |
+| [libvips](https://github.com/libvips/libvips) (prebuilt `@img/sharp-libvips-*`, dynamically linked) | 1.3.5 (libvips 8.18) | LGPL-3.0-or-later | image processing library used by sharp |
+| [bullmq](https://github.com/taskforcesh/bullmq)                                                     | 6.7.10               | MIT               | job queue                              |
+| [ioredis](https://github.com/redis/ioredis)                                                         | 6.1.0                | MIT               | Redis client                           |
+| [fastify](https://github.com/fastify/fastify)                                                       | 5.12.8               | MIT               | HTTP server                            |
+| [@fastify/multipart](https://github.com/fastify/fastify-multipart)                                  | 10.1.9               | MIT               | file uploads                           |
+| [@fastify/rate-limit](https://github.com/fastify/fastify-rate-limit)                                | 11.3.0               | MIT               | requests per minute                    |
+| [@fastify/cors](https://github.com/fastify/fastify-cors)                                            | 11.4.3               | MIT               | CORS                                   |
+
+libvips is LGPL: it is used unmodified as a shared library, which the LGPL allows in a project
+under another license. Its source is at https://github.com/libvips/libvips.
+
 ## Not used, on purpose
 
 | Library               | Why                                                                                                                     |

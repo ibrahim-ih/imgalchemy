@@ -1,25 +1,68 @@
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
 import { z } from 'zod';
 
+const DEFAULT_SECRET = 'change-me';
+
+const int = (min: number, fallback: number) => z.coerce.number().int().min(min).default(fallback);
+
 /**
- * Environment variables used by the API so far (full list in spec §16).
- * New variables are added here as the features that need them land.
+ * Environment variables of the API (spec §16), validated at startup: the app refuses to start
+ * with a clear message when one is invalid.
  */
-const EnvSchema = z.object({
-  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
-  HOST: z.string().default('0.0.0.0'),
-  PORT: z.coerce.number().int().min(1).max(65535).default(4000),
-  CORS_ORIGINS: z
-    .string()
-    .default('http://localhost:3000')
-    .transform((value) =>
-      value
-        .split(',')
-        .map((origin) => origin.trim())
-        .filter(Boolean),
-    )
-    .pipe(z.array(z.url())),
-  LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
-});
+const EnvSchema = z
+  .object({
+    NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+    HOST: z.string().default('0.0.0.0'),
+    PORT: z.coerce.number().int().min(1).max(65535).default(4000),
+    CORS_ORIGINS: z
+      .string()
+      .default('http://localhost:3000')
+      .transform((value) =>
+        value
+          .split(',')
+          .map((origin) => origin.trim())
+          .filter(Boolean),
+      )
+      .pipe(z.array(z.url())),
+    LOG_LEVEL: z
+      .enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent'])
+      .default('info'),
+    /** Empty: jobs run in this process (local development, tests). Set: BullMQ on Redis. */
+    REDIS_URL: z
+      .string()
+      .trim()
+      .default('')
+      .pipe(z.union([z.literal(''), z.url({ protocol: /^rediss?$/ })])),
+    STORAGE_DRIVER: z.enum(['local', 's3']).default('local'),
+    STORAGE_LOCAL_DIR: z.string().min(1).default(path.join(tmpdir(), 'imgalchemy-jobs')),
+    /** HMAC key for download links. Must be changed in production. */
+    SIGNING_SECRET: z.string().min(8).default(DEFAULT_SECRET),
+    FILE_TTL_SECONDS: int(60, 3600),
+    MAX_FILE_SIZE_MB: int(1, 50),
+    MAX_PIXELS: int(1, 100_000_000),
+    FREE_DAILY_QUOTA: int(1, 20),
+    JOB_TIMEOUT_MS: int(1000, 30_000),
+    WORKER_CONCURRENCY: int(1, 2),
+    RATE_LIMIT_PER_MINUTE: int(1, 60),
+  })
+  .superRefine((env, ctx) => {
+    if (env.NODE_ENV === 'production' && env.SIGNING_SECRET === DEFAULT_SECRET) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['SIGNING_SECRET'],
+        message: 'must be set to a random secret in production',
+      });
+    }
+    if (env.STORAGE_DRIVER === 's3') {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['STORAGE_DRIVER'],
+        message: '"s3" is not available yet (deployment step); use "local"',
+      });
+    }
+  });
 
 export type Env = z.infer<typeof EnvSchema>;
 

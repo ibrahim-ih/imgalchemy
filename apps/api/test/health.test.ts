@@ -1,13 +1,13 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { FastifyInstance } from 'fastify';
 
-import { buildApp } from '../src/app.ts';
 import { loadEnv } from '../src/env.ts';
+import { testApp } from './helpers.ts';
 
 let app: FastifyInstance;
 
 beforeAll(async () => {
-  app = await buildApp({ env: loadEnv({ NODE_ENV: 'test' }), logger: false });
+  ({ app } = await testApp());
 });
 
 afterAll(async () => {
@@ -18,7 +18,11 @@ describe('GET /v1/health', () => {
   it('returns ok and the version', async () => {
     const res = await app.inject({ method: 'GET', url: '/v1/health' });
     expect(res.statusCode).toBe(200);
-    expect(res.json()).toEqual({ ok: true, version: expect.any(String) });
+    expect(res.json()).toEqual({
+      ok: true,
+      version: expect.any(String),
+      queue: { waiting: 0, active: 0 },
+    });
   });
 
   it('allows the web origin through CORS', async () => {

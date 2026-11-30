@@ -19,6 +19,17 @@ jobs:
     name: ci
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    services:
+      # The API integration tests also run against BullMQ on a real Redis (REDIS_URL_TEST).
+      redis:
+        image: redis:7.4-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v7
 
@@ -50,8 +61,10 @@ jobs:
       - name: Translations
         run: pnpm i18n:check
 
-      - name: Unit tests (with coverage thresholds)
+      - name: Unit and integration tests (with coverage thresholds)
         run: pnpm test:coverage
+        env:
+          REDIS_URL_TEST: redis://localhost:6379
 
       - name: Build
         run: pnpm build
