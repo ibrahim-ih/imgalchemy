@@ -5,10 +5,13 @@ import {
   CircleAlert,
   CircleSlash,
   CircleStop,
+  Cloud,
   Download,
   Info,
   LoaderCircle,
+  Lock,
   RotateCcw,
+  Trash2,
   TriangleAlert,
   X,
 } from 'lucide-react';
@@ -37,12 +40,17 @@ export const FileCard = memo(function FileCard({
   const cancelOne = useQueue((s) => s.cancelOne);
   const retry = useQueue((s) => s.retry);
   const markDownloaded = useQueue((s) => s.markDownloaded);
+  const deleteFromServer = useQueue((s) => s.deleteFromServer);
   const { status } = item.conversion;
   const canStop = status === 'queued' || status === 'converting';
   // Retrying only helps when the failure wasn't about the file or the format itself.
   const canRetry =
     status === 'cancelled' ||
-    (item.conversion.status === 'error' && item.conversion.problem === 'internal');
+    (item.conversion.status === 'error' && RETRYABLE.includes(item.conversion.problem));
+  const canDeleteFromServer =
+    item.conversion.status === 'done' &&
+    !!item.conversion.cloudJobId &&
+    !item.conversion.cloudDeleted;
 
   return (
     <div className="flex items-center gap-3 rounded-(--radius-card) border border-zinc-200 bg-white p-3 shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
@@ -81,6 +89,7 @@ export const FileCard = memo(function FileCard({
               {formatDimensions(item.width, item.height, locale)}
             </span>
           )}
+          {item.where && <WhereBadge where={item.where} />}
           {item.claimed && (
             <span className="text-sky-800 dark:text-sky-300">
               {t('card.detectedAs', { format: getFormat(item.format).label })}
@@ -98,6 +107,11 @@ export const FileCard = memo(function FileCard({
           format={item.format}
           before={item.file.size}
         />
+        {item.conversion.status === 'done' && item.conversion.cloudDeleted && (
+          <p className="mt-0.5 text-xs text-zinc-600 dark:text-zinc-400">
+            {t('status.deletedFromServer')}
+          </p>
+        )}
       </div>
       {canStop && (
         <button
@@ -118,6 +132,17 @@ export const FileCard = memo(function FileCard({
         >
           <RotateCcw className="size-4 rtl:-scale-x-100" aria-hidden="true" />
           <span className="hidden sm:inline">{t('card.retryShort')}</span>
+        </button>
+      )}
+      {canDeleteFromServer && (
+        <button
+          type="button"
+          onClick={() => void deleteFromServer(item.id).catch(() => undefined)}
+          aria-label={t('card.deleteFromServer', { name: item.file.name })}
+          title={t('card.deleteFromServer', { name: item.file.name })}
+          className="flex size-11 shrink-0 items-center justify-center rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-accent dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+        >
+          <Trash2 className="size-5" aria-hidden="true" />
         </button>
       )}
       {item.conversion.status === 'done' && downloadName && (
@@ -144,6 +169,29 @@ export const FileCard = memo(function FileCard({
   );
 });
 
+/** Failures a second try can fix (server unreachable, result expired, slow conversion…). */
+const RETRYABLE: readonly ConversionProblem[] = [
+  'internal',
+  'cloud',
+  'offline',
+  'expired',
+  'timeout',
+];
+
+/** Section 5.1: honest "On your device" / "Secure cloud" badge (icon + words, never color only). */
+function WhereBadge({ where }: { where: 'device' | 'cloud' }) {
+  const t = useTranslations();
+  const Icon = where === 'cloud' ? Cloud : Lock;
+  return (
+    <span
+      className={`flex items-center gap-1 ${where === 'cloud' ? 'text-sky-800 dark:text-sky-300' : 'text-emerald-800 dark:text-emerald-300'}`}
+    >
+      <Icon className="size-3.5 shrink-0" aria-hidden="true" />
+      {where === 'cloud' ? t('card.badgeCloud') : t('card.badgeDevice')}
+    </span>
+  );
+}
+
 function ConversionStatus({
   conversion,
   format,
@@ -161,11 +209,33 @@ function ConversionStatus({
       return null;
     case 'queued':
       return <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">{t('status.queued')}</p>;
-    case 'converting':
+    case 'converting': {
+      const percent = new Intl.NumberFormat(locale, { style: 'percent' }).format(
+        (conversion.progress ?? 0) / 100,
+      );
       return (
-        <p className="mt-1 flex items-center gap-1 text-xs text-violet-900 dark:text-violet-200">
+        <p className="mt-1 flex items-center gap-1 text-xs text-violet-900 tabular-nums dark:text-violet-200">
           <LoaderCircle className="size-3.5 shrink-0 animate-spin" aria-hidden="true" />
-          {t('status.converting')}
+          {conversion.stage === 'upload'
+            ? t('status.uploading', { percent })
+            : conversion.stage === 'server'
+              ? t('status.serverConverting')
+              : t('status.converting')}
+        </p>
+      );
+    }
+    case 'awaitingConsent':
+      return (
+        <p className="mt-1 flex items-center gap-1 text-xs text-sky-800 dark:text-sky-300">
+          <Cloud className="size-3.5 shrink-0" aria-hidden="true" />
+          {t('status.awaitingConsent')}
+        </p>
+      );
+    case 'skipped':
+      return (
+        <p className="mt-1 flex items-center gap-1 text-xs text-zinc-600 dark:text-zinc-400">
+          <CircleSlash className="size-3.5 shrink-0" aria-hidden="true" />
+          {t('status.skipped')}
         </p>
       );
     case 'cancelled':
@@ -222,7 +292,17 @@ function ConversionStatus({
       return (
         <p className="mt-1 flex items-center gap-1 text-xs text-red-800 dark:text-red-300">
           <CircleAlert className="size-3.5 shrink-0" aria-hidden="true" />
-          {problemMessage(t, conversion.problem, getFormat(format).label)}
+          {problemMessage(
+            t,
+            conversion.problem,
+            getFormat(format).label,
+            // The API counts in binary megabytes (MAX_FILE_SIZE_MB × 1024²): "50 MB".
+            new Intl.NumberFormat(locale, {
+              style: 'unit',
+              unit: 'megabyte',
+              maximumFractionDigits: 0,
+            }).format((conversion.limit ?? 50 * 1024 * 1024) / (1024 * 1024)),
+          )}
         </p>
       );
   }
@@ -232,6 +312,7 @@ function problemMessage(
   t: ReturnType<typeof useTranslations>,
   problem: ConversionProblem,
   format: string,
+  max: string,
 ): string {
   switch (problem) {
     case 'corrupt':
@@ -246,5 +327,15 @@ function problemMessage(
       return t('status.problem.cloud');
     case 'pending':
       return t('status.problem.pending', { format });
+    case 'quota':
+      return t('status.problem.quota');
+    case 'cloudTooLarge':
+      return t('status.problem.cloudTooLarge', { max });
+    case 'offline':
+      return t('status.problem.offline');
+    case 'expired':
+      return t('status.problem.expired');
+    case 'timeout':
+      return t('status.problem.timeout');
   }
 }

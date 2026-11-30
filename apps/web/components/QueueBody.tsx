@@ -8,6 +8,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { zipName } from '@/lib/naming.ts';
 import { type QueueItem, downloadNames, hasUnsavedWork, useQueue } from '@/lib/store.ts';
 
+import { CloudNotice } from './CloudNotice.tsx';
 import { ConvertBar } from './ConvertBar.tsx';
 import { FileCard } from './FileCard.tsx';
 
@@ -52,6 +53,7 @@ export function QueueBody() {
         </div>
       </div>
       <ConvertBar />
+      <CloudNotice />
       {items.length > MANY_FILES && (
         <p className="mb-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-100">
           {t('queue.manyFiles', { count: items.length })}

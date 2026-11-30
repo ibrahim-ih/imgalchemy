@@ -45,7 +45,8 @@ convert() {
   res="$(curl -fsSN --max-time 90 "$API/v1/jobs/$job_id/events" | sed -n 's/^data: //p' | tail -n 1)"
   status="$(echo "$res" | jq -r '.status // empty')"
   if [ "$status" != done ]; then fail "$name: $res"; return; fi
-  url="$(echo "$res" | jq -r .result.url)"
+  url="$(echo "$res" | jq -r '.result.url // empty')"
+  if [ -z "$url" ]; then fail "$name: done without a download URL: $res"; return; fi
   curl -fsS -o "$out" "$API$url"
   local got
   got="$(dd if="$out" bs=1 skip="$offset" count=$(( ${#magic} / 2 )) 2>/dev/null | od -An -tx1 | tr -d ' \n')"

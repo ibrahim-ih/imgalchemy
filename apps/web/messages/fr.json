@@ -81,7 +81,10 @@
     "downloadShort": "Télécharger",
     "stop": "Arrêter la conversion de {name}",
     "retry": "Convertir {name} à nouveau",
-    "retryShort": "Réessayer"
+    "retryShort": "Réessayer",
+    "badgeDevice": "Sur votre appareil",
+    "badgeCloud": "Cloud sécurisé",
+    "deleteFromServer": "Supprimer {name} de notre serveur maintenant"
   },
   "rejected": {
     "title": "{count, plural, one {# fichier n'a pas pu être ajouté} other {# fichiers n'ont pas pu être ajoutés}}",
@@ -104,6 +107,10 @@
   "status": {
     "queued": "En attente…",
     "converting": "Conversion…",
+    "uploading": "Envoi… {percent}",
+    "serverConverting": "Conversion sur notre serveur sécurisé…",
+    "awaitingConsent": "Nécessite notre serveur sécurisé : en attente de votre accord",
+    "skipped": "Ignoré : nécessite notre serveur sécurisé",
     "cancelled": "Annulé",
     "done": "Converti en {format}",
     "smaller": "{percent} plus léger",
@@ -111,13 +118,19 @@
     "largerTip": "Plus lourd que l'original : essayez un autre format ou une qualité plus basse.",
     "firstPage": "Seule la première page a été convertie (le fichier en compte {pages}).",
     "firstFrame": "GIF animé : seule la première image a été conservée.",
+    "deletedFromServer": "Supprimé de notre serveur.",
     "problem": {
       "corrupt": "Ce fichier semble endommagé et n'a pas pu être lu.",
       "tooLarge": "Cette image est trop grande pour être convertie sur cet appareil.",
       "unsupported": "Cette conversion n'est pas possible.",
       "internal": "Un problème est survenu. Réessayez.",
-      "cloud": "Cette conversion nécessite notre serveur sécurisé, bientôt disponible.",
-      "pending": "La conversion depuis {format} arrive bientôt."
+      "cloud": "Notre serveur sécurisé est injoignable pour le moment. Réessayez dans un instant.",
+      "pending": "La conversion depuis {format} arrive bientôt.",
+      "quota": "Les conversions cloud gratuites du jour sont épuisées. Les formats que votre navigateur convertit fonctionnent toujours.",
+      "cloudTooLarge": "Ce fichier est trop lourd pour la conversion dans le cloud (max {max}). Essayez de le redimensionner d'abord.",
+      "offline": "Vous êtes hors ligne — nouvel essai dès votre retour.",
+      "expired": "Le fichier converti a déjà été supprimé de notre serveur. Convertissez-le à nouveau.",
+      "timeout": "La conversion a pris trop de temps. Essayez avec un fichier plus petit."
     }
   },
   "settings": {
@@ -148,5 +161,11 @@
     "effort": "Effort",
     "icoSizes": "Tailles",
     "colors": "Couleurs"
+  },
+  "cloud": {
+    "notice": "{count, plural, one {# fichier nécessite notre serveur sécurisé.} other {# fichiers nécessitent notre serveur sécurisé.}} Ils sont supprimés sous 1 heure.",
+    "learnMore": "En savoir plus",
+    "continue": "Continuer",
+    "skip": "{count, plural, one {Ignorer ce fichier} other {Ignorer ces fichiers}}"
   }
 }

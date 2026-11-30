@@ -30,6 +30,26 @@ export function parseFailure(reason: string | undefined): JobState['error'] {
   return { code: 'INTERNAL', message: 'The conversion failed.' };
 }
 
+/** A BullMQ job as the API reports it. Never "done" without its result. */
+export function toJobState(
+  state: string,
+  job: Pick<Job<JobData, JobResult>, 'data' | 'progress' | 'returnvalue' | 'failedReason'>,
+): JobState {
+  const progress = typeof job.progress === 'number' ? job.progress : 0;
+  switch (state) {
+    case 'completed':
+      return job.returnvalue
+        ? { data: job.data, status: 'done', progress: 100, result: job.returnvalue }
+        : { data: job.data, status: 'processing', progress: 99 };
+    case 'failed':
+      return { data: job.data, status: 'error', progress, error: parseFailure(job.failedReason) };
+    case 'active':
+      return { data: job.data, status: 'processing', progress };
+    default:
+      return { data: job.data, status: 'queued', progress };
+  }
+}
+
 /** BullMQ on Redis (spec §7.3): jobs survive restarts and can run on several machines. */
 export class BullQueue implements JobQueue {
   readonly driver = 'bullmq';
@@ -71,20 +91,12 @@ export class BullQueue implements JobQueue {
   }
 
   async get(id: string): Promise<JobState | null> {
+    // State first, then the job: read the other way round, a job finishing in between came
+    // back "completed" with the return value of before (none), i.e. done without a result.
+    const state = await this.queue.getJobState(id);
+    if (state === 'unknown') return null;
     const job = await this.queue.getJob(id);
-    if (!job) return null;
-    const state = await job.getState();
-    const progress = typeof job.progress === 'number' ? job.progress : 0;
-    switch (state) {
-      case 'completed':
-        return { data: job.data, status: 'done', progress: 100, result: job.returnvalue };
-      case 'failed':
-        return { data: job.data, status: 'error', progress, error: parseFailure(job.failedReason) };
-      case 'active':
-        return { data: job.data, status: 'processing', progress };
-      default:
-        return { data: job.data, status: 'queued', progress };
-    }
+    return job ? toJobState(state, job) : null;
   }
 
   async remove(id: string): Promise<void> {

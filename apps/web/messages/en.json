@@ -81,7 +81,10 @@
     "downloadShort": "Download",
     "stop": "Stop converting {name}",
     "retry": "Convert {name} again",
-    "retryShort": "Retry"
+    "retryShort": "Retry",
+    "badgeDevice": "On your device",
+    "badgeCloud": "Secure cloud",
+    "deleteFromServer": "Delete {name} from our server now"
   },
   "rejected": {
     "title": "{count, plural, one {# file couldn't be added} other {# files couldn't be added}}",
@@ -104,6 +107,10 @@
   "status": {
     "queued": "Waiting…",
     "converting": "Converting…",
+    "uploading": "Uploading… {percent}",
+    "serverConverting": "Converting on our secure server…",
+    "awaitingConsent": "Needs our secure server: waiting for your OK",
+    "skipped": "Skipped: needs our secure server",
     "cancelled": "Cancelled",
     "done": "Converted to {format}",
     "smaller": "{percent} smaller",
@@ -111,13 +118,19 @@
     "largerTip": "Larger than the original: try another format or a lower quality.",
     "firstPage": "Only the first page was converted (the file has {pages} pages).",
     "firstFrame": "Animated GIF: only the first frame was kept.",
+    "deletedFromServer": "Deleted from our server.",
     "problem": {
       "corrupt": "This file seems damaged and couldn't be read.",
       "tooLarge": "This image is too large to convert on this device.",
       "unsupported": "This conversion isn't possible.",
       "internal": "Something went wrong. Try again.",
-      "cloud": "This conversion needs our secure server, coming soon.",
-      "pending": "Converting from {format} is coming soon."
+      "cloud": "Our secure server can't be reached right now. Try again in a moment.",
+      "pending": "Converting from {format} is coming soon.",
+      "quota": "Today's free cloud conversions are used up. Formats your browser converts still work.",
+      "cloudTooLarge": "This file is too large for cloud conversion (max {max}). Try resizing it first.",
+      "offline": "You're offline — will retry when you're back.",
+      "expired": "The converted file was already deleted from our server. Convert it again.",
+      "timeout": "The conversion took too long. Try a smaller file."
     }
   },
   "settings": {
@@ -148,5 +161,11 @@
     "effort": "Effort",
     "icoSizes": "Sizes",
     "colors": "Colors"
+  },
+  "cloud": {
+    "notice": "{count, plural, one {# file needs our secure server.} other {# files need our secure server.}} They're deleted within 1 hour.",
+    "learnMore": "Learn more",
+    "continue": "Continue",
+    "skip": "{count, plural, one {Skip this file} other {Skip these files}}"
   }
 }

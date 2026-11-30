@@ -34,5 +34,19 @@ Use logical utilities (`ms-*`, `pe-*`, `start-*`, `text-start`…). ESLint rejec
 - `lib/engine/local/codecs.ts` (in the worker): browser decoder first, then our decoders, all loaded on first use: jSquash JPEG/PNG/WebP/AVIF, JPEG XL (`@jsquash/jxl`, decoder only), TIFF (`utif2`, first page; the card says when a file has more pages). Encoders: native canvas, jSquash, `gifenc` (static GIF), and small BMP/ICO writers.
 - HEIC is decoded by the browser itself (Safari on macOS and iOS), detected once with a 622-byte sample (`lib/engine/probe.ts`). Other browsers, JPEG XL output and animated GIF go to the cloud path.
 - Animated GIF input: only the first frame is converted, and the card says so.
+
+## Cloud path (secure server)
+
+- When the router says `cloud` (HEIC outside Safari, PSD, RAW, PDF…), or a HEIC that Safari
+  refuses, the file waits for the `CloudNotice` (spec §5.1): Continue / Skip these files,
+  remembered for the browser session (`sessionStorage`). Nothing is uploaded before that.
+- `lib/cloud/client.ts` (loaded on demand): upload by XHR (real progress), job status over SSE
+  with a polling fallback, download of the signed result, `DELETE` for "Delete from our server
+  now". API base: `NEXT_PUBLIC_API_URL` (default `http://localhost:4000/v1`).
+- Results come back into the queue like local ones (same names, same ZIP). API error codes are
+  shown as translated messages; offline uploads retry when the device is back online.
+- E2E: Playwright also starts the API (`apps/api/test/e2e-server.ts`: in-process queue, stand-in
+  native tools) on :4000.
+
 - Licenses of every codec: [`THIRD_PARTY_LICENSES.md`](../../THIRD_PARTY_LICENSES.md). Test fixtures are generated (see `e2e/fixtures/README.md`).
 - `FileQueue` switches to a window virtualizer (`@tanstack/react-virtual`) above 50 files.

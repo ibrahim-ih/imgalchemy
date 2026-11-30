@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { convertImage, toApiError } from '../src/lib/convert.ts';
 import { ApiError } from '../src/lib/errors.ts';
 import { RedisQuota } from '../src/lib/quota.ts';
-import { parseFailure } from '../src/queue/bullmq.ts';
+import { parseFailure, toJobState } from '../src/queue/bullmq.ts';
 import { MemoryQueue } from '../src/queue/memory.ts';
 import type { JobData, JobResult } from '../src/queue/types.ts';
 import { form, noTools, png, testApp } from './helpers.ts';
@@ -94,6 +94,40 @@ describe('BullMQ failure reasons', () => {
     ]) {
       expect(parseFailure(reason)).toEqual({ code: 'INTERNAL', message: 'The conversion failed.' });
     }
+  });
+});
+
+describe('BullMQ job states', () => {
+  const data = job('j');
+  it('reports done only with a result, and maps the other states', () => {
+    expect(
+      toJobState('completed', { data, progress: 100, returnvalue: result, failedReason: '' }),
+    ).toEqual({ data, status: 'done', progress: 100, result });
+    // Completed but read before its return value landed: not done yet.
+    expect(
+      toJobState('completed', {
+        data,
+        progress: 100,
+        returnvalue: null as unknown as JobResult,
+        failedReason: '',
+      }),
+    ).toEqual({ data, status: 'processing', progress: 99 });
+    expect(
+      toJobState('active', { data, progress: 40, returnvalue: result, failedReason: '' }),
+    ).toMatchObject({ status: 'processing', progress: 40 });
+    expect(
+      toJobState('failed', {
+        data,
+        progress: {},
+        returnvalue: result,
+        failedReason: JSON.stringify({ code: 'CORRUPT_FILE', message: 'x' }),
+      }),
+    ).toMatchObject({ status: 'error', progress: 0, error: { code: 'CORRUPT_FILE' } });
+    expect(
+      toJobState('waiting', { data, progress: 0, returnvalue: result, failedReason: '' }),
+    ).toMatchObject({
+      status: 'queued',
+    });
   });
 });
 

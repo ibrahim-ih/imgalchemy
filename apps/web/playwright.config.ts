@@ -20,10 +20,21 @@ export default defineConfig({
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
   ],
-  webServer: {
-    command: `pnpm start --port ${PORT}`,
-    port: PORT,
-    reuseExistingServer: !process.env.CI,
-    timeout: 60_000,
-  },
+  webServer: [
+    {
+      command: `pnpm start --port ${PORT}`,
+      port: PORT,
+      reuseExistingServer: !process.env.CI,
+      timeout: 60_000,
+    },
+    {
+      // The conversion API for the cloud path (NEXT_PUBLIC_API_URL defaults to :4000/v1): the real
+      // app with an in-process queue and stand-in native tools (apps/api/test/e2e-server.ts).
+      command: 'pnpm --filter @imgalchemy/api exec tsx test/e2e-server.ts',
+      url: 'http://127.0.0.1:4000/v1/health',
+      reuseExistingServer: !process.env.CI,
+      timeout: 60_000,
+      env: { PORT: '4000', CORS_ORIGINS: `http://localhost:${PORT}` },
+    },
+  ],
 });
