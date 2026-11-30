@@ -234,13 +234,15 @@ test('the settings panel works with the keyboard', async ({ page }) => {
   await expect(button).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('explains formats whose converter is not available yet', async ({ page }) => {
+test('sends formats without a local codec to the secure server path', async ({ page }) => {
   await page.getByTestId('file-input').setInputFiles({
-    name: 'scan.tif',
-    mimeType: 'image/tiff',
-    buffer: Buffer.from([0x49, 0x49, 0x2a, 0, 8, 0, 0, 0, 0, 0]),
+    name: 'layers.psd',
+    mimeType: 'image/vnd.adobe.photoshop',
+    buffer: Buffer.from([0x38, 0x42, 0x50, 0x53, 0, 1, 0, 0, 0, 0, 0, 0]),
   });
-  await expect(page.getByText('Converting from TIFF is coming soon.')).toBeVisible();
+  await expect(
+    page.getByText('This conversion needs our secure server, coming soon.'),
+  ).toBeVisible();
 });
 
 test('reports a damaged file', async ({ page }) => {

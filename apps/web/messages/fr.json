@@ -109,6 +109,8 @@
     "smaller": "{percent} plus léger",
     "larger": "{percent} plus lourd",
     "largerTip": "Plus lourd que l'original : essayez un autre format ou une qualité plus basse.",
+    "firstPage": "Seule la première page a été convertie (le fichier en compte {pages}).",
+    "firstFrame": "GIF animé : seule la première image a été conservée.",
     "problem": {
       "corrupt": "Ce fichier semble endommagé et n'a pas pu être lu.",
       "tooLarge": "Cette image est trop grande pour être convertie sur cet appareil.",
@@ -144,6 +146,7 @@
     "optimize": "Optimiser avec OxiPNG",
     "lossless": "Sans perte",
     "effort": "Effort",
-    "icoSizes": "Tailles"
+    "icoSizes": "Tailles",
+    "colors": "Couleurs"
   }
 }

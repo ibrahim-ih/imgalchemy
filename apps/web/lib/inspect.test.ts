@@ -23,11 +23,11 @@ describe('inspectFile', () => {
     });
   });
 
-  it('marks formats the browser cannot show (HEIC)', async () => {
+  it('lets Safari try to show HEIC (other browsers fall back to the chip)', async () => {
     const heic = [0, 0, 0, 0x18, ...'ftypheic'.split('').map((c) => c.charCodeAt(0)), 0, 0, 0, 0];
     expect(await inspectFile(file(heic, 'IMG_0001.HEIC'))).toMatchObject({
       format: 'heic',
-      displayable: false,
+      displayable: true,
     });
   });
 

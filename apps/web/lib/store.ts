@@ -23,7 +23,7 @@ export type ConversionProblem =
   | 'internal'
   /** Needs the secure cloud (roadmap step 11). */
   | 'cloud'
-  /** The local codec for this format isn't shipped yet (roadmap step 8). */
+  /** The local codec for this format isn't shipped yet. */
   | 'pending';
 
 export type Conversion =
@@ -33,7 +33,17 @@ export type Conversion =
   /** Stopped by the user: auto-convert leaves it alone until Retry or Convert. */
   | { status: 'cancelled' }
   /** The name isn't stored: it follows the rename pattern (see `downloadNames`). */
-  | { status: 'done'; blob: Blob; url: string; size: number; format: FormatId }
+  | {
+      status: 'done';
+      blob: Blob;
+      url: string;
+      size: number;
+      format: FormatId;
+      /** Pages in a multi-page input (TIFF): only the first one was converted. */
+      pages?: number;
+      /** Frames in an animated input (GIF): only the first one was kept. */
+      frames?: number;
+    }
   | { status: 'error'; problem: ConversionProblem };
 
 export interface QueueItem {
@@ -190,6 +200,7 @@ const PROBLEM_BY_CODE: Record<string, ConversionProblem> = {
   CORRUPT_FILE: 'corrupt',
   TOO_MANY_PIXELS: 'tooLarge',
   UNSUPPORTED_PAIR: 'unsupported',
+  NEEDS_SERVER: 'cloud',
 };
 
 /** One controller per running file; aborting it kills that file's worker job. */
@@ -273,6 +284,8 @@ export const useQueue = create<QueueState>()((set, get) => {
                   url: URL.createObjectURL(blob),
                   size: blob.size,
                   format: to,
+                  ...(result.pages && result.pages > 1 ? { pages: result.pages } : {}),
+                  ...(result.frames && result.frames > 1 ? { frames: result.frames } : {}),
                 },
               }
             : i,
@@ -302,6 +315,8 @@ export const useQueue = create<QueueState>()((set, get) => {
         import('./engine/convert.ts'),
         import('./engine/pool.ts'),
       ]);
+      // Which inputs this browser reads by itself (HEIC on Safari), before planning any file.
+      await engineModule.probeBrowserDecoders();
       const claimed = new Set<string>();
       const next = () =>
         get().items.find((i) => i.conversion.status === 'queued' && !claimed.has(i.id));

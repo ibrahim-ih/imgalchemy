@@ -18,12 +18,14 @@ export type Settings = Partial<Record<FormatId, FormatSettings>>;
 
 /**
  * Registry options this build can't honour on the device yet, so the panel doesn't offer
- * them: PNG palette quantization and compression level (no local encoder for them) and
- * 10-bit AVIF (server only, roadmap step 9).
+ * them: PNG palette quantization and compression level (no local encoder for them),
+ * 10-bit AVIF (server only, roadmap step 9) and GIF dithering (gifenc has none).
  */
 const NOT_LOCAL: Partial<Record<FormatId, readonly string[]>> = {
   png: ['compressionLevel', 'palette'],
   avif: ['bitDepth'],
+  // gifenc has no dithering.
+  gif: ['dithering'],
 };
 
 /** The options the panel shows for this output format, in registry order. */

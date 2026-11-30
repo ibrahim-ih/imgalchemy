@@ -1,6 +1,9 @@
 import { DETECT_BYTES, type FormatId, detect, formatFromExtension } from '@imgalchemy/formats';
 
-/** Formats any modern browser can show in an <img> (SVG in <img> never runs scripts). */
+/**
+ * Formats a browser may show in an <img> (SVG in <img> never runs scripts). HEIC and TIFF only
+ * show in Safari; elsewhere the <img> fails and the card falls back to the format chip.
+ */
 const DISPLAYABLE: ReadonlySet<FormatId> = new Set([
   'jpg',
   'png',
@@ -10,6 +13,8 @@ const DISPLAYABLE: ReadonlySet<FormatId> = new Set([
   'bmp',
   'svg',
   'ico',
+  'heic',
+  'tiff',
 ]);
 
 /** Above this size, local conversion still works but may be slow on small devices (section 10). */
