@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-/** Pair pages with English content (PR A); the other languages come with their content. */
+/** The priority pair pages (spec §12.1), in English; every other language has the same set. */
 const PAIRS = [
   'heic-to-jpg',
   'heic-to-png',
@@ -102,21 +102,38 @@ test('every pair page answers, with valid structured data', async ({ request }) 
   }
 });
 
-test('languages without written content have no SEO page yet, and unknown pairs are 404', async ({
-  request,
-}) => {
+test('every language has its pages, and unknown pairs are 404', async ({ request }) => {
   for (const url of [
-    '/fr/heic-to-jpg',
-    '/ar/convert/webp',
-    '/de/formats/heic',
     '/foo-to-bar',
     '/jpg-to-pdf',
+    '/de/foo-to-bar',
+    '/convert/heic',
+    '/formats/nope',
   ]) {
     expect((await request.get(url)).status(), url).toBe(404);
   }
   for (const url of ['/convert/webp', '/convert/jxl', '/formats/heic', '/formats/raw']) {
     expect((await request.get(url)).status(), url).toBe(200);
   }
+  for (const locale of ['fr', 'es', 'de', 'pt', 'ar']) {
+    for (const path of ['/heic-to-jpg', '/convert/webp', '/formats/heic']) {
+      expect((await request.get(`/${locale}${path}`)).status(), `/${locale}${path}`).toBe(200);
+    }
+  }
+});
+
+test('translated pages are written in their language, with every alternate', async ({ page }) => {
+  await page.goto('/fr/heic-to-jpg');
+  await expect(page).toHaveTitle('Convertir HEIC en JPG — gratuit et privé | ImgAlchemy');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+  await expect(page.getByRole('heading', { level: 2, name: 'Questions fréquentes' })).toBeVisible();
+  for (const lang of ['en', 'fr', 'es', 'de', 'pt', 'ar', 'x-default']) {
+    await expect(page.locator(`link[rel="alternate"][hreflang="${lang}"]`)).toHaveCount(1);
+  }
+  await page.goto('/ar/raw-to-jpg');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.getByText('رفع آمن، وحذف خلال ساعة واحدة').first()).toBeVisible();
+  await expect(page.getByText('ملفاتك لا تغادر جهازك أبدًا')).toHaveCount(0);
 });
 
 test('a pair page presets the converter and keeps its privacy promise honest', async ({ page }) => {
@@ -156,7 +173,8 @@ test('sitemap, llms.txt and Open Graph images', async ({ request }) => {
   expect(sitemap).toContain('<loc>http://localhost:3000/heic-to-jpg</loc>');
   expect(sitemap).toContain('hreflang="ar" href="http://localhost:3000/ar"');
   expect(sitemap).toMatch(/<lastmod>2026-11-30/);
-  expect(sitemap).not.toContain('/fr/heic-to-jpg');
+  expect(sitemap).toContain('<loc>http://localhost:3000/fr/heic-to-jpg</loc>');
+  expect(sitemap).toContain('hreflang="de" href="http://localhost:3000/de/formats/heic"');
 
   const llms = await request.get('/llms.txt');
   expect(llms.headers()['content-type']).toContain('text/plain');
