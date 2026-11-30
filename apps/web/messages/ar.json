@@ -75,7 +75,10 @@
     "detectedAs": "تم التعرّف عليه كـ {format}",
     "large": "ملف كبير: قد يكون التحويل بطيئًا على هذا الجهاز.",
     "download": "تنزيل {name}",
-    "downloadShort": "تنزيل"
+    "downloadShort": "تنزيل",
+    "stop": "إيقاف تحويل {name}",
+    "retry": "تحويل {name} مرة أخرى",
+    "retryShort": "إعادة المحاولة"
   },
   "rejected": {
     "title": "{count, plural, zero {لم يتعذّر إضافة أي ملف} one {تعذّرت إضافة ملف واحد} two {تعذّرت إضافة ملفين} few {تعذّرت إضافة # ملفات} many {تعذّرت إضافة # ملفًا} other {تعذّرت إضافة # ملف}}",
@@ -91,11 +94,14 @@
     "button": "{count, plural, zero {تحويل # ملف} one {تحويل ملف واحد} two {تحويل ملفين} few {تحويل # ملفات} many {تحويل # ملفًا} other {تحويل # ملف}}",
     "allDone": "تم تحويل الكل",
     "cancel": "إلغاء",
-    "progress": "تم تحويل {done} من {total}"
+    "progress": "تم تحويل {done} من {total}",
+    "settings": "الإعدادات",
+    "progressLabel": "تقدّم التحويل"
   },
   "status": {
     "queued": "في الانتظار…",
     "converting": "جارٍ التحويل…",
+    "cancelled": "أُلغي",
     "done": "تم التحويل إلى {format}",
     "problem": {
       "corrupt": "يبدو أن هذا الملف تالف وتعذّرت قراءته.",
@@ -105,5 +111,30 @@
       "cloud": "يتطلب هذا التحويل خادمنا الآمن، قريبًا.",
       "pending": "التحويل من {format} قادم قريبًا."
     }
+  },
+  "settings": {
+    "title": "إعدادات {format}",
+    "close": "إغلاق الإعدادات",
+    "metadata": "يُحذف الموقع وبيانات الكاميرا وسائر البيانات الوصفية دائمًا.",
+    "autoConvert": "التحويل تلقائيًا",
+    "autoConvertHint": "عند الإيقاف، يبدأ التحويل بزر «تحويل».",
+    "reset": "استعادة الإعدادات الافتراضية",
+    "effortHint": "القيمة الأعلى أبطأ، لكنها تعطي ملفات أصغر.",
+    "summary": {
+      "value": "{label} {value}",
+      "whiteBackground": "خلفية بيضاء",
+      "blackBackground": "خلفية سوداء",
+      "background": "الخلفية {color}",
+      "noMetadata": "بدون بيانات وصفية"
+    }
+  },
+  "options": {
+    "quality": "الجودة",
+    "progressive": "تدريجي",
+    "background": "الخلفية",
+    "optimize": "تحسين باستخدام OxiPNG",
+    "lossless": "بدون فقدان",
+    "effort": "الجهد",
+    "icoSizes": "الأحجام"
   }
 }

@@ -75,7 +75,10 @@
     "detectedAs": "Detectado como {format}",
     "large": "Arquivo grande: a conversão pode ser lenta neste dispositivo.",
     "download": "Baixar {name}",
-    "downloadShort": "Baixar"
+    "downloadShort": "Baixar",
+    "stop": "Parar a conversão de {name}",
+    "retry": "Converter {name} novamente",
+    "retryShort": "Tentar de novo"
   },
   "rejected": {
     "title": "{count, plural, one {Não foi possível adicionar # arquivo} other {Não foi possível adicionar # arquivos}}",
@@ -91,11 +94,14 @@
     "button": "{count, plural, one {Converter # arquivo} other {Converter # arquivos}}",
     "allDone": "Tudo convertido",
     "cancel": "Cancelar",
-    "progress": "{done} de {total} convertidos"
+    "progress": "{done} de {total} convertidos",
+    "settings": "Configurações",
+    "progressLabel": "Progresso da conversão"
   },
   "status": {
     "queued": "Aguardando…",
     "converting": "Convertendo…",
+    "cancelled": "Cancelado",
     "done": "Convertido para {format}",
     "problem": {
       "corrupt": "Este arquivo parece danificado e não pôde ser lido.",
@@ -105,5 +111,30 @@
       "cloud": "Esta conversão precisa do nosso servidor seguro, em breve.",
       "pending": "A conversão a partir de {format} chega em breve."
     }
+  },
+  "settings": {
+    "title": "Configurações de {format}",
+    "close": "Fechar configurações",
+    "metadata": "Localização, dados da câmera e outros metadados são sempre removidos.",
+    "autoConvert": "Converter automaticamente",
+    "autoConvertHint": "Desativado: um botão Converter inicia a conversão.",
+    "reset": "Restaurar padrões",
+    "effortHint": "Mais alto é mais lento, mas gera arquivos menores.",
+    "summary": {
+      "value": "{label} {value}",
+      "whiteBackground": "Fundo branco",
+      "blackBackground": "Fundo preto",
+      "background": "Fundo {color}",
+      "noMetadata": "Sem metadados"
+    }
+  },
+  "options": {
+    "quality": "Qualidade",
+    "progressive": "Progressivo",
+    "background": "Fundo",
+    "optimize": "Otimizar com OxiPNG",
+    "lossless": "Sem perdas",
+    "effort": "Esforço",
+    "icoSizes": "Tamanhos"
   }
 }

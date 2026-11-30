@@ -13,7 +13,8 @@ const messagesDir = path.join(root, 'messages');
 const sourceDirs = ['app', 'components', 'lib', 'i18n'];
 
 /** Key prefixes built at runtime (e.g. `errors.${code}`), always counted as used. */
-const DYNAMIC_PREFIXES = [];
+// `options.*` are the registry's OptionDef labelKeys, read by the settings panel.
+const DYNAMIC_PREFIXES = ['options.'];
 
 function flatten(tree, prefix = '', out = new Map()) {
   for (const [key, value] of Object.entries(tree)) {

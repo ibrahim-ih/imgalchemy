@@ -1,7 +1,16 @@
 'use client';
 
 import { getFormat } from '@imgalchemy/formats';
-import { CircleAlert, Download, LoaderCircle, TriangleAlert, X } from 'lucide-react';
+import {
+  CircleAlert,
+  CircleSlash,
+  CircleStop,
+  Download,
+  LoaderCircle,
+  RotateCcw,
+  TriangleAlert,
+  X,
+} from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { memo } from 'react';
 
@@ -16,6 +25,14 @@ export const FileCard = memo(function FileCard({ item }: { item: QueueItem }) {
   const remove = useQueue((s) => s.remove);
   const setDimensions = useQueue((s) => s.setDimensions);
   const dropPreview = useQueue((s) => s.dropPreview);
+  const cancelOne = useQueue((s) => s.cancelOne);
+  const retry = useQueue((s) => s.retry);
+  const { status } = item.conversion;
+  const canStop = status === 'queued' || status === 'converting';
+  // Retrying only helps when the failure wasn't about the file or the format itself.
+  const canRetry =
+    status === 'cancelled' ||
+    (item.conversion.status === 'error' && item.conversion.problem === 'internal');
 
   return (
     <div className="flex items-center gap-3 rounded-(--radius-card) border border-zinc-200 bg-white p-3 shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
@@ -68,6 +85,27 @@ export const FileCard = memo(function FileCard({ item }: { item: QueueItem }) {
         )}
         <ConversionStatus conversion={item.conversion} format={item.format} />
       </div>
+      {canStop && (
+        <button
+          type="button"
+          onClick={() => cancelOne(item.id)}
+          aria-label={t('card.stop', { name: item.file.name })}
+          className="flex size-11 shrink-0 items-center justify-center rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-accent dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+        >
+          <CircleStop className="size-5" aria-hidden="true" />
+        </button>
+      )}
+      {canRetry && (
+        <button
+          type="button"
+          onClick={() => retry(item.id)}
+          aria-label={t('card.retry', { name: item.file.name })}
+          className="flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-zinc-300 px-3 text-sm font-semibold hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-accent dark:border-zinc-700 dark:hover:bg-zinc-800"
+        >
+          <RotateCcw className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+          <span className="hidden sm:inline">{t('card.retryShort')}</span>
+        </button>
+      )}
       {item.conversion.status === 'done' && (
         <a
           href={item.conversion.url}
@@ -110,6 +148,13 @@ function ConversionStatus({
         <p className="mt-1 flex items-center gap-1 text-xs text-violet-900 dark:text-violet-200">
           <LoaderCircle className="size-3.5 shrink-0 animate-spin" aria-hidden="true" />
           {t('status.converting')}
+        </p>
+      );
+    case 'cancelled':
+      return (
+        <p className="mt-1 flex items-center gap-1 text-xs text-zinc-600 dark:text-zinc-400">
+          <CircleSlash className="size-3.5 shrink-0" aria-hidden="true" />
+          {t('status.cancelled')}
         </p>
       );
     case 'done':
