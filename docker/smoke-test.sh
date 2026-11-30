@@ -85,6 +85,10 @@ else
   fail "HEIC output: HTTP $code $(cat "$WORK/heic.json")"
 fi
 
+echo "Codec versions"
+vips="$("${COMPOSE[@]}" exec -T api node -e "process.stdout.write(require('sharp').versions.vips)")"
+if [ "$vips" = 8.18.8 ]; then pass "sharp uses the compiled libvips $vips"; else fail "libvips $vips (expected 8.18.8)"; fi
+
 echo "Container hardening"
 uid="$("${COMPOSE[@]}" exec -T api id -u)"
 if [ "$uid" != 0 ]; then pass "runs as uid $uid"; else fail "runs as root"; fi

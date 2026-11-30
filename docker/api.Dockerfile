@@ -87,10 +87,14 @@ RUN wget -q -O vips.tar.xz \
 # ---------------------------------------------------------------------------------------------
 FROM codecs AS app
 ARG PNPM_VERSION=12.23.0
+ARG LIBVIPS_VERSION=8.18.8
 ENV CI=true
+# sharp's build script does require('node-gyp') and require('node-addon-api') (found through
+# NODE_PATH), then runs `node-gyp rebuild` (found through PATH).
 RUN apk add --no-cache python3 \
- && npm install -g "pnpm@${PNPM_VERSION}" node-gyp@12.4.0 \
- && npm install --prefix /opt/gyp node-addon-api@8.9.2
+ && npm install -g "pnpm@${PNPM_VERSION}" \
+ && npm install --prefix /opt/gyp node-gyp@12.4.0 node-addon-api@8.9.2
+ENV PATH="/opt/gyp/node_modules/.bin:${PATH}"
 
 WORKDIR /repo
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc tsconfig.json ./
@@ -117,7 +121,10 @@ RUN mkdir -p /prod/apps/api \
  && SHARP_DIR="$(dirname "$(dirname "$(cd apps/api && node -p "require.resolve('sharp')")")")" \
  && cd "$SHARP_DIR" \
  && NODE_PATH=/opt/gyp/node_modules SHARP_FORCE_GLOBAL_LIBVIPS=1 node install/build.js \
- && rm -rf src/build/Release/obj.target src/build/Release/.deps
+ && rm -rf src/build/Release/obj.target src/build/Release/.deps \
+ && cd /prod/apps/api \
+ && node -e "const s = require('sharp'); console.log('sharp', s.versions); \
+      if (s.versions.vips !== '${LIBVIPS_VERSION}') { console.error('sharp is not using the compiled libvips'); process.exit(1); }" 
 
 # Shared libraries the runtime needs from Alpine (everything /usr/local links to).
 RUN scanelf --needed --nobanner --format '%n#p' --recursive /usr/local/lib /prod/node_modules \
