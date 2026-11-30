@@ -8,6 +8,8 @@ allowBuilds:
   # Pulled by next-intl's message extractor (unused); both ship prebuilt binaries.
   '@parcel/watcher': false
   '@swc/core': false
+  # Optional native speed-up of msgpackr (BullMQ); the pure JS fallback is used without it.
+  msgpackr-extract: false
 
 minimumReleaseAgeExclude:
   - lucide-react@1.84.0
