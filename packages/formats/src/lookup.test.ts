@@ -71,7 +71,6 @@ describe('format lists', () => {
       'avif',
       'gif',
       'jxl',
-      'heic',
       'bmp',
       'ico',
       'tiff',

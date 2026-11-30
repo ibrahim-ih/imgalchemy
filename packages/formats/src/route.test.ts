@@ -39,7 +39,7 @@ const cases: Array<[FormatId, FormatId, ConvertOptions, Engine | null]> = [
   ['png', 'avif', { bitDepth: 10 }, 'server'],
   ['gif', 'webp', { animated: true }, 'server'],
   ['webp', 'gif', { animated: true }, 'server'],
-  ['jpg', 'heic', {}, 'server'],
+  ['jpg', 'heic', {}, null],
   ['jpg', 'tiff', {}, 'server'],
   ['heic', 'tiff', {}, 'server'],
   ['raw', 'jpg', {}, 'server'],

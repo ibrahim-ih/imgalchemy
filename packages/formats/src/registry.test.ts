@@ -123,6 +123,6 @@ describe('FORMATS registry', () => {
     expect(FORMATS.svg.encode).toEqual([]);
     expect(FORMATS.psd.encode).toEqual([]);
     expect(FORMATS.raw.encode).toEqual([]);
-    expect(FORMATS.heic.encode).toEqual(['server']);
+    expect(FORMATS.heic.encode).toEqual([]);
   });
 });
