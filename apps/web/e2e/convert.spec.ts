@@ -110,7 +110,7 @@ for (const [target, label, count] of [
 }
 
 test('remembers the last format and can cancel a batch', async ({ page }) => {
-  await page.getByTestId('file-input').setInputFiles(await makePngs(page, 12, 800, 600));
+  await page.getByTestId('file-input').setInputFiles(await makePngs(page, 12, 320, 240));
   await page.getByLabel('Convert to').selectOption('avif');
   await page.getByRole('button', { name: 'Convert 12 files' }).click();
   await page.getByRole('button', { name: 'Cancel' }).click();
