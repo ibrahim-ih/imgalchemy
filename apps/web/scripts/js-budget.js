@@ -8,7 +8,17 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
 const BUDGET_KB = 220;
-const PAGES = ['en.html', 'fr.html', 'ar.html'];
+// Landing pages: home in 3 languages, and pair pages (device, cloud, server-only output) that
+// carry the converter too (spec §12.2: converter JS loads after the content).
+const PAGES = [
+  'en.html',
+  'fr.html',
+  'ar.html',
+  'en/heic-to-jpg.html',
+  'en/raw-to-jpg.html',
+  'en/jpg-to-jxl.html',
+  'en/convert/webp.html',
+];
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const appDir = path.join(root, '.next/server/app');
@@ -29,7 +39,7 @@ for (const page of PAGES) {
   }
   const kb = total / 1024;
   worst = Math.max(worst, kb);
-  console.warn(`${page.padEnd(10)} ${scripts.length} scripts, ${kb.toFixed(1)} KB gzipped`);
+  console.warn(`${page.padEnd(22)} ${scripts.length} scripts, ${kb.toFixed(1)} KB gzipped`);
 }
 
 if (worst > BUDGET_KB) {

@@ -1,7 +1,7 @@
 'use client';
 
 import { inputFormats } from '@imgalchemy/formats';
-import { FolderOpen, ImagePlus, Lock } from 'lucide-react';
+import { Cloud, FolderOpen, ImagePlus, Lock } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { type DragEvent, useEffect, useRef, useState } from 'react';
 
@@ -21,7 +21,11 @@ function isTyping(target: EventTarget | null): boolean {
 }
 
 /** Drop, click, paste or folder: every way in leads to the same queue (section 5.1). */
-export function DropZone() {
+/**
+ * `where`: what the privacy line promises. A page whose conversion uses our server must never
+ * say files stay on the device (spec §21).
+ */
+export function DropZone({ where = 'device' }: { where?: 'device' | 'cloud' | 'safari' }) {
   const t = useTranslations();
   const addFiles = useQueue((s) => s.addFiles);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -116,8 +120,16 @@ export function DropZone() {
         {t('dropzone.paste', { shortcut })}
       </p>
       <p className="flex items-center gap-1.5 text-sm font-medium text-emerald-800 dark:text-emerald-300">
-        <Lock className="size-4" aria-hidden="true" />
-        {t('dropzone.privacy')}
+        {where === 'cloud' ? (
+          <Cloud className="size-4" aria-hidden="true" />
+        ) : (
+          <Lock className="size-4" aria-hidden="true" />
+        )}
+        {where === 'cloud'
+          ? t('seo.whereCloud')
+          : where === 'safari'
+            ? t('seo.whereSafari')
+            : t('dropzone.privacy')}
       </p>
       <p className="max-w-xl text-xs text-zinc-600 dark:text-zinc-400">
         {t('dropzone.accepted', { formats: ACCEPTED_LABELS })}

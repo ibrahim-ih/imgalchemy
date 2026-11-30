@@ -4,7 +4,9 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { CSSProperties } from 'react';
 
 import type { Locale } from '@/i18n/config.ts';
+import { Link } from '@/i18n/navigation.ts';
 import { alternatesFor } from '@/lib/alternates.ts';
+import { seoContent } from '@/lib/seo/content.ts';
 
 export async function generateMetadata({
   params,
@@ -29,6 +31,7 @@ export default async function FormatsPage({ params }: PageProps<'/[locale]/forma
   setRequestLocale(locale as Locale);
   const t = await getTranslations();
   const label = { local: t('formats.local'), cloud: t('formats.cloud'), none: t('formats.none') };
+  const guides = (await seoContent(locale as Locale)).formats;
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-10">
@@ -66,7 +69,16 @@ export default async function FormatsPage({ params }: PageProps<'/[locale]/forma
                     className="format-chip rounded-md px-2 py-0.5 font-mono text-xs font-semibold whitespace-nowrap"
                     style={{ '--chip': f.color } as CSSProperties}
                   >
-                    {f.label}
+                    {guides[f.id] ? (
+                      <Link
+                        href={`/formats/${f.id}`}
+                        className="underline-offset-2 hover:underline"
+                      >
+                        {f.label}
+                      </Link>
+                    ) : (
+                      f.label
+                    )}
                   </span>
                 </th>
                 <td className="px-4 py-3 font-mono text-xs text-zinc-600 dark:text-zinc-400">

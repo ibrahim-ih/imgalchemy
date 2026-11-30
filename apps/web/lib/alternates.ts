@@ -8,10 +8,18 @@ export function localizedPath(locale: Locale, path: string): string {
   return locale === DEFAULT_LOCALE ? clean || '/' : `/${locale}${clean}`;
 }
 
-/** Self-referencing canonical + hreflang for every locale + x-default (section 12.2). */
-export function alternatesFor(locale: Locale, path: string): Metadata['alternates'] {
+/**
+ * Self-referencing canonical + hreflang for every locale the page exists in + x-default
+ * (section 12.2). SEO pages pass the locales that have their content.
+ */
+export function alternatesFor(
+  locale: Locale,
+  path: string,
+  locales: readonly Locale[] = LOCALE_CODES,
+): Metadata['alternates'] {
   const languages: Record<string, string> = {};
-  for (const code of LOCALE_CODES) languages[code] = localizedPath(code, path);
-  languages['x-default'] = localizedPath(DEFAULT_LOCALE, path);
+  for (const code of locales) languages[code] = localizedPath(code, path);
+  if (locales.includes(DEFAULT_LOCALE))
+    languages['x-default'] = localizedPath(DEFAULT_LOCALE, path);
   return { canonical: localizedPath(locale, path), languages };
 }
