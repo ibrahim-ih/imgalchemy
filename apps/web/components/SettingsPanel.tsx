@@ -5,6 +5,7 @@ import { RotateCcw, ShieldCheck, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState } from 'react';
 
+import { MAX_PATTERN_LENGTH, renderName } from '@/lib/naming.ts';
 import {
   type OptionValue,
   choiceLabel,
@@ -12,7 +13,7 @@ import {
   valueOf,
   visibleOptions,
 } from '@/lib/settings.ts';
-import { useQueue } from '@/lib/store.ts';
+import { extensionOf, useQueue } from '@/lib/store.ts';
 
 /** Slider moves are applied once the user pauses, so dragging doesn't restart every file. */
 const RANGE_COMMIT_DELAY_MS = 300;
@@ -75,6 +76,8 @@ export function SettingsPanel({
             onChange={(value) => setOption(format, def.key, value)}
           />
         ))}
+
+        <RenameField format={format} />
 
         <p className="flex items-start gap-2 text-xs text-zinc-600 dark:text-zinc-400">
           <ShieldCheck className="mt-px size-4 shrink-0" aria-hidden="true" />
@@ -270,6 +273,65 @@ function Checkbox({
           {hint}
         </p>
       )}
+    </div>
+  );
+}
+
+/** Output name pattern (spec §8.3). Renaming never converts the files again. */
+function RenameField({ format }: { format: FormatId }) {
+  const t = useTranslations();
+  const inputId = useId();
+  const hintId = useId();
+  const rename = useQueue((s) => s.rename);
+  const setRename = useQueue((s) => s.setRename);
+  const example = useQueue((s) => s.items[0]?.file.name) ?? 'photo.png';
+  // What the user is typing, until it's saved (on pause, Enter or leaving the field).
+  const [typing, setTyping] = useState<string | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const value = typing ?? rename;
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const commit = (next: string) => {
+    clearTimeout(timer.current);
+    setRename(next);
+    setTyping(null);
+  };
+
+  return (
+    <div>
+      <label htmlFor={inputId} className="text-sm font-medium">
+        {t('settings.rename')}
+      </label>
+      <input
+        id={inputId}
+        type="text"
+        dir="ltr"
+        spellCheck={false}
+        autoComplete="off"
+        maxLength={MAX_PATTERN_LENGTH}
+        value={value}
+        aria-describedby={hintId}
+        onChange={(e) => {
+          const next = e.target.value;
+          setTyping(next);
+          clearTimeout(timer.current);
+          timer.current = setTimeout(() => commit(next), RANGE_COMMIT_DELAY_MS);
+        }}
+        onBlur={() => typing !== null && commit(typing)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' && typing !== null) commit(typing);
+        }}
+        className="mt-1 block min-h-11 w-full rounded-lg border border-zinc-300 bg-white px-3 font-mono text-sm focus-visible:outline-2 focus-visible:outline-accent dark:border-zinc-700 dark:bg-zinc-900"
+      />
+      <p id={hintId} className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
+        {t('settings.renameHint', { name: '{name}', ext: '{ext}', n: '{n}' })}{' '}
+        <span data-testid="rename-preview">
+          {t('settings.renamePreview', {
+            example: renderName(value, { name: example, ext: extensionOf(format), n: 1 }),
+          })}
+        </span>
+      </p>
     </div>
   );
 }

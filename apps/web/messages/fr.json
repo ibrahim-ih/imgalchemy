@@ -68,7 +68,10 @@
     "title": "{count, plural, one {# fichier} other {# fichiers}}",
     "clear": "Tout effacer",
     "added": "{count, plural, one {# fichier ajouté} other {# fichiers ajoutés}}",
-    "manyFiles": "Cela fait beaucoup de fichiers ({count}). La conversion prendra un moment, et vous pouvez continuer à utiliser la page."
+    "manyFiles": "Cela fait beaucoup de fichiers ({count}). La conversion prendra un moment, et vous pouvez continuer à utiliser la page.",
+    "downloadAll": "Tout télécharger (ZIP)",
+    "zipping": "Préparation du ZIP…",
+    "zipError": "Le ZIP n'a pas pu être créé. Réessayez."
   },
   "card": {
     "remove": "Retirer {name}",
@@ -103,6 +106,9 @@
     "converting": "Conversion…",
     "cancelled": "Annulé",
     "done": "Converti en {format}",
+    "smaller": "{percent} plus léger",
+    "larger": "{percent} plus lourd",
+    "largerTip": "Plus lourd que l'original : essayez un autre format ou une qualité plus basse.",
     "problem": {
       "corrupt": "Ce fichier semble endommagé et n'a pas pu être lu.",
       "tooLarge": "Cette image est trop grande pour être convertie sur cet appareil.",
@@ -116,6 +122,9 @@
     "title": "Réglages {format}",
     "close": "Fermer les réglages",
     "metadata": "La position, les infos de l'appareil photo et les autres métadonnées sont toujours supprimées.",
+    "rename": "Noms des fichiers",
+    "renameHint": "{name} = nom d'origine, {ext} = nouvelle extension, {n} = position dans la liste.",
+    "renamePreview": "Exemple : {example}",
     "autoConvert": "Convertir automatiquement",
     "autoConvertHint": "Désactivé : un bouton Convertir lance la conversion.",
     "reset": "Rétablir les valeurs par défaut",
