@@ -1,10 +1,13 @@
 import { type Page, expect, test } from '@playwright/test';
 
-/** PNGs with noisy content (so encoders have real work), encoded by the browser itself. */
-async function makePngs(page: Page, count: number, w: number, h: number) {
-  const list = await page.evaluate(
+/**
+ * PNGs with noisy content (so encoders have real work), encoded by the browser itself and kept
+ * in the page as `File`s (window.__pngs).
+ */
+async function generatePngs(page: Page, count: number, w: number, h: number) {
+  await page.evaluate(
     async ({ count, w, h }) => {
-      const out: number[][] = [];
+      const files: File[] = [];
       for (let n = 0; n < count; n++) {
         const canvas = new OffscreenCanvas(w, h);
         const ctx = canvas.getContext('2d');
@@ -18,11 +21,23 @@ async function makePngs(page: Page, count: number, w: number, h: number) {
         }
         ctx.putImageData(img, 0, 0);
         const blob = await canvas.convertToBlob({ type: 'image/png' });
-        out.push([...new Uint8Array(await blob.arrayBuffer())]);
+        files.push(new File([blob], `photo-${n + 1}.png`, { type: 'image/png' }));
       }
-      return out;
+      (window as unknown as { __pngs: File[] }).__pngs = files;
     },
     { count, w, h },
+  );
+}
+
+/** The generated PNGs as Playwright file payloads (for `setInputFiles`). */
+async function makePngs(page: Page, count: number, w: number, h: number) {
+  await generatePngs(page, count, w, h);
+  const list = await page.evaluate(() =>
+    Promise.all(
+      (window as unknown as { __pngs: File[] }).__pngs.map(async (f) => [
+        ...new Uint8Array(await f.arrayBuffer()),
+      ]),
+    ),
   );
   return list.map((bytes, i) => ({
     name: `photo-${i + 1}.png`,
@@ -30,6 +45,21 @@ async function makePngs(page: Page, count: number, w: number, h: number) {
     buffer: Buffer.from(bytes),
   }));
 }
+
+/**
+ * Picks the generated PNGs with the file input, like a user would. Unlike `setInputFiles`, the
+ * files are already in the page: Playwright doesn't have to push megabytes of buffers through
+ * the renderer's main thread, which the jank probe would otherwise blame on the app.
+ */
+const pickGeneratedPngs = (page: Page) =>
+  page.evaluate(() => {
+    const transfer = new DataTransfer();
+    for (const file of (window as unknown as { __pngs: File[] }).__pngs) transfer.items.add(file);
+    const input = document.querySelector<HTMLInputElement>('[data-testid="file-input"]');
+    if (!input) throw new Error('file input missing');
+    input.files = transfer.files;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  });
 
 /** Records the longest gap between animation frames: a frozen UI shows up as a long gap. */
 async function startJankProbe(page: Page) {
@@ -98,9 +128,9 @@ for (const [target, label, count] of [
   }) => {
     test.slow();
     await startWithTarget(page, target);
-    const files = await makePngs(page, count, 320, 240);
+    await generatePngs(page, count, 320, 240);
     await startJankProbe(page);
-    await page.getByTestId('file-input').setInputFiles(files);
+    await pickGeneratedPngs(page);
     await expect(page.getByRole('heading', { name: `${count} files` })).toBeVisible();
     await expect(page.getByLabel('Convert to')).toHaveValue(target);
     // Section 3, rule 4: no Convert click needed.
