@@ -140,7 +140,7 @@ export async function encode(
         (engine === 'native' ? await nativeEncode(img, 'image/png') : null) ??
         (await (await import('@jsquash/png/encode')).default(img as ImageData));
       if (options.optimize !== true) return png;
-      const { default: optimise } = await import('@jsquash/oxipng/optimise');
+      const { default: optimise } = await import('./oxipng.ts');
       return optimise(png, { level: 2, interlace: false, optimiseAlpha: true });
     }
     case 'webp': {
@@ -155,7 +155,7 @@ export async function encode(
       });
     }
     case 'avif': {
-      const { default: avif } = await import('@jsquash/avif/encode');
+      const { default: avif } = await import('./avif-encode.ts');
       return avif(img as ImageData, {
         quality: num(options.quality, 60),
         // libavif speed: 0 = slowest/best, 10 = fastest. Our "effort" goes the other way.
