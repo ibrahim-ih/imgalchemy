@@ -9,7 +9,8 @@
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
     "i18n:check": "node scripts/i18n-check.js",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "js-budget": "node scripts/js-budget.js"
   },
   "dependencies": {
     "@imgalchemy/formats": "workspace:*",
