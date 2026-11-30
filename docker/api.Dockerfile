@@ -126,9 +126,11 @@ RUN mkdir -p /prod/apps/api \
  && node -e "const s = require('sharp'); console.log('sharp', s.versions); \
       if (s.versions.vips !== '${LIBVIPS_VERSION}') { console.error('sharp is not using the compiled libvips'); process.exit(1); }" 
 
-# Shared libraries the runtime needs from Alpine (everything /usr/local links to).
+# Shared libraries the runtime needs from Alpine (everything /usr/local links to). musl's own
+# names are left out: its loader provides libc.so itself (PDFium asks for "libc.so").
 RUN scanelf --needed --nobanner --format '%n#p' --recursive /usr/local/lib /prod/node_modules \
       | tr ',' '\n' | sort -u \
+      | grep -vE '^(libc\.so|libc\.musl-[^ ]+\.so\.1|ld-musl-[^ ]+\.so\.1)$' \
       | awk 'NF && system("[ -e /usr/local/lib/" $1 " ]") != 0 { print "so:" $1 }' \
       > /runtime-deps.txt \
  && cat /runtime-deps.txt
@@ -151,6 +153,16 @@ COPY --from=app /prod/node_modules node_modules
 COPY --from=app /prod/apps/api/node_modules apps/api/node_modules
 COPY --from=app /repo/apps/api/package.json apps/api/package.json
 COPY --from=app /repo/apps/api/dist apps/api/dist
+
+# Fail the build, not the first conversion, if a native library can't be resolved.
+RUN set -e; \
+    for lib in /usr/local/lib/*.so* $(find /app/node_modules -name '*.node'); do \
+      if ldd "$lib" 2>&1 | grep -q 'not found'; then ldd "$lib"; exit 1; fi; \
+    done; \
+    cd /app/apps/api; \
+    node -e "require('sharp')"; \
+    magick -version | head -1; \
+    command -v dcraw_emu raw-identify
 
 ENV NODE_ENV=production \
     HOST=0.0.0.0 \
