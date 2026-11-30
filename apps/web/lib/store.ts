@@ -122,6 +122,8 @@ interface QueueState {
   /** "Delete from our server now" on a cloud result. */
   deleteFromServer: (id: string) => Promise<void>;
   setTarget: (format: FormatId) => void;
+  /** Pair/hub pages: start on their format without saving it as the last choice (null: undo). */
+  presetTarget: (format: FormatId | null) => void;
   setOption: (format: FormatId, key: string, value: OptionValue) => void;
   resetOptions: (format: FormatId) => void;
   setAutoConvert: (on: boolean) => void;
@@ -613,6 +615,14 @@ export const useQueue = create<QueueState>()((set, get) => {
       writeStorage(LAST_TARGET_KEY, format);
       set({ target: format });
       if (changed) invalidate();
+    },
+
+    presetTarget: (format) => {
+      const changed = (format ?? null) !== get().target;
+      if (!changed) return;
+      const before = targetFor(get());
+      set({ target: format });
+      if (targetFor(get()) !== before) invalidate();
     },
 
     setOption: (format, key, value) => {

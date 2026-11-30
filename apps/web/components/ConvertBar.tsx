@@ -68,7 +68,11 @@ export function ConvertBar() {
           }}
           className="min-h-11 rounded-lg border border-zinc-300 bg-white px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-accent dark:border-zinc-700 dark:bg-zinc-900"
         >
-          {LOCAL_TARGETS.map((id) => (
+          {/* A pair page can preset an output only our server writes (JPEG XL): list it too. */}
+          {[
+            ...LOCAL_TARGETS,
+            ...((LOCAL_TARGETS as readonly FormatId[]).includes(target) ? [] : [target]),
+          ].map((id) => (
             <option key={id} value={id}>
               {getFormat(id).label}
             </option>
