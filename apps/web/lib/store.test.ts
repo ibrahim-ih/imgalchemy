@@ -1,7 +1,13 @@
 import type { ConvertOptions, FormatId } from '@imgalchemy/formats';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { defaultTarget, outputName, parseStoredSettings, useQueue } from './store.ts';
+import {
+  defaultTarget,
+  downloadNames,
+  hasUnsavedWork,
+  parseStoredSettings,
+  useQueue,
+} from './store.ts';
 
 /** Every call the fake engine received, still pending until `finish` is called. */
 interface Call {
@@ -112,13 +118,6 @@ describe('conversion helpers', () => {
     expect(defaultTarget('heic', 'png')).toBe('png');
   });
 
-  it('swaps the extension of the output name', () => {
-    expect(outputName('IMG_0001.HEIC', 'jpg')).toBe('IMG_0001.jpg');
-    expect(outputName('archive.tar.png', 'webp')).toBe('archive.tar.webp');
-    expect(outputName('.hidden', 'png')).toBe('.hidden.png');
-    expect(outputName('noext', 'avif')).toBe('noext.avif');
-  });
-
   it('resets finished results when the target changes', async () => {
     await useQueue.getState().addFiles([new File([PNG], 'a.png')]);
     useQueue.setState((s) => ({
@@ -145,9 +144,11 @@ describe('conversion runner', () => {
     for (const call of calls) call.finish();
     await idle();
     expect(useQueue.getState().items.map((i) => i.conversion)).toEqual([
-      expect.objectContaining({ status: 'done', name: '1.webp', format: 'webp' }),
-      expect.objectContaining({ status: 'done', name: '2.webp', format: 'webp' }),
+      expect.objectContaining({ status: 'done', format: 'webp', size: 4 }),
+      expect.objectContaining({ status: 'done', format: 'webp', size: 4 }),
     ]);
+    const { items, rename } = useQueue.getState();
+    expect([...downloadNames(items, rename).values()]).toEqual(['1.webp', '2.webp']);
   });
 
   it('feeds the workers a few files at a time and picks up files added meanwhile', async () => {
@@ -268,7 +269,7 @@ describe('target changes', () => {
       useQueue.setState((s) => ({
         items: s.items.map((i) => ({
           ...i,
-          conversion: { status: 'done', url: 'blob:x', name: '1.webp', size: 1, format: 'webp' },
+          conversion: { status: 'done', blob: new Blob(), url: 'blob:x', size: 1, format: 'webp' },
         })),
       }));
       useQueue.getState().setTarget('jpg');
@@ -280,17 +281,87 @@ describe('target changes', () => {
   });
 });
 
+describe('downloads', () => {
+  const done = (format: FormatId = 'webp') =>
+    ({ status: 'done', blob: new Blob(), url: 'blob:x', size: 1, format }) as const;
+
+  it('names the converted files with the pattern, unique and in list order', async () => {
+    await useQueue
+      .getState()
+      .addFiles([
+        new File([PNG], 'photo.png'),
+        new File([TIFF], 'scan.tif'),
+        new File([PNG], 'photo.png'),
+        new File([PNG], 'Photo.PNG'),
+      ]);
+    useQueue.setState((s) => ({
+      items: s.items.map((i) => (i.format === 'png' ? { ...i, conversion: done() } : i)),
+    }));
+    const { items } = useQueue.getState();
+    expect([...downloadNames(items, '{name}.{ext}').values()]).toEqual([
+      'photo.webp',
+      'photo-1.webp',
+      'Photo-2.webp',
+    ]);
+    // {n} is the position in the whole list (the TIFF is 2nd).
+    expect([...downloadNames(items, 'img-{n}').values()]).toEqual([
+      'img-1.webp',
+      'img-3.webp',
+      'img-4.webp',
+    ]);
+  });
+
+  it('renames without converting again, and remembers the pattern', async () => {
+    await addPngs(1);
+    useQueue.setState((s) => ({ items: s.items.map((i) => ({ ...i, conversion: done() })) }));
+    useQueue.getState().setRename('  {name}-small.{ext} ');
+    expect(useQueue.getState().rename).toBe('{name}-small.{ext}');
+    expect(statuses()).toEqual(['done']);
+    useQueue.getState().setRename('');
+    expect(useQueue.getState().rename).toBe('{name}.{ext}');
+  });
+
+  it('warns before leaving while converting or with results not downloaded', async () => {
+    await addPngs(2);
+    const items = () => useQueue.getState().items;
+    expect(hasUnsavedWork(items())).toBe(false);
+    useQueue.setState((s) => ({
+      items: s.items.map((i) => ({ ...i, conversion: done() })),
+    }));
+    expect(hasUnsavedWork(items())).toBe(true);
+    useQueue.getState().markDownloaded(items().map((i) => i.id));
+    expect(hasUnsavedWork(items())).toBe(false);
+    useQueue.setState((s) => ({
+      items: s.items.map((i, n) => (n === 0 ? { ...i, conversion: { status: 'converting' } } : i)),
+    }));
+    expect(hasUnsavedWork(items())).toBe(true);
+  });
+
+  it('a new result is not downloaded yet', async () => {
+    await addPngs(1);
+    const [item] = useQueue.getState().items;
+    if (!item) throw new Error('item missing');
+    useQueue.getState().markDownloaded([item.id]);
+    useQueue.getState().convertNew();
+    await settle();
+    calls[0]?.finish();
+    await idle();
+    expect(useQueue.getState().items[0]?.downloaded).toBe(false);
+  });
+});
+
 describe('stored settings', () => {
   it('reads valid settings and the auto-convert choice', () => {
     expect(
       parseStoredSettings(
         JSON.stringify({ formats: { jpg: { quality: 60, x: 1 } }, autoConvert: false }),
       ),
-    ).toEqual({ settings: { jpg: { quality: 60 } }, autoConvert: false });
+    ).toEqual({ settings: { jpg: { quality: 60 } }, autoConvert: false, rename: '{name}.{ext}' });
+    expect(parseStoredSettings(JSON.stringify({ rename: 'img-{n}' })).rename).toBe('img-{n}');
   });
 
   it('falls back to the defaults on missing or broken data', () => {
-    const defaults = { settings: {}, autoConvert: true };
+    const defaults = { settings: {}, autoConvert: true, rename: '{name}.{ext}' };
     expect(parseStoredSettings(null)).toEqual(defaults);
     expect(parseStoredSettings('{not json')).toEqual(defaults);
     expect(parseStoredSettings('42')).toEqual(defaults);

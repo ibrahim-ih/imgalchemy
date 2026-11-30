@@ -68,7 +68,10 @@
     "title": "{count, plural, one {# archivo} other {# archivos}}",
     "clear": "Borrar todo",
     "added": "{count, plural, one {# archivo añadido} other {# archivos añadidos}}",
-    "manyFiles": "Son muchos archivos ({count}). La conversión tardará un poco y puedes seguir usando la página."
+    "manyFiles": "Son muchos archivos ({count}). La conversión tardará un poco y puedes seguir usando la página.",
+    "downloadAll": "Descargar todo (ZIP)",
+    "zipping": "Preparando el ZIP…",
+    "zipError": "No se pudo crear el ZIP. Inténtalo de nuevo."
   },
   "card": {
     "remove": "Quitar {name}",
@@ -103,6 +106,9 @@
     "converting": "Convirtiendo…",
     "cancelled": "Cancelado",
     "done": "Convertido a {format}",
+    "smaller": "{percent} más ligero",
+    "larger": "{percent} más pesado",
+    "largerTip": "Más pesado que el original: prueba otro formato o una calidad más baja.",
     "problem": {
       "corrupt": "Este archivo parece dañado y no se pudo leer.",
       "tooLarge": "Esta imagen es demasiado grande para convertirla en este dispositivo.",
@@ -116,6 +122,9 @@
     "title": "Ajustes de {format}",
     "close": "Cerrar ajustes",
     "metadata": "La ubicación, los datos de la cámara y demás metadatos siempre se eliminan.",
+    "rename": "Nombres de archivo",
+    "renameHint": "{name} = nombre original, {ext} = nueva extensión, {n} = posición en la lista.",
+    "renamePreview": "Ejemplo: {example}",
     "autoConvert": "Convertir automáticamente",
     "autoConvertHint": "Si está desactivado, un botón Convertir inicia la conversión.",
     "reset": "Restablecer valores predeterminados",

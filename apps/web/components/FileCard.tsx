@@ -15,11 +15,19 @@ import { useLocale, useTranslations } from 'next-intl';
 import { memo } from 'react';
 
 import { formatBytes, formatDimensions } from '@/lib/format.ts';
+import { sizeChange } from '@/lib/naming.ts';
 import { type Conversion, type ConversionProblem, type QueueItem, useQueue } from '@/lib/store.ts';
 
 import { FormatChip } from './FormatChip.tsx';
 
-export const FileCard = memo(function FileCard({ item }: { item: QueueItem }) {
+export const FileCard = memo(function FileCard({
+  item,
+  downloadName,
+}: {
+  item: QueueItem;
+  /** From the rename pattern, unique in the list (null until converted). */
+  downloadName: string | null;
+}) {
   const t = useTranslations();
   const locale = useLocale();
   const remove = useQueue((s) => s.remove);
@@ -27,6 +35,7 @@ export const FileCard = memo(function FileCard({ item }: { item: QueueItem }) {
   const dropPreview = useQueue((s) => s.dropPreview);
   const cancelOne = useQueue((s) => s.cancelOne);
   const retry = useQueue((s) => s.retry);
+  const markDownloaded = useQueue((s) => s.markDownloaded);
   const { status } = item.conversion;
   const canStop = status === 'queued' || status === 'converting';
   // Retrying only helps when the failure wasn't about the file or the format itself.
@@ -83,7 +92,11 @@ export const FileCard = memo(function FileCard({ item }: { item: QueueItem }) {
             {t('card.large')}
           </p>
         )}
-        <ConversionStatus conversion={item.conversion} format={item.format} />
+        <ConversionStatus
+          conversion={item.conversion}
+          format={item.format}
+          before={item.file.size}
+        />
       </div>
       {canStop && (
         <button
@@ -106,11 +119,12 @@ export const FileCard = memo(function FileCard({ item }: { item: QueueItem }) {
           <span className="hidden sm:inline">{t('card.retryShort')}</span>
         </button>
       )}
-      {item.conversion.status === 'done' && (
+      {item.conversion.status === 'done' && downloadName && (
         <a
           href={item.conversion.url}
-          download={item.conversion.name}
-          aria-label={t('card.download', { name: item.conversion.name })}
+          download={downloadName}
+          onClick={() => markDownloaded([item.id])}
+          aria-label={t('card.download', { name: downloadName })}
           className="flex min-h-11 shrink-0 items-center gap-2 rounded-lg bg-accent px-3 text-sm font-semibold text-white hover:bg-violet-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <Download className="size-4" aria-hidden="true" />
@@ -132,9 +146,12 @@ export const FileCard = memo(function FileCard({ item }: { item: QueueItem }) {
 function ConversionStatus({
   conversion,
   format,
+  before,
 }: {
   conversion: Conversion;
   format: QueueItem['format'];
+  /** Size of the original file, for the % saved. */
+  before: number;
 }) {
   const t = useTranslations();
   const locale = useLocale();
@@ -157,15 +174,37 @@ function ConversionStatus({
           {t('status.cancelled')}
         </p>
       );
-    case 'done':
-      return (
-        <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-emerald-800 dark:text-emerald-300">
-          <span>{t('status.done', { format: getFormat(conversion.format).label })}</span>
-          <span className="tabular-nums">
-            <bdi>{formatBytes(conversion.size, locale)}</bdi>
-          </span>
-        </p>
+    case 'done': {
+      const change = sizeChange(before, conversion.size);
+      const percent = new Intl.NumberFormat(locale, { style: 'percent' }).format(
+        Math.abs(change) / 100,
       );
+      return (
+        <>
+          <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-emerald-800 dark:text-emerald-300">
+            <span>{t('status.done', { format: getFormat(conversion.format).label })}</span>
+            <span className="tabular-nums">
+              <bdi>{formatBytes(conversion.size, locale)}</bdi>
+            </span>
+            {change < 0 && (
+              <span className="font-semibold tabular-nums">{t('status.smaller', { percent })}</span>
+            )}
+            {change > 0 && (
+              // Status is never shown by color only (section 6.4): icon + words.
+              <span className="flex items-center gap-1 font-semibold text-amber-800 tabular-nums dark:text-amber-300">
+                <TriangleAlert className="size-3.5 shrink-0" aria-hidden="true" />
+                {t('status.larger', { percent })}
+              </span>
+            )}
+          </p>
+          {change > 0 && (
+            <p className="mt-0.5 text-xs text-amber-800 dark:text-amber-300">
+              {t('status.largerTip')}
+            </p>
+          )}
+        </>
+      );
+    }
     case 'error':
       return (
         <p className="mt-1 flex items-center gap-1 text-xs text-red-800 dark:text-red-300">

@@ -68,7 +68,10 @@
     "title": "{count, plural, one {# Datei} other {# Dateien}}",
     "clear": "Alle entfernen",
     "added": "{count, plural, one {# Datei hinzugefügt} other {# Dateien hinzugefügt}}",
-    "manyFiles": "Das sind viele Dateien ({count}). Die Umwandlung dauert etwas, du kannst die Seite weiter nutzen."
+    "manyFiles": "Das sind viele Dateien ({count}). Die Umwandlung dauert etwas, du kannst die Seite weiter nutzen.",
+    "downloadAll": "Alle herunterladen (ZIP)",
+    "zipping": "ZIP wird erstellt…",
+    "zipError": "Das ZIP konnte nicht erstellt werden. Versuche es erneut."
   },
   "card": {
     "remove": "{name} entfernen",
@@ -103,6 +106,9 @@
     "converting": "Wird umgewandelt…",
     "cancelled": "Abgebrochen",
     "done": "In {format} umgewandelt",
+    "smaller": "{percent} kleiner",
+    "larger": "{percent} größer",
+    "largerTip": "Größer als das Original: Versuche ein anderes Format oder eine niedrigere Qualität.",
     "problem": {
       "corrupt": "Diese Datei scheint beschädigt zu sein und konnte nicht gelesen werden.",
       "tooLarge": "Dieses Bild ist zu groß, um es auf diesem Gerät umzuwandeln.",
@@ -116,6 +122,9 @@
     "title": "{format}-Einstellungen",
     "close": "Einstellungen schließen",
     "metadata": "Standort, Kameradaten und andere Metadaten werden immer entfernt.",
+    "rename": "Dateinamen",
+    "renameHint": "{name} = ursprünglicher Name, {ext} = neue Endung, {n} = Position in der Liste.",
+    "renamePreview": "Beispiel: {example}",
     "autoConvert": "Automatisch umwandeln",
     "autoConvertHint": "Wenn aus, startet eine Schaltfläche „Umwandeln“ die Umwandlung.",
     "reset": "Auf Standard zurücksetzen",

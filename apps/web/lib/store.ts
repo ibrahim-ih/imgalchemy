@@ -5,6 +5,7 @@ import { LOCAL_ENCODABLE } from './engine/capabilities.ts';
 import type * as Engine from './engine/convert.ts';
 import { planConversion } from './engine/router.ts';
 import { inspectFile } from './inspect.ts';
+import { cleanPattern, renderName, uniqueNames } from './naming.ts';
 import {
   type OptionValue,
   type Settings,
@@ -31,7 +32,8 @@ export type Conversion =
   | { status: 'converting' }
   /** Stopped by the user: auto-convert leaves it alone until Retry or Convert. */
   | { status: 'cancelled' }
-  | { status: 'done'; url: string; name: string; size: number; format: FormatId }
+  /** The name isn't stored: it follows the rename pattern (see `downloadNames`). */
+  | { status: 'done'; blob: Blob; url: string; size: number; format: FormatId }
   | { status: 'error'; problem: ConversionProblem };
 
 export interface QueueItem {
@@ -47,6 +49,8 @@ export interface QueueItem {
   width: number | null;
   height: number | null;
   conversion: Conversion;
+  /** The current result was downloaded (alone or in a ZIP): no leave-page warning for it. */
+  downloaded: boolean;
 }
 
 export interface RejectedFile {
@@ -64,12 +68,16 @@ interface QueueState {
   settings: Settings;
   /** Section 3, rule 4: convert as soon as files and a target exist (default on). */
   autoConvert: boolean;
+  /** Output name pattern (spec §8.3), e.g. "{name}.{ext}". Naming only: nothing re-runs. */
+  rename: string;
   /** True while files are being converted. */
   converting: boolean;
   setTarget: (format: FormatId) => void;
   setOption: (format: FormatId, key: string, value: OptionValue) => void;
   resetOptions: (format: FormatId) => void;
   setAutoConvert: (on: boolean) => void;
+  setRename: (pattern: string) => void;
+  markDownloaded: (ids: readonly string[]) => void;
   /** Converts every file that has no result yet (Convert button). */
   convertAll: () => void;
   /** Converts the new files only (what auto-convert runs): failed and cancelled files wait. */
@@ -123,6 +131,7 @@ function readLastTarget(): FormatId | null {
 interface StoredSettings {
   settings: Settings;
   autoConvert: boolean;
+  rename: string;
 }
 
 export function parseStoredSettings(json: string | null): StoredSettings {
@@ -132,14 +141,15 @@ export function parseStoredSettings(json: string | null): StoredSettings {
     return {
       settings: sanitizeSettings(record.formats),
       autoConvert: record.autoConvert !== false,
+      rename: cleanPattern(record.rename),
     };
   } catch {
-    return { settings: {}, autoConvert: true };
+    return { settings: {}, autoConvert: true, rename: cleanPattern(null) };
   }
 }
 
-function saveSettings({ settings, autoConvert }: StoredSettings) {
-  writeStorage(SETTINGS_KEY, JSON.stringify({ formats: settings, autoConvert }));
+function saveSettings({ settings, autoConvert, rename }: StoredSettings) {
+  writeStorage(SETTINGS_KEY, JSON.stringify({ formats: settings, autoConvert, rename }));
 }
 
 /**
@@ -151,11 +161,29 @@ export function defaultTarget(first: FormatId | undefined, last: FormatId | null
   return first === 'heic' || first === 'avif' || first === 'webp' ? 'jpg' : 'webp';
 }
 
-/** Output file name: same base name, new extension. */
-export function outputName(name: string, to: FormatId): string {
-  const dot = name.lastIndexOf('.');
-  const base = dot > 0 ? name.slice(0, dot) : name;
-  return `${base}.${getFormat(to).extensions[0] ?? to}`;
+/** Extension written for an output format: "jpg", "webp"… */
+export const extensionOf = (format: FormatId) => getFormat(format).extensions[0] ?? format;
+
+/**
+ * Download names of the converted files, in list order: the rename pattern ({n} = position in
+ * the list), then made unique (-1, -2…), so the links and the ZIP use the same names.
+ */
+export function downloadNames(
+  items: readonly QueueItem[],
+  pattern: string,
+): ReadonlyMap<string, string> {
+  const done: Array<{ id: string; name: string }> = [];
+  items.forEach((item, index) => {
+    if (item.conversion.status !== 'done') return;
+    const name = renderName(pattern, {
+      name: item.file.name,
+      ext: extensionOf(item.conversion.format),
+      n: index + 1,
+    });
+    done.push({ id: item.id, name });
+  });
+  const unique = uniqueNames(done.map((d) => d.name));
+  return new Map(done.map((d, i) => [d.id, unique[i] ?? d.name]));
 }
 
 const PROBLEM_BY_CODE: Record<string, ConversionProblem> = {
@@ -233,13 +261,23 @@ export const useQueue = create<QueueState>()((set, get) => {
       // Cancelled, removed, or restarted with new settings meanwhile: drop this result.
       if (controller.signal.aborted) return;
       const blob = new Blob([result.output], { type: result.mime });
-      update(item.id, {
-        status: 'done',
-        url: URL.createObjectURL(blob),
-        name: outputName(item.file.name, to),
-        size: blob.size,
-        format: to,
-      });
+      set((s) => ({
+        items: s.items.map((i) =>
+          i.id === item.id
+            ? {
+                ...i,
+                downloaded: false,
+                conversion: {
+                  status: 'done',
+                  blob,
+                  url: URL.createObjectURL(blob),
+                  size: blob.size,
+                  format: to,
+                },
+              }
+            : i,
+        ),
+      }));
     } catch (error) {
       if (controller.signal.aborted) return;
       const code = error instanceof Error && 'code' in error ? String(error.code) : '';
@@ -305,6 +343,7 @@ export const useQueue = create<QueueState>()((set, get) => {
     target: null,
     settings: stored.settings,
     autoConvert: stored.autoConvert,
+    rename: stored.rename,
     converting: false,
 
     setTarget: (format) => {
@@ -341,6 +380,18 @@ export const useQueue = create<QueueState>()((set, get) => {
       set({ autoConvert: on });
       saveSettings(get());
     },
+
+    setRename: (pattern) => {
+      const rename = cleanPattern(pattern);
+      if (rename === get().rename) return;
+      set({ rename });
+      saveSettings(get());
+    },
+
+    markDownloaded: (ids) =>
+      set((s) => ({
+        items: s.items.map((i) => (ids.includes(i.id) ? { ...i, downloaded: true } : i)),
+      })),
 
     convertAll: () => enqueue((i) => ['idle', 'error', 'cancelled'].includes(i.conversion.status)),
 
@@ -391,6 +442,7 @@ export const useQueue = create<QueueState>()((set, get) => {
           width: null,
           height: null,
           conversion: { status: 'idle' },
+          downloaded: false,
         });
       }
       set((s) => ({ items: [...s.items, ...items], rejected: [...s.rejected, ...rejected] }));
@@ -434,4 +486,17 @@ export const useQueue = create<QueueState>()((set, get) => {
 /** The target in effect: the user's pick, else the smart default. */
 export function targetFor(state: Pick<QueueState, 'items' | 'target'>): FormatId {
   return state.target ?? defaultTarget(state.items[0]?.format, readLastTarget());
+}
+
+/**
+ * Leaving the page would lose work (spec §5.2): files still converting, or converted files that
+ * were never downloaded.
+ */
+export function hasUnsavedWork(items: readonly QueueItem[]): boolean {
+  return items.some(
+    (i) =>
+      i.conversion.status === 'queued' ||
+      i.conversion.status === 'converting' ||
+      (i.conversion.status === 'done' && !i.downloaded),
+  );
 }

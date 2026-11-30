@@ -1,10 +1,12 @@
 'use client';
 
 import { useWindowVirtualizer } from '@tanstack/react-virtual';
+import { Download, LoaderCircle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
-import { type QueueItem, useQueue } from '@/lib/store.ts';
+import { zipName } from '@/lib/naming.ts';
+import { type QueueItem, downloadNames, hasUnsavedWork, useQueue } from '@/lib/store.ts';
 
 import { ConvertBar } from './ConvertBar.tsx';
 import { FileCard } from './FileCard.tsx';
@@ -19,7 +21,18 @@ const ROW_HEIGHT = 88; // card (80) + gap (8)
 export function QueueBody() {
   const t = useTranslations();
   const items = useQueue((s) => s.items);
+  const rename = useQueue((s) => s.rename);
   const clear = useQueue((s) => s.clear);
+  const names = useMemo(() => downloadNames(items, rename), [items, rename]);
+  const unsaved = hasUnsavedWork(items);
+
+  // Spec §5.2: warn before leaving with files converting or results not downloaded.
+  useEffect(() => {
+    if (!unsaved) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [unsaved]);
 
   return (
     <section aria-labelledby="queue-title" className="w-full">
@@ -27,13 +40,16 @@ export function QueueBody() {
         <h2 id="queue-title" className="text-base font-semibold">
           {t('queue.title', { count: items.length })}
         </h2>
-        <button
-          type="button"
-          onClick={clear}
-          className="min-h-11 rounded-lg px-3 text-sm font-medium text-zinc-700 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-accent dark:text-zinc-300 dark:hover:bg-zinc-800"
-        >
-          {t('queue.clear')}
-        </button>
+        <div className="flex items-center gap-1">
+          {names.size >= 2 && <DownloadAll items={items} names={names} />}
+          <button
+            type="button"
+            onClick={clear}
+            className="min-h-11 rounded-lg px-3 text-sm font-medium text-zinc-700 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-accent dark:text-zinc-300 dark:hover:bg-zinc-800"
+          >
+            {t('queue.clear')}
+          </button>
+        </div>
       </div>
       <ConvertBar />
       {items.length > MANY_FILES && (
@@ -42,27 +58,78 @@ export function QueueBody() {
         </p>
       )}
       {items.length > VIRTUALIZE_ABOVE ? (
-        <VirtualList items={items} />
+        <VirtualList items={items} names={names} />
       ) : (
-        <PlainList items={items} />
+        <PlainList items={items} names={names} />
       )}
     </section>
   );
 }
 
-function PlainList({ items }: { items: QueueItem[] }) {
+type ListProps = { items: QueueItem[]; names: ReadonlyMap<string, string> };
+
+/** "Download all (ZIP)", shown from 2 converted files (spec §5.1.7). */
+function DownloadAll({ items, names }: ListProps) {
+  const t = useTranslations();
+  const markDownloaded = useQueue((s) => s.markDownloaded);
+  const [state, setState] = useState<'idle' | 'zipping' | 'error'>('idle');
+
+  const download = async () => {
+    setState('zipping');
+    try {
+      const entries = items.flatMap((item) => {
+        const name = names.get(item.id);
+        return item.conversion.status === 'done' && name
+          ? [{ id: item.id, name, blob: item.conversion.blob }]
+          : [];
+      });
+      const { makeZipBlob, saveBlob } = await import('@/lib/zip.ts');
+      saveBlob(await makeZipBlob(entries), zipName());
+      markDownloaded(entries.map((e) => e.id));
+      setState('idle');
+    } catch {
+      setState('error');
+    }
+  };
+
+  return (
+    <>
+      <p
+        role="status"
+        className={state === 'error' ? 'text-sm text-red-800 dark:text-red-300' : 'sr-only'}
+      >
+        {state === 'zipping' ? t('queue.zipping') : state === 'error' ? t('queue.zipError') : ''}
+      </p>
+      <button
+        type="button"
+        onClick={() => void download()}
+        disabled={state === 'zipping'}
+        className="flex min-h-11 items-center gap-2 rounded-lg bg-accent px-3 text-sm font-semibold text-white hover:bg-violet-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-wait disabled:opacity-70"
+      >
+        {state === 'zipping' ? (
+          <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
+        ) : (
+          <Download className="size-4" aria-hidden="true" />
+        )}
+        {t('queue.downloadAll')}
+      </button>
+    </>
+  );
+}
+
+function PlainList({ items, names }: ListProps) {
   return (
     <ul className="flex flex-col gap-2">
       {items.map((item) => (
         <li key={item.id}>
-          <FileCard item={item} />
+          <FileCard item={item} downloadName={names.get(item.id) ?? null} />
         </li>
       ))}
     </ul>
   );
 }
 
-function VirtualList({ items }: { items: QueueItem[] }) {
+function VirtualList({ items, names }: ListProps) {
   const listRef = useRef<HTMLUListElement>(null);
   const [offset, setOffset] = useState(0);
 
@@ -96,7 +163,7 @@ function VirtualList({ items }: { items: QueueItem[] }) {
             className="absolute inset-x-0 top-0"
             style={{ transform: `translateY(${row.start - virtualizer.options.scrollMargin}px)` }}
           >
-            <FileCard item={item} />
+            <FileCard item={item} downloadName={names.get(item.id) ?? null} />
           </li>
         );
       })}
