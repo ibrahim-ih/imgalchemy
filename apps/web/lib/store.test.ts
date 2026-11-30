@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { useQueue } from './store.ts';
+import { defaultTarget, outputName, useQueue } from './store.ts';
 
 const PNG = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0x0d]);
 const TIFF = Uint8Array.from([0x49, 0x49, 0x2a, 0, 8, 0, 0, 0]);
@@ -55,5 +55,33 @@ describe('queue store', () => {
     expect(useQueue.getState().rejected).toHaveLength(1);
     useQueue.getState().dismissRejected();
     expect(useQueue.getState().rejected).toEqual([]);
+  });
+});
+
+describe('conversion helpers', () => {
+  it('picks JPG for HEIC/AVIF/WebP inputs and WebP otherwise, unless a format was used before', () => {
+    expect(defaultTarget('heic', null)).toBe('jpg');
+    expect(defaultTarget('webp', null)).toBe('jpg');
+    expect(defaultTarget('png', null)).toBe('webp');
+    expect(defaultTarget(undefined, null)).toBe('webp');
+    expect(defaultTarget('heic', 'png')).toBe('png');
+  });
+
+  it('swaps the extension of the output name', () => {
+    expect(outputName('IMG_0001.HEIC', 'jpg')).toBe('IMG_0001.jpg');
+    expect(outputName('archive.tar.png', 'webp')).toBe('archive.tar.webp');
+    expect(outputName('.hidden', 'png')).toBe('.hidden.png');
+    expect(outputName('noext', 'avif')).toBe('noext.avif');
+  });
+
+  it('resets finished results when the target changes', async () => {
+    await useQueue.getState().addFiles([new File([PNG], 'a.png')]);
+    useQueue.setState((s) => ({
+      items: s.items.map((i) => ({ ...i, conversion: { status: 'error', problem: 'internal' } })),
+    }));
+    useQueue.getState().setTarget('png');
+    const state = useQueue.getState();
+    expect(state.target).toBe('png');
+    expect(state.items[0]?.conversion).toEqual({ status: 'idle' });
   });
 });

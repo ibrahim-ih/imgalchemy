@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { type QueueItem, useQueue } from '@/lib/store.ts';
 
+import { ConvertBar } from './ConvertBar.tsx';
 import { FileCard } from './FileCard.tsx';
 
 /** Above this many files the list is virtualized (section 6.2). */
@@ -46,6 +47,7 @@ export function FileQueue() {
               {t('queue.clear')}
             </button>
           </div>
+          <ConvertBar />
           {items.length > MANY_FILES && (
             <p className="mb-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-100">
               {t('queue.manyFiles', { count: items.length })}
