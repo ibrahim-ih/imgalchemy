@@ -25,11 +25,9 @@ function needsWasmEncoder(to: FormatId, opts: ConvertOptions): boolean {
 /** Output options only the server can honour. */
 function needsServer(from: FormatId, to: FormatId, opts: ConvertOptions): boolean {
   if (to === 'avif' && Number(opts.bitDepth) === 10) return true;
-  if (keepsAnimation(from, to, opts)) {
-    // Only GIF has an animated encoder in the browser (gifsicle), fed by our wasm GIF decoder.
-    return !(from === 'gif' && to === 'gif');
-  }
-  return false;
+  // Animations are kept by the server only: the browser encoders write a single frame
+  // (gifenc for static GIF; gifsicle is GPL, spec decision on step 8).
+  return keepsAnimation(from, to, opts);
 }
 
 /** True when the input is animated and the output can keep the animation. */
