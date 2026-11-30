@@ -19,10 +19,20 @@ export interface ConvertResult {
   mime: string;
   width: number;
   height: number;
+  /** Pages in the input when it has several (multi-page TIFF): only the first is converted. */
+  pages?: number;
+  /** Frames in an animated input (GIF): only the first is converted. */
+  frames?: number;
 }
 
 /** Error codes shared with the API (section 9), so the UI translates both the same way. */
-export type EngineErrorCode = 'CORRUPT_FILE' | 'UNSUPPORTED_PAIR' | 'TOO_MANY_PIXELS' | 'INTERNAL';
+export type EngineErrorCode =
+  | 'CORRUPT_FILE'
+  | 'UNSUPPORTED_PAIR'
+  | 'TOO_MANY_PIXELS'
+  | 'INTERNAL'
+  /** This device can't read the file, our server can (HEIC the browser refuses). */
+  | 'NEEDS_SERVER';
 
 export class EngineError extends Error {
   constructor(

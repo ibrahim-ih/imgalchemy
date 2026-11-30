@@ -15,12 +15,15 @@ const api = {
   async convert(request: ConvertRequest): Promise<WorkerResponse> {
     try {
       const { input, from, to, engine, options, bitmap } = request;
-      const pixels = bitmap
-        ? decodeBitmap(bitmap)
+      const { pixels, pages, frames } = bitmap
+        ? { pixels: decodeBitmap(bitmap), pages: undefined, frames: undefined }
         : await decode(input, from, getFormat(from).mime[0] ?? '');
       const { width, height } = pixels;
       const output = await encode(pixels, to, engine, options);
-      return transfer({ ok: true, result: { output, mime: mimeOf(to), width, height } }, [output]);
+      return transfer(
+        { ok: true, result: { output, mime: mimeOf(to), width, height, pages, frames } },
+        [output],
+      );
     } catch (error) {
       if (error instanceof EngineError)
         return { ok: false, code: error.code, message: error.message };

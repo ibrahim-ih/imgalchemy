@@ -55,4 +55,4 @@ packages/
 
 ## License
 
-[MIT](./LICENSE)
+[MIT](./LICENSE). Third-party libraries and codecs: [THIRD_PARTY_LICENSES.md](./THIRD_PARTY_LICENSES.md).

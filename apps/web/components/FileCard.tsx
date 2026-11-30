@@ -6,6 +6,7 @@ import {
   CircleSlash,
   CircleStop,
   Download,
+  Info,
   LoaderCircle,
   RotateCcw,
   TriangleAlert,
@@ -200,6 +201,18 @@ function ConversionStatus({
           {change > 0 && (
             <p className="mt-0.5 text-xs text-amber-800 dark:text-amber-300">
               {t('status.largerTip')}
+            </p>
+          )}
+          {conversion.frames && (
+            <p className="mt-0.5 flex items-center gap-1 text-xs text-sky-800 dark:text-sky-300">
+              <Info className="size-3.5 shrink-0" aria-hidden="true" />
+              {t('status.firstFrame')}
+            </p>
+          )}
+          {conversion.pages && (
+            <p className="mt-0.5 flex items-center gap-1 text-xs text-sky-800 dark:text-sky-300">
+              <Info className="size-3.5 shrink-0" aria-hidden="true" />
+              {t('status.firstPage', { pages: conversion.pages })}
             </p>
           )}
         </>

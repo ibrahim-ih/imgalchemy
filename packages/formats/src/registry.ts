@@ -167,8 +167,9 @@ export const FORMATS: Readonly<Record<FormatId, FormatDef>> = {
     mime: ['image/gif'],
     color: '#eab308',
     magic: [ascii(0, 'GIF87a'), ascii(0, 'GIF89a')],
-    // Native decoding only gives the first frame (see route()).
-    decode: ['native', 'wasm', 'server'],
+    // Native decoding gives the first frame; animations are read by the server. Static GIF
+    // output in the worker with gifenc (MIT); animated output on the server only.
+    decode: ['native', 'server'],
     encode: ['wasm', 'server'],
     features: { ...NO_FEATURES, transparency: true, animation: true, lossless: true },
     options: [
@@ -197,7 +198,9 @@ export const FORMATS: Readonly<Record<FormatId, FormatDef>> = {
       hex(0, [0x00, 0x00, 0x00, 0x0c, 0x4a, 0x58, 0x4c, 0x20, 0x0d, 0x0a, 0x87, 0x0a]),
     ],
     decode: ['wasm', 'server'],
-    encode: ['wasm', 'server'],
+    // Decoder only on the device (@jsquash/jxl, ~307 KB gz, loaded when a .jxl is converted);
+    // the encoder is too heavy for the browser (~500 KB gz): JXL output goes to the server.
+    encode: ['server'],
     features: {
       ...NO_FEATURES,
       transparency: true,
@@ -217,7 +220,8 @@ export const FORMATS: Readonly<Record<FormatId, FormatDef>> = {
     mime: ['image/heic', 'image/heif', 'image/heic-sequence', 'image/heif-sequence'],
     color: '#ec4899',
     magic: ['heic', 'heix', 'heim', 'heis', 'hevc', 'hevx', 'mif1', 'msf1'].map(ftyp),
-    decode: ['wasm', 'server'],
+    // Native = Safari's own decoder (macOS, iOS); the web app checks the browser at runtime.
+    decode: ['native', 'wasm', 'server'],
     // HEIC output is server only and waits on the HEVC legal check (open decision #5).
     encode: ['server'],
     features: { ...NO_FEATURES, transparency: true, lossy: true, metadata: true },

@@ -14,12 +14,13 @@ interface Call {
   to: FormatId;
   options: ConvertOptions;
   signal: AbortSignal;
-  finish: () => void;
+  finish: (pages?: number) => void;
 }
 const calls: Call[] = [];
 
 vi.mock('./engine/pool.ts', () => ({ poolSize: () => 2 }));
 vi.mock('./engine/convert.ts', () => ({
+  probeBrowserDecoders: () => Promise.resolve(),
   convertLocally: (
     _file: Blob,
     _from: FormatId,
@@ -34,8 +35,8 @@ vi.mock('./engine/convert.ts', () => ({
         to,
         options,
         signal,
-        finish: () =>
-          resolve({ output: new ArrayBuffer(4), mime: 'image/webp', width: 1, height: 1 }),
+        finish: (pages?: number) =>
+          resolve({ output: new ArrayBuffer(4), mime: 'image/webp', width: 1, height: 1, pages }),
       });
     }),
 }));
@@ -70,7 +71,7 @@ describe('queue store', () => {
     const { items, rejected } = useQueue.getState();
     expect(items.map((i) => [i.file.name, i.format, !!i.previewUrl])).toEqual([
       ['a.png', 'png', true],
-      ['scan.tif', 'tiff', false],
+      ['scan.tif', 'tiff', true],
     ]);
     expect(rejected).toEqual([
       expect.objectContaining({ name: 'notes.txt', reason: 'unsupported' }),
@@ -244,15 +245,37 @@ describe('conversion runner', () => {
     expect(statuses()).toEqual(['done', 'done']);
   });
 
-  it('reports formats the device cannot convert yet', async () => {
-    await useQueue.getState().addFiles([new File([TIFF], 'scan.tif')]);
+  it('sends formats without a local codec to the cloud path', async () => {
+    const PSD = Uint8Array.from([0x38, 0x42, 0x50, 0x53, 0, 1, 0, 0]);
+    await useQueue.getState().addFiles([new File([PSD], 'layers.psd')]);
     useQueue.getState().convertNew();
     await idle();
     expect(useQueue.getState().items[0]?.conversion).toEqual({
       status: 'error',
-      problem: 'pending',
+      problem: 'cloud',
     });
     expect(calls).toHaveLength(0);
+  });
+
+  it('converts TIFF on the device and keeps the page count', async () => {
+    await useQueue.getState().addFiles([new File([TIFF], 'scan.tif')]);
+    useQueue.getState().convertNew();
+    await settle();
+    expect(calls).toHaveLength(1);
+    calls[0]?.finish(3);
+    await idle();
+    expect(useQueue.getState().items[0]?.conversion).toMatchObject({ status: 'done', pages: 3 });
+  });
+
+  it('sends HEIC to the cloud path when this browser cannot read it', async () => {
+    const HEIC = Uint8Array.from([0, 0, 0, 0x18, ...[...'ftypheic'].map((c) => c.charCodeAt(0))]);
+    await useQueue.getState().addFiles([new File([HEIC], 'IMG_0001.HEIC')]);
+    useQueue.getState().convertNew();
+    await idle();
+    expect(useQueue.getState().items[0]?.conversion).toEqual({
+      status: 'error',
+      problem: 'cloud',
+    });
   });
 });
 

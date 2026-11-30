@@ -2,8 +2,10 @@ import type { ConvertOptions, FormatId } from '@imgalchemy/formats';
 
 import { EngineError, type LocalEngine } from '../types.ts';
 import { encodeBmp } from './bmp.ts';
+import { encodeGif, gifFrameCount } from './gif.ts';
 import { buildIco, parseIcoSizes } from './ico.ts';
 import { type Pixels, flattenAlpha } from './pixels.ts';
+import { decodeTiff } from './tiff.ts';
 
 /**
  * Codec wrappers used inside the worker (spec §7.2). jSquash codecs are imported
@@ -16,6 +18,8 @@ const WASM_DECODERS = {
   png: async (buf: ArrayBuffer) => (await import('@jsquash/png/decode')).default(buf),
   webp: async (buf: ArrayBuffer) => (await import('@jsquash/webp/decode')).default(buf),
   avif: async (buf: ArrayBuffer) => (await import('@jsquash/avif/decode')).default(buf),
+  // Decoder only (~307 KB gz, single-threaded), fetched the first time a .jxl is converted.
+  jxl: async (buf: ArrayBuffer) => (await import('@jsquash/jxl/decode')).default(buf),
 } satisfies Partial<Record<FormatId, (buf: ArrayBuffer) => Promise<ImageData | null>>>;
 
 /** Above this, decoding could exhaust the device's memory (section 10: 100 MP warning). */
@@ -38,8 +42,49 @@ function bitmapToPixels(bitmap: ImageBitmap): Pixels {
   return ctx.getImageData(0, 0, ctx.canvas.width, ctx.canvas.height);
 }
 
-/** Browser decoder first (fast, applies EXIF orientation), then our wasm decoder. */
-export async function decode(input: ArrayBuffer, from: FormatId, mime: string): Promise<Pixels> {
+export interface Decoded {
+  pixels: Pixels;
+  /** Number of pages in the file, when the decoder knows (multi-page TIFF). */
+  pages?: number;
+  /** More than one frame (animated GIF): only the first one is kept. */
+  frames?: number;
+}
+
+/**
+ * Browser decoder first (fast, applies EXIF orientation), then our wasm decoder. TIFF goes the
+ * other way round: utif2 gives the same result in every browser and counts the pages.
+ */
+export async function decode(input: ArrayBuffer, from: FormatId, mime: string): Promise<Decoded> {
+  if (from === 'tiff') {
+    try {
+      return await decodeTiff(input, MAX_PIXELS);
+    } catch (error) {
+      if (error instanceof EngineError && error.code === 'TOO_MANY_PIXELS') throw error;
+      // e.g. a compression utif2 doesn't know: Safari may still read it.
+      return { pixels: await decodeNative(input, from, mime) };
+    }
+  }
+  try {
+    const pixels = await decodeNative(input, from, mime);
+    if (from === 'gif') {
+      const frames = gifFrameCount(new Uint8Array(input));
+      return frames > 1 ? { pixels, frames } : { pixels };
+    }
+    return { pixels };
+  } catch (error) {
+    if (error instanceof EngineError && error.code === 'TOO_MANY_PIXELS') throw error;
+    const wasm = (
+      WASM_DECODERS as Partial<Record<FormatId, (b: ArrayBuffer) => Promise<ImageData | null>>>
+    )[from];
+    if (!wasm)
+      throw new EngineError('CORRUPT_FILE', `The browser could not decode this ${from} file.`);
+    const pixels = await wasm(input).catch(() => null);
+    if (!pixels) throw new EngineError('CORRUPT_FILE', `Could not decode this ${from} file.`);
+    return { pixels };
+  }
+}
+
+async function decodeNative(input: ArrayBuffer, from: FormatId, mime: string): Promise<Pixels> {
   try {
     const bitmap = await createImageBitmap(new Blob([input], { type: mime }), {
       premultiplyAlpha: 'none',
@@ -48,14 +93,7 @@ export async function decode(input: ArrayBuffer, from: FormatId, mime: string): 
     return bitmapToPixels(bitmap);
   } catch (error) {
     if (error instanceof EngineError) throw error;
-    const wasm = (
-      WASM_DECODERS as Partial<Record<FormatId, (b: ArrayBuffer) => Promise<ImageData | null>>>
-    )[from];
-    if (!wasm)
-      throw new EngineError('CORRUPT_FILE', `The browser could not decode this ${from} file.`);
-    const pixels = await wasm(input).catch(() => null);
-    if (!pixels) throw new EngineError('CORRUPT_FILE', `Could not decode this ${from} file.`);
-    return pixels;
+    throw new EngineError('CORRUPT_FILE', `The browser could not decode this ${from} file.`);
   }
 }
 
@@ -70,6 +108,7 @@ const MIME: Partial<Record<FormatId, string>> = {
   avif: 'image/avif',
   bmp: 'image/bmp',
   ico: 'image/x-icon',
+  gif: 'image/gif',
 };
 
 export function mimeOf(format: FormatId): string {
@@ -162,6 +201,8 @@ export async function encode(
         speed: 10 - Math.min(9, Math.max(0, num(options.effort, 4))),
       });
     }
+    case 'gif':
+      return encodeGif(img, num(options.colors, 256));
     case 'bmp':
       flattenAlpha(img, options.background);
       return encodeBmp(img).buffer;
