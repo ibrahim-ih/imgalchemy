@@ -44,10 +44,37 @@ Before adding a codec, add it here and check its license (see the project spec, 
 libvips is LGPL: it is used unmodified as a shared library, which the LGPL allows in a project
 under another license. Its source is at https://github.com/libvips/libvips.
 
+## API Docker image (`docker/api.Dockerfile`)
+
+Native libraries compiled or installed in the image (Alpine 3.24). All are used unmodified, as
+shared libraries or as separate programs.
+
+| Library                                                                                 | Version       | License                                        | Used for                                       |
+| --------------------------------------------------------------------------------------- | ------------- | ---------------------------------------------- | ---------------------------------------------- |
+| libvips (compiled, `SHARP_FORCE_GLOBAL_LIBVIPS=1`)                                      | 8.18.8        | LGPL-2.1-or-later                              | sharp's image library                          |
+| libheif (compiled **without** x265 or any HEVC encoder)                                 | 1.23.7        | LGPL-3.0-or-later                              | HEIC/AVIF container                            |
+| libde265                                                                                | 1.1.3         | LGPL-3.0-or-later                              | HEVC (HEIC) decoding                           |
+| dav1d, aom                                                                              | 1.5.3, 3.14.1 | BSD-2-Clause                                   | AV1 (AVIF) decoding/encoding                   |
+| libjxl                                                                                  | 0.11.2        | BSD-3-Clause (Apache-2.0 in Alpine's metadata) | JPEG XL                                        |
+| PDFium ([pdfium-binaries](https://github.com/bblanchon/pdfium-binaries), chromium/8179) | 8179          | BSD-3-Clause / Apache-2.0                      | PDF rendering (first page) in libvips          |
+| ImageMagick (separate program, `docker/imagemagick-policy.xml`)                         | 7.1.2         | ImageMagick License                            | PSD, BMP, ICO, TGA; GIF and palette PNG output |
+| LibRaw tools (`dcraw_emu`, `raw-identify`, separate programs)                           | 0.22.2        | LGPL-2.1-only or CDDL-1.0                      | camera RAW                                     |
+| libjpeg-turbo, libspng, libpng, libwebp, libtiff, libexif, lcms2, highway, glib, expat  | Alpine 3.24   | BSD/MIT/libpng/libtiff, LGPL (libexif, glib)   | codecs and libvips dependencies                |
+| Node.js                                                                                 | 24.22.3       | MIT                                            | runtime                                        |
+| tini                                                                                    | 0.19.0        | MIT                                            | init process                                   |
+
+Decisions for step 10 (no GPL code in the image):
+
+- **No HEIC output**: an HEVC encoder is either GPL (x265) or patent-encumbered; HEIC stays input-only (also open decision #5 of the spec).
+- **PDF with PDFium**, not poppler (GPL-2.0).
+- **No libimagequant** (GPL-3.0 since 4.x): libvips is built without it; GIF output and palette PNG go through ImageMagick's own quantizer.
+- HEVC decoding (libde265) and HEIC input on the server: patent situation to keep an eye on (spec §18.3).
+
 ## Not used, on purpose
 
-| Library               | Why                                                                                                                     |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| libheif-js            | LGPL-3.0 and HEVC patent questions. HEIC is decoded by the browser itself (Safari); other browsers will use the server. |
-| gifsicle-wasm-browser | Bundles gifsicle (GPL-2.0). Static GIF output uses gifenc; animated GIF is handled by the server.                       |
-| JPEG XL encoder       | About 500 KB gzipped of WebAssembly: JPEG XL output is handled by the server.                                           |
+| Library                        | Why                                                                                                                |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| libheif-js                     | LGPL-3.0 and HEVC patent questions. HEIC is decoded by the browser itself (Safari); other browsers use the server. |
+| gifsicle-wasm-browser          | Bundles gifsicle (GPL-2.0). Static GIF output uses gifenc; animated GIF is for the server, later.                  |
+| JPEG XL encoder                | About 500 KB gzipped of WebAssembly: JPEG XL output is handled by the server.                                      |
+| x265, poppler, libimagequant 4 | GPL (see the Docker image decisions above).                                                                        |
