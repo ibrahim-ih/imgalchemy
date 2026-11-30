@@ -47,5 +47,6 @@ export default function proxy(request: NextRequest) {
 
 export const config = {
   // Pages only: no API routes, Next.js internals or files with an extension.
-  matcher: ['/((?!api|_next|_vercel|.*\\..*).*)'],
+  // Not for files (.*\..*), framework paths, or the Open Graph images (/og/<pair>).
+  matcher: ['/((?!api|_next|_vercel|og/|.*\\..*).*)'],
 };

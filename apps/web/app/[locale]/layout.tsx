@@ -5,17 +5,22 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { Footer } from '@/components/Footer.tsx';
 import { Header } from '@/components/Header.tsx';
+import { JsonLd } from '@/components/JsonLd.tsx';
 import { LanguageSuggestion } from '@/components/LanguageSuggestion.tsx';
 import { DEFAULT_LOCALE, LOCALE_CODES, getLocaleConfig, isLocale } from '@/i18n/config.ts';
 import { isIndexable, publicEnv } from '@/lib/env.ts';
 import { inter, jetbrainsMono, notoSansArabic } from '@/lib/fonts.ts';
+import { organization } from '@/lib/seo/jsonld.ts';
 import { THEME_INIT_SCRIPT } from '@/lib/theme.ts';
 
+/**
+ * No `dynamicParams = false` here: it would also apply to the SEO pages below, so their unknown
+ * paths would fall to the global (English, untitled) not-found page. Unknown locales call
+ * notFound() in the layout instead.
+ */
 export function generateStaticParams() {
   return LOCALE_CODES.map((locale) => ({ locale }));
 }
-
-export const dynamicParams = false;
 
 export const viewport: Viewport = {
   themeColor: [
@@ -53,6 +58,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
     <html lang={locale} dir={dir} className={fontClasses.join(' ')} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <JsonLd data={organization(tEn('metadata.description'))} />
       </head>
       <body className="flex min-h-dvh flex-col bg-white font-sans text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
         <NextIntlClientProvider>
