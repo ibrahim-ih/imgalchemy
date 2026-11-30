@@ -12,7 +12,9 @@ const KEEP_ALIVE_MS = 15_000;
 /** Job as the API shows it (spec §9). */
 export function jobView(ctx: ApiContext, state: JobState) {
   const now = ctx.now();
-  const status = publicStatus(state, now);
+  // Defensive: a job is only "done" once its result is known (the URL comes from it).
+  const status =
+    publicStatus(state, now) === 'done' && !state.result ? 'processing' : publicStatus(state, now);
   return {
     id: state.data.id,
     status,
