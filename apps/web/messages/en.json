@@ -73,7 +73,9 @@
   "card": {
     "remove": "Remove {name}",
     "detectedAs": "Detected as {format}",
-    "large": "Large file: conversion may be slow on this device."
+    "large": "Large file: conversion may be slow on this device.",
+    "download": "Download {name}",
+    "downloadShort": "Download"
   },
   "rejected": {
     "title": "{count, plural, one {# file couldn't be added} other {# files couldn't be added}}",
@@ -83,5 +85,25 @@
     "more": "{count, plural, one {and # more} other {and # more}}",
     "supported": "Supported formats: {formats}.",
     "dismiss": "Dismiss"
+  },
+  "convert": {
+    "target": "Convert to",
+    "button": "{count, plural, one {Convert # file} other {Convert # files}}",
+    "allDone": "All converted",
+    "cancel": "Cancel",
+    "progress": "{done} of {total} converted"
+  },
+  "status": {
+    "queued": "Waiting…",
+    "converting": "Converting…",
+    "done": "Converted to {format}",
+    "problem": {
+      "corrupt": "This file seems damaged and couldn't be read.",
+      "tooLarge": "This image is too large to convert on this device.",
+      "unsupported": "This conversion isn't possible.",
+      "internal": "Something went wrong. Try again.",
+      "cloud": "This conversion needs our secure server, coming soon.",
+      "pending": "Converting from {format} is coming soon."
+    }
   }
 }

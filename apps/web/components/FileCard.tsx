@@ -1,12 +1,12 @@
 'use client';
 
 import { getFormat } from '@imgalchemy/formats';
-import { TriangleAlert, X } from 'lucide-react';
+import { CircleAlert, Download, LoaderCircle, TriangleAlert, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { memo } from 'react';
 
 import { formatBytes, formatDimensions } from '@/lib/format.ts';
-import { type QueueItem, useQueue } from '@/lib/store.ts';
+import { type Conversion, type ConversionProblem, type QueueItem, useQueue } from '@/lib/store.ts';
 
 import { FormatChip } from './FormatChip.tsx';
 
@@ -66,7 +66,19 @@ export const FileCard = memo(function FileCard({ item }: { item: QueueItem }) {
             {t('card.large')}
           </p>
         )}
+        <ConversionStatus conversion={item.conversion} format={item.format} />
       </div>
+      {item.conversion.status === 'done' && (
+        <a
+          href={item.conversion.url}
+          download={item.conversion.name}
+          aria-label={t('card.download', { name: item.conversion.name })}
+          className="flex min-h-11 shrink-0 items-center gap-2 rounded-lg bg-accent px-3 text-sm font-semibold text-white hover:bg-violet-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          <Download className="size-4" aria-hidden="true" />
+          <span className="hidden sm:inline">{t('card.downloadShort')}</span>
+        </a>
+      )}
       <button
         type="button"
         onClick={() => remove(item.id)}
@@ -78,3 +90,64 @@ export const FileCard = memo(function FileCard({ item }: { item: QueueItem }) {
     </div>
   );
 });
+
+function ConversionStatus({
+  conversion,
+  format,
+}: {
+  conversion: Conversion;
+  format: QueueItem['format'];
+}) {
+  const t = useTranslations();
+  const locale = useLocale();
+  switch (conversion.status) {
+    case 'idle':
+      return null;
+    case 'queued':
+      return <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">{t('status.queued')}</p>;
+    case 'converting':
+      return (
+        <p className="mt-1 flex items-center gap-1 text-xs text-violet-900 dark:text-violet-200">
+          <LoaderCircle className="size-3.5 shrink-0 animate-spin" aria-hidden="true" />
+          {t('status.converting')}
+        </p>
+      );
+    case 'done':
+      return (
+        <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-emerald-800 dark:text-emerald-300">
+          <span>{t('status.done', { format: getFormat(conversion.format).label })}</span>
+          <span className="tabular-nums">
+            <bdi>{formatBytes(conversion.size, locale)}</bdi>
+          </span>
+        </p>
+      );
+    case 'error':
+      return (
+        <p className="mt-1 flex items-center gap-1 text-xs text-red-800 dark:text-red-300">
+          <CircleAlert className="size-3.5 shrink-0" aria-hidden="true" />
+          {problemMessage(t, conversion.problem, getFormat(format).label)}
+        </p>
+      );
+  }
+}
+
+function problemMessage(
+  t: ReturnType<typeof useTranslations>,
+  problem: ConversionProblem,
+  format: string,
+): string {
+  switch (problem) {
+    case 'corrupt':
+      return t('status.problem.corrupt');
+    case 'tooLarge':
+      return t('status.problem.tooLarge');
+    case 'unsupported':
+      return t('status.problem.unsupported');
+    case 'internal':
+      return t('status.problem.internal');
+    case 'cloud':
+      return t('status.problem.cloud');
+    case 'pending':
+      return t('status.problem.pending', { format });
+  }
+}
