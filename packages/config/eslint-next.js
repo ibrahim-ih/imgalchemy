@@ -2,7 +2,7 @@ import nextVitals from 'eslint-config-next/core-web-vitals';
 import nextTs from 'eslint-config-next/typescript';
 import globals from 'globals';
 
-/** Physical (non-RTL-safe) Tailwind layout utilities, forbidden by PROJECT_PROMPT.md section 6.5. */
+/** Physical (non-RTL-safe) Tailwind layout utilities, forbidden by spec §6.5. */
 const PHYSICAL_CLASS =
   /(?:^|[\s:"'`])-?(?:ml|mr|pl|pr|left|right|border-l|border-r|rounded-l|rounded-r|rounded-tl|rounded-tr|rounded-bl|rounded-br|scroll-ml|scroll-mr|scroll-pl|scroll-pr)-/;
 

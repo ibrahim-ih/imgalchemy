@@ -8,7 +8,7 @@ import { routing } from './i18n/routing.ts';
 const handleI18n = createMiddleware(routing);
 
 /**
- * Language selection (PROJECT_PROMPT.md 14.3). Runs before the static pages, which stay fully
+ * Language selection (spec §14.3). Runs before the static pages, which stay fully
  * cacheable: only the redirect responses vary per visitor, and they are never cached.
  */
 export default function proxy(request: NextRequest) {

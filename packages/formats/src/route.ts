@@ -39,7 +39,7 @@ function canServer(from: FormatId, to: FormatId): boolean {
 }
 
 /**
- * Picks the engine for converting `from` to `to` with these options (PROJECT_PROMPT.md 8.1).
+ * Picks the engine for converting `from` to `to` with these options (spec §8.1).
  * Local engines are preferred: `native` when the browser's own codecs can do both ends,
  * `wasm` when the pipeline needs our worker codecs, `server` only when the device can't.
  * Returns null if the pair is impossible.

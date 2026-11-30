@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks the initial JavaScript of the landing page against the budget (PROJECT_PROMPT.md 19.3):
+// Checks the initial JavaScript of the landing page against the budget (spec §19.3):
 // sums the gzipped size of every script the prerendered home page loads. Run after `next build`.
 // Codecs and workers load on demand, so they are not part of this budget.
 import { readFile } from 'node:fs/promises';

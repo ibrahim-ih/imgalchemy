@@ -6,7 +6,7 @@ import { buildIco, parseIcoSizes } from './ico.ts';
 import { type Pixels, flattenAlpha } from './pixels.ts';
 
 /**
- * Codec wrappers used inside the worker (PROJECT_PROMPT.md 7.2). jSquash codecs are imported
+ * Codec wrappers used inside the worker (spec §7.2). jSquash codecs are imported
  * on first use only, so a JPG → PNG conversion never downloads the AVIF encoder.
  */
 

@@ -1,4 +1,4 @@
-/** Error codes shared by the API and the web app (PROJECT_PROMPT.md section 9). */
+/** Error codes shared by the API and the web app (spec §9). */
 export const ERROR_CODES = [
   'UNSUPPORTED_INPUT',
   'UNSUPPORTED_OUTPUT',

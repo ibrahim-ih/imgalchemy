@@ -3,7 +3,7 @@ import prettier from 'eslint-config-prettier';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
-/** Shared flat config for every TypeScript package (PROJECT_PROMPT.md section 19.1). */
+/** Shared flat config for every TypeScript package (spec §19.1). */
 export const base = [
   js.configs.recommended,
   ...tseslint.configs.strict,

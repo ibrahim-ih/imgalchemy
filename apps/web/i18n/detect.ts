@@ -1,7 +1,7 @@
 import { DEFAULT_LOCALE, type Locale, isLocale } from './config.ts';
 
 /**
- * Crawlers are never redirected (PROJECT_PROMPT.md 14.3), so every language URL gets indexed.
+ * Crawlers are never redirected (spec §14.3), so every language URL gets indexed.
  * Search and AI crawlers from section 13.2, plus generic bot words.
  */
 const BOT_PATTERN =
