@@ -41,12 +41,9 @@ convert() {
   res="$(curl -sS -F "to=$to" -F "file=@$file" "$API/v1/convert")"
   job_id="$(echo "$res" | jq -r '.jobId // empty')"
   if [ -z "$job_id" ]; then fail "$name: $res"; return; fi
-  for _ in $(seq 1 120); do
-    res="$(curl -fsS "$API/v1/jobs/$job_id")"
-    status="$(echo "$res" | jq -r .status)"
-    [ "$status" = queued ] || [ "$status" = processing ] || break
-    sleep 0.5
-  done
+  # Server-sent events: one request that ends when the job does (no polling loop).
+  res="$(curl -fsSN --max-time 90 "$API/v1/jobs/$job_id/events" | sed -n 's/^data: //p' | tail -n 1)"
+  status="$(echo "$res" | jq -r '.status // empty')"
   if [ "$status" != done ]; then fail "$name: $res"; return; fi
   url="$(echo "$res" | jq -r .result.url)"
   curl -fsS -o "$out" "$API$url"
@@ -76,6 +73,14 @@ convert "$API_FIXTURES/sunset.jpg" ico 00000100       # ICO output (ImageMagick)
 convert "$API_FIXTURES/sunset.jpg" bmp 424d           # BMP output
 convert "$API_FIXTURES/sunset.jpg" gif 474946         # GIF output (ImageMagick quantizer)
 convert "$WEB_FIXTURES/two-pages.tif" png $PNG        # TIFF
+
+echo "Limits"
+limit="$(curl -fsS -D - -o /dev/null "$API/v1/formats" | tr -d '\r' | awk -F': ' 'tolower($1) == "x-ratelimit-limit" { print $2 }')"
+if [ -n "$limit" ]; then
+  pass "rate limiter active (x-ratelimit-limit: $limit; 429 itself is covered by the API tests)"
+else
+  fail "no x-ratelimit-limit header"
+fi
 
 echo "Refusals"
 code="$(curl -s -o "$WORK/heic.json" -w '%{http_code}' -F to=heic -F "file=@$API_FIXTURES/sunset.jpg" "$API/v1/convert")"

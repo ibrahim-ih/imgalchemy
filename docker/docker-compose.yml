@@ -28,6 +28,9 @@ services:
       SIGNING_SECRET: ${SIGNING_SECRET:-local-compose-secret-not-for-production}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
       LOG_LEVEL: ${LOG_LEVEL:-info}
+      # Spec §10 defaults; the CI smoke test raises them (it converts many files from one IP).
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-60}
+      FREE_DAILY_QUOTA: ${FREE_DAILY_QUOTA:-20}
     ports:
       - '4000:4000'
     # Spec §11: read-only filesystem except the jobs folder and /tmp, no privileges.

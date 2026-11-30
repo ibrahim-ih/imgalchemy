@@ -112,6 +112,10 @@ jobs:
 
       - name: Start api + redis
         run: docker compose -f docker/docker-compose.yml up -d --no-build --wait --wait-timeout 120
+        env:
+          # Every smoke-test request comes from one IP: raise the per-IP limits (not removed).
+          RATE_LIMIT_PER_MINUTE: '1000'
+          FREE_DAILY_QUOTA: '1000'
 
       - name: Smoke tests (every native codec, magic bytes, hardening)
         run: docker/smoke-test.sh http://localhost:4000
