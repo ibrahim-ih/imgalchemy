@@ -73,7 +73,9 @@
   "card": {
     "remove": "Quitar {name}",
     "detectedAs": "Detectado como {format}",
-    "large": "Archivo grande: la conversión puede ser lenta en este dispositivo."
+    "large": "Archivo grande: la conversión puede ser lenta en este dispositivo.",
+    "download": "Descargar {name}",
+    "downloadShort": "Descargar"
   },
   "rejected": {
     "title": "{count, plural, one {No se pudo añadir # archivo} other {No se pudieron añadir # archivos}}",
@@ -83,5 +85,25 @@
     "more": "{count, plural, one {y # más} other {y # más}}",
     "supported": "Formatos compatibles: {formats}.",
     "dismiss": "Cerrar"
+  },
+  "convert": {
+    "target": "Convertir a",
+    "button": "{count, plural, one {Convertir # archivo} other {Convertir # archivos}}",
+    "allDone": "Todo convertido",
+    "cancel": "Cancelar",
+    "progress": "{done} de {total} convertidos"
+  },
+  "status": {
+    "queued": "En espera…",
+    "converting": "Convirtiendo…",
+    "done": "Convertido a {format}",
+    "problem": {
+      "corrupt": "Este archivo parece dañado y no se pudo leer.",
+      "tooLarge": "Esta imagen es demasiado grande para convertirla en este dispositivo.",
+      "unsupported": "Esta conversión no es posible.",
+      "internal": "Algo salió mal. Inténtalo de nuevo.",
+      "cloud": "Esta conversión necesita nuestro servidor seguro, disponible pronto.",
+      "pending": "La conversión desde {format} llegará pronto."
+    }
   }
 }
