@@ -7,9 +7,18 @@ import sharp from 'sharp';
 
 import { buildApp } from '../src/app.ts';
 import { loadEnv } from '../src/env.ts';
+import type { RunTool } from '../src/lib/tools.ts';
+
+/** No native tools (like a dev machine): ImageMagick/LibRaw formats are refused. */
+export const noTools: RunTool = () =>
+  Promise.reject(Object.assign(new Error('missing'), { code: 'ENOENT' }));
 
 /** A test app with its own storage folder and a clock the test can move. */
-export async function testApp(vars: Record<string, string> = {}, redisPrefix?: string) {
+export async function testApp(
+  vars: Record<string, string> = {},
+  redisPrefix?: string,
+  tools: { run?: RunTool; which?: (name: string) => Promise<boolean> } = {},
+) {
   const dir = await mkdtemp(path.join(tmpdir(), 'imgalchemy-test-'));
   const clock = { now: Date.UTC(2026, 10, 30, 12) };
   const app = await buildApp({
@@ -17,6 +26,8 @@ export async function testApp(vars: Record<string, string> = {}, redisPrefix?: s
     logger: false,
     now: () => clock.now,
     ...(redisPrefix ? { redisPrefix } : {}),
+    run: tools.run ?? noTools,
+    which: tools.which ?? (async () => false),
   });
   return { app, dir, clock };
 }

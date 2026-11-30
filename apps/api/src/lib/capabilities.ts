@@ -1,5 +1,12 @@
+import { constants } from 'node:fs';
+import { access } from 'node:fs/promises';
+import path from 'node:path';
+
 import { type FormatId } from '@imgalchemy/formats';
 import sharp from 'sharp';
+
+import { MAGICK_INPUTS, MAGICK_OUTPUTS, type QuantizedOutput } from './external.ts';
+import { type RunTool, hasTool } from './tools.ts';
 
 /**
  * What this server's sharp/libvips build can really read and write. The prebuilt sharp binaries
@@ -9,6 +16,8 @@ import sharp from 'sharp';
 export interface Capabilities {
   decode: ReadonlySet<FormatId>;
   encode: ReadonlySet<FormatId>;
+  /** Quantized outputs sharp can't do in this build, done by ImageMagick instead. */
+  quantizeWithMagick: ReadonlySet<QuantizedOutput>;
 }
 
 /** Same 64×48 HEIC as the web app's sample (apps/web/lib/engine/heic-sample.ts). */
@@ -35,9 +44,27 @@ const SHARP_FORMAT: Partial<Record<FormatId, keyof typeof sharp.format>> = {
   tiff: 'tiff',
   avif: 'heif',
   jxl: 'jxl',
+  // Read with PDFium inside libvips (decision for step 10: no poppler). Never written.
+  pdf: 'pdf',
 };
 
-export async function detectCapabilities(): Promise<Capabilities> {
+/** True when an executable with this name is on the PATH (tools that have no --version). */
+export async function onPath(name: string): Promise<boolean> {
+  for (const dir of (process.env.PATH ?? '').split(path.delimiter).filter(Boolean)) {
+    try {
+      await access(path.join(dir, name), constants.X_OK);
+      return true;
+    } catch {
+      // keep looking
+    }
+  }
+  return false;
+}
+
+export async function detectCapabilities(
+  run: RunTool,
+  which: (name: string) => Promise<boolean> = onPath,
+): Promise<Capabilities> {
   const decode = new Set<FormatId>();
   const encode = new Set<FormatId>();
   for (const [id, name] of Object.entries(SHARP_FORMAT) as Array<
@@ -57,8 +84,40 @@ export async function detectCapabilities(): Promise<Capabilities> {
     if (!avif || !(await reads(avif))) decode.delete('avif');
   }
   if (await reads(HEIC_SAMPLE)) decode.add('heic');
-  // Not decoded here on purpose: SVG needs sanitizing first (spec §11); BMP, ICO, TGA, PSD, RAW
-  // and PDF need ImageMagick, libraw and poppler (roadmap step 10). HEIC output waits for the
-  // HEVC legal check (open decision #5).
-  return { decode, encode };
+  // Native tools (Docker image, step 10): ImageMagick 7 for PSD/BMP/ICO/TGA, LibRaw for RAW.
+  const magick = await hasTool(run, 'magick', ['-version']);
+  if (magick) {
+    for (const f of MAGICK_INPUTS) decode.add(f);
+    for (const f of MAGICK_OUTPUTS) encode.add(f);
+  }
+  // GIF and palette PNG need a quantizer in libvips (libimagequant, left out of the image).
+  const quantizeWithMagick = new Set<QuantizedOutput>();
+  const tiny = () => sharp({ create: { width: 2, height: 2, channels: 3, background: '#f00' } });
+  const sharpGif = await tiny()
+    .gif()
+    .toBuffer()
+    .then(
+      () => true,
+      () => false,
+    );
+  const sharpPalette = await tiny()
+    .png({ palette: true })
+    .toBuffer()
+    .then(
+      () => true,
+      () => false,
+    );
+  if (!sharpGif) {
+    encode.delete('gif');
+    if (magick) {
+      encode.add('gif');
+      quantizeWithMagick.add('gif');
+    }
+  }
+  if (!sharpPalette && magick) quantizeWithMagick.add('png-palette');
+  if ((await which('dcraw_emu')) && (await which('raw-identify'))) decode.add('raw');
+  // Never here: SVG input until it is sanitized (spec §11); HEIC output (no HEVC encoder in the
+  // image, decision for step 10); PDF output (images → PDF comes later).
+  encode.delete('pdf');
+  return { decode, encode, quantizeWithMagick };
 }
