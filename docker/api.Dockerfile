@@ -154,10 +154,14 @@ COPY --from=app /prod/apps/api/node_modules apps/api/node_modules
 COPY --from=app /repo/apps/api/package.json apps/api/package.json
 COPY --from=app /repo/apps/api/dist apps/api/dist
 
-# Fail the build, not the first conversion, if a native library can't be resolved.
+# Fail the build, not the first conversion, if a native library can't be resolved. Only missing
+# libraries count: musl's ldd also lists symbols that the node binary provides at run time
+# (sharp's napi_*), which `require('sharp')` below checks for real.
 RUN set -e; \
-    for lib in /usr/local/lib/*.so* $(find /app/node_modules -name '*.node'); do \
-      if ldd "$lib" 2>&1 | grep -q 'not found'; then ldd "$lib"; exit 1; fi; \
+    for lib in /usr/local/lib/*.so*; do \
+      if ldd "$lib" 2>&1 | grep -qE 'Error loading shared library|No such file'; then \
+        ldd "$lib"; exit 1; \
+      fi; \
     done; \
     cd /app/apps/api; \
     node -e "require('sharp')"; \
