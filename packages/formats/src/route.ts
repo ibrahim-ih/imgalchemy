@@ -3,6 +3,9 @@ import type { ConvertOptions, Engine, FormatId } from './types.ts';
 
 const isLocal = (e: Engine) => e !== 'server';
 
+/** Default WebP effort (libwebp "method"): the only one the browser encoder produces. */
+const WEBP_NATIVE_EFFORT = FORMATS.webp.options.find((o) => o.key === 'effort')?.default;
+
 /** Output options the browser's native encoders can't honour: they need our wasm encoders. */
 function needsWasmEncoder(to: FormatId, opts: ConvertOptions): boolean {
   switch (to) {
@@ -11,7 +14,9 @@ function needsWasmEncoder(to: FormatId, opts: ConvertOptions): boolean {
     case 'png':
       return opts.optimize === true || opts.palette === true; // OxiPNG / quantization
     case 'webp':
-      return opts.lossless === true;
+      return (
+        opts.lossless === true || (opts.effort !== undefined && opts.effort !== WEBP_NATIVE_EFFORT)
+      );
     default:
       return false;
   }

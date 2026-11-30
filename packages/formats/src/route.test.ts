@@ -20,6 +20,8 @@ const cases: Array<[FormatId, FormatId, ConvertOptions, Engine | null]> = [
   ['jpg', 'png', { optimize: true }, 'wasm'],
   ['jpg', 'png', { palette: true }, 'wasm'],
   ['png', 'webp', { lossless: true }, 'wasm'],
+  ['png', 'webp', { effort: 6 }, 'wasm'],
+  ['png', 'webp', { effort: 4, quality: 50 }, 'native'],
   ['jpg', 'avif', {}, 'wasm'],
   ['svg', 'avif', {}, 'wasm'],
   ['heic', 'jpg', {}, 'wasm'],
