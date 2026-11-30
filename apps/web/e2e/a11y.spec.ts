@@ -1,7 +1,17 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const pages = ['/', '/formats', '/fr', '/ar', '/ar/formats', '/de/nope'];
+const pages = [
+  '/',
+  '/formats',
+  '/fr',
+  '/ar',
+  '/ar/formats',
+  '/de/nope',
+  '/heic-to-jpg',
+  '/convert/webp',
+  '/formats/raw',
+];
 
 for (const path of pages) {
   for (const colorScheme of ['light', 'dark'] as const) {

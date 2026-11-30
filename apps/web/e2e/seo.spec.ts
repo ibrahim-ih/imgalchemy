@@ -1,0 +1,169 @@
+import { expect, test } from '@playwright/test';
+
+/** Pair pages with English content (PR A); the other languages come with their content. */
+const PAIRS = [
+  'heic-to-jpg',
+  'heic-to-png',
+  'webp-to-jpg',
+  'webp-to-png',
+  'png-to-jpg',
+  'jpg-to-png',
+  'png-to-webp',
+  'jpg-to-webp',
+  'avif-to-jpg',
+  'avif-to-png',
+  'jpg-to-avif',
+  'png-to-avif',
+  'png-to-ico',
+  'svg-to-png',
+  'gif-to-webp',
+  'webp-to-gif',
+  'jfif-to-jpg',
+  'tiff-to-jpg',
+  'bmp-to-jpg',
+  'raw-to-jpg',
+  'nef-to-jpg',
+  'cr2-to-jpg',
+  'dng-to-jpg',
+  'psd-to-png',
+  'pdf-to-jpg',
+  'jxl-to-jpg',
+  'jpg-to-jxl',
+];
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('a pair page is complete as static HTML (spec §12.2)', async ({ page }) => {
+    await page.goto('/heic-to-jpg');
+    await expect(page).toHaveTitle('HEIC to JPG Converter — Free & Private | ImgAlchemy');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Convert HEIC to JPG');
+    await expect(page.getByText(/^To convert HEIC to JPG, drop your iPhone photos/)).toBeVisible();
+    for (const h2 of [
+      'How to convert HEIC to JPG',
+      'Why convert HEIC to JPG?',
+      'How do HEIC and JPG compare?',
+      'Frequently asked questions',
+      'Related conversions',
+    ]) {
+      await expect(page.getByRole('heading', { level: 2, name: h2 })).toBeVisible();
+    }
+    await expect(
+      page.getByRole('listitem').filter({ hasText: /^Drop your HEIC files/ }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole('cell', { name: 'Apple devices; limited elsewhere' }),
+    ).toBeVisible();
+    await expect(page.getByText('How do I convert HEIC to JPG on Windows?')).toBeVisible();
+    await expect(page.getByText(/^Last updated:/)).toBeVisible();
+    await expect(
+      page.getByRole('navigation', { name: 'Home' }).getByRole('link', { name: 'Home' }),
+    ).toHaveAttribute('href', '/');
+  });
+
+  test('pages link to each other with plain links (crawlable)', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('link', { name: 'HEIC to JPG', exact: true }).click();
+    await expect(page).toHaveURL(/\/heic-to-jpg$/);
+    await page.getByRole('link', { name: 'HEIC to PNG', exact: true }).click();
+    await expect(page).toHaveURL(/\/heic-to-png$/);
+    await page.goto('/formats');
+    await page.getByRole('link', { name: 'WebP', exact: true }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/WebP/);
+    await page.getByRole('link', { name: 'Convert to WebP' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Convert to WebP');
+  });
+});
+
+test('every pair page answers, with valid structured data', async ({ request }) => {
+  for (const slug of PAIRS) {
+    const res = await request.get(`/${slug}`);
+    expect(res.status(), slug).toBe(200);
+    const html = await res.text();
+    const blocks = [
+      ...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g),
+    ].flatMap(([, json]) => {
+      const data: unknown = JSON.parse(json ?? 'null');
+      return Array.isArray(data) ? data : [data];
+    }) as Array<{ '@context': string; '@type': string }>;
+    expect(
+      blocks.every((b) => b['@context'] === 'https://schema.org'),
+      slug,
+    ).toBe(true);
+    expect(blocks.map((b) => b['@type']).sort(), slug).toEqual([
+      'BreadcrumbList',
+      'FAQPage',
+      'HowTo',
+      'Organization',
+      'WebApplication',
+    ]);
+    expect(html, slug).toMatch(/<link rel="canonical" href="[^"]+\/[a-z0-9]+-to-[a-z0-9]+"/);
+    expect(html, slug).toContain('hrefLang="x-default"');
+  }
+});
+
+test('languages without written content have no SEO page yet, and unknown pairs are 404', async ({
+  request,
+}) => {
+  for (const url of [
+    '/fr/heic-to-jpg',
+    '/ar/convert/webp',
+    '/de/formats/heic',
+    '/foo-to-bar',
+    '/jpg-to-pdf',
+  ]) {
+    expect((await request.get(url)).status(), url).toBe(404);
+  }
+  for (const url of ['/convert/webp', '/convert/jxl', '/formats/heic', '/formats/raw']) {
+    expect((await request.get(url)).status(), url).toBe(200);
+  }
+});
+
+test('a pair page presets the converter and keeps its privacy promise honest', async ({ page }) => {
+  await page.goto('/png-to-jpg');
+  await page.evaluate(async () => {
+    const canvas = new OffscreenCanvas(16, 16);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('no 2d context');
+    ctx.fillRect(0, 0, 16, 16);
+    const transfer = new DataTransfer();
+    transfer.items.add(new File([await canvas.convertToBlob({ type: 'image/png' })], 'a.png'));
+    const input = document.querySelector<HTMLInputElement>('[data-testid="file-input"]');
+    if (!input) throw new Error('no input');
+    input.files = transfer.files;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  await expect(page.getByText('Converted to JPEG')).toBeVisible();
+  await expect(page.getByText('Your files never leave your device').first()).toBeVisible();
+
+  // A pair that uses our server never claims "no upload" (spec §21).
+  await page.goto('/raw-to-jpg');
+  await expect(page.getByText('Your files never leave your device')).toHaveCount(0);
+  await expect(page.getByText('Uploaded securely, deleted within 1 hour').first()).toBeVisible();
+});
+
+test('staging is never indexed (spec §12.2)', async ({ request }) => {
+  // The e2e build runs with NEXT_PUBLIC_ENV unset, i.e. "development": like staging.
+  const page = await request.get('/heic-to-jpg');
+  expect(page.headers()['x-robots-tag']).toBe('noindex, nofollow');
+  expect(await page.text()).toContain('<meta name="robots" content="noindex, nofollow"/>');
+  const robots = await (await request.get('/robots.txt')).text();
+  expect(robots).toMatch(/User-Agent: \*\s+Disallow: \//);
+});
+
+test('sitemap, llms.txt and Open Graph images', async ({ request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  expect(sitemap).toContain('<loc>http://localhost:3000/heic-to-jpg</loc>');
+  expect(sitemap).toContain('hreflang="ar" href="http://localhost:3000/ar"');
+  expect(sitemap).toMatch(/<lastmod>2026-11-30/);
+  expect(sitemap).not.toContain('/fr/heic-to-jpg');
+
+  const llms = await request.get('/llms.txt');
+  expect(llms.headers()['content-type']).toContain('text/plain');
+  expect(await llms.text()).toContain('[HEIC to JPG](http://localhost:3000/heic-to-jpg)');
+
+  const og = await request.get('/og/heic-to-jpg');
+  expect(og.status()).toBe(200);
+  expect(og.headers()['content-type']).toBe('image/png');
+  expect((await request.get('/og/foo-to-bar')).status()).toBe(404);
+});
