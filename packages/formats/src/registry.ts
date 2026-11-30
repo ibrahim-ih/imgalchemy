@@ -58,7 +58,7 @@ const NO_FEATURES = {
 };
 
 /**
- * The format registry (PROJECT_PROMPT.md sections 8.2 and 8.3). Single source of truth for
+ * The format registry (spec §8.2 and 8.3). Single source of truth for
  * detection, routing, the settings panel, the API capabilities and the SEO pages.
  * Adding a format: add its id to `FORMAT_IDS`, an entry here, a fixture and tests.
  */

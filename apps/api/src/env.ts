@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 /**
- * Environment variables used by the API so far (full list in PROJECT_PROMPT.md section 16).
+ * Environment variables used by the API so far (full list in spec §16).
  * New variables are added here as the features that need them land.
  */
 const EnvSchema = z.object({

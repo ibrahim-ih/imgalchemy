@@ -1,5 +1,5 @@
 /**
- * Supported languages (PROJECT_PROMPT.md section 14.1). Adding a language = one entry here,
+ * Supported languages (spec §14.1). Adding a language = one entry here,
  * `messages/<code>.json` and its content files. Nothing else in the code needs to change.
  */
 export const LOCALES = [

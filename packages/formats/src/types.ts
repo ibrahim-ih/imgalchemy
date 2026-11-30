@@ -1,4 +1,4 @@
-/** Format registry types (PROJECT_PROMPT.md section 8.1). */
+/** Format registry types (spec §8.1). */
 
 export const FORMAT_IDS = [
   'jpg',

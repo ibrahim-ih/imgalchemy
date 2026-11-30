@@ -1,6 +1,6 @@
 # @imgalchemy/formats
 
-The format registry shared by the web app and the API (PROJECT_PROMPT.md section 8).
+The format registry shared by the web app and the API (spec §8).
 
 ```ts
 import { detect, route, defaultOptions, FORMATS } from '@imgalchemy/formats';

@@ -1,4 +1,4 @@
-/** Conventional Commits, scopes from PROJECT_PROMPT.md section 17.3. */
+/** Conventional Commits, scopes from spec §17.3. */
 export default {
   extends: ['@commitlint/config-conventional'],
   rules: {

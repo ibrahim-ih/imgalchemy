@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks the UI translations (PROJECT_PROMPT.md section 14.4):
+// Checks the UI translations (spec §14.4):
 // - every locale has exactly the keys of messages/en.json (no missing, no extra keys)
 // - every message uses the same ICU arguments as English ({language}, {count}…)
 // - every key of en.json is used in the code (no unused keys)

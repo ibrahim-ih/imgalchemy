@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-/** Public env vars, inlined at build time (PROJECT_PROMPT.md section 16). Validated once here. */
+/** Public env vars, inlined at build time (spec §16). Validated once here. */
 const PublicEnvSchema = z.object({
   NEXT_PUBLIC_SITE_URL: z.url().default('http://localhost:3000'),
   NEXT_PUBLIC_ENV: z.enum(['development', 'staging', 'production']).default('development'),
