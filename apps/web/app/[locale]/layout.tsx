@@ -7,6 +7,7 @@ import { Footer } from '@/components/Footer.tsx';
 import { Header } from '@/components/Header.tsx';
 import { JsonLd } from '@/components/JsonLd.tsx';
 import { LanguageSuggestion } from '@/components/LanguageSuggestion.tsx';
+import { Telemetry } from '@/components/Telemetry.tsx';
 import { DEFAULT_LOCALE, LOCALE_CODES, getLocaleConfig, isLocale } from '@/i18n/config.ts';
 import { isIndexable, publicEnv } from '@/lib/env.ts';
 import { inter, jetbrainsMono, notoSansArabic } from '@/lib/fonts.ts';
@@ -82,6 +83,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
             {children}
           </main>
           <Footer />
+          <Telemetry />
         </NextIntlClientProvider>
       </body>
     </html>
