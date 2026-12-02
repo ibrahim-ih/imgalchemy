@@ -26,7 +26,8 @@ export function organization(description: string): JsonLdObject {
     '@id': `${absoluteUrl(DEFAULT_LOCALE, '/')}#organization`,
     name: SITE_NAME,
     url: absoluteUrl(DEFAULT_LOCALE, '/'),
-    logo: new URL('/icon.svg', publicEnv.NEXT_PUBLIC_SITE_URL).toString(),
+    // A raster logo: search engines want at least 112 px and not SVG.
+    logo: new URL('/icons/icon-512.png', publicEnv.NEXT_PUBLIC_SITE_URL).toString(),
     description,
     sameAs: [GITHUB_URL],
   };

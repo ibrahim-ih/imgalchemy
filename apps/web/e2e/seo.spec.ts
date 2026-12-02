@@ -231,3 +231,26 @@ test('sitemap, llms.txt and Open Graph images', async ({ request }) => {
   expect(og.headers()['content-type']).toBe('image/png');
   expect((await request.get('/og/foo-to-bar')).status()).toBe(404);
 });
+
+test('the flask logo is served as favicon, touch icon and app icons', async ({ request, page }) => {
+  for (const [url, type] of [
+    ['/icon.svg', 'image/svg+xml'],
+    ['/favicon.ico', 'image/'],
+    ['/apple-icon.png', 'image/png'],
+    ['/icons/icon-192.png', 'image/png'],
+    ['/icons/icon-512.png', 'image/png'],
+    ['/icons/maskable-512.png', 'image/png'],
+  ] as const) {
+    const res = await request.get(url);
+    expect(res.status(), url).toBe(200);
+    expect(res.headers()['content-type'], url).toContain(type);
+  }
+  const manifest = (await (await request.get('/manifest.webmanifest')).json()) as {
+    icons: Array<{ src: string; purpose?: string }>;
+  };
+  expect(manifest.icons.map((i) => i.src)).toContain('/icons/maskable-512.png');
+  await page.goto('/');
+  await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveCount(1);
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', /apple-icon/);
+  await expect(page.locator('link[rel="manifest"]')).toHaveCount(1);
+});

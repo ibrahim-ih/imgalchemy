@@ -1,9 +1,13 @@
 import { getFormat } from '@imgalchemy/formats';
 import { ImageResponse } from 'next/og';
 
+import { LOGO_SVG } from '@/lib/brand.ts';
 import { PAIRS, findPair } from '@/lib/seo/pairs.ts';
 
 export const dynamic = 'force-static';
+
+/** The flask logo, inlined for the image renderer. */
+const LOGO = `data:image/svg+xml;base64,${Buffer.from(LOGO_SVG).toString('base64')}`;
 
 export function generateStaticParams() {
   return PAIRS.map((p) => ({ pair: p.slug }));
@@ -52,15 +56,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pai
         {chip(pair.toLabel, getFormat(pair.to).color)}
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-        <div
-          style={{
-            display: 'flex',
-            width: 72,
-            height: 72,
-            borderRadius: 18,
-            background: 'linear-gradient(135deg, #6d28d9, #a855f7)',
-          }}
-        />
+        {/* eslint-disable-next-line @next/next/no-img-element -- rendered by next/og, not a page */}
+        <img src={LOGO} width={72} height={72} alt="" />
         <div style={{ display: 'flex', fontSize: 56, fontWeight: 700, color: '#18181b' }}>
           ImgAlchemy
         </div>
