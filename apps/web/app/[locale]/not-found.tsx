@@ -10,7 +10,7 @@ export default async function NotFound() {
       <p className="text-zinc-600 dark:text-zinc-400">{t('notFound.text')}</p>
       <Link
         href="/"
-        className="min-h-11 content-center font-medium text-accent underline underline-offset-2"
+        className="min-h-11 content-center font-medium text-accent underline underline-offset-2 dark:text-violet-300"
       >
         {t('notFound.back')}
       </Link>

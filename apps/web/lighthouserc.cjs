@@ -21,7 +21,7 @@ module.exports = {
   ci: {
     collect: {
       startServerCommand: `pnpm start --port ${PORT}`,
-      startServerReadyPattern: 'Ready',
+      startServerReadyPattern: 'pages-serve',
       url: PAGES.map((path) => `http://localhost:${PORT}${path}`),
       numberOfRuns: 1,
       chromePath: process.env.CHROME_PATH || chromium.executablePath(),

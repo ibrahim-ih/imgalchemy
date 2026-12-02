@@ -1,38 +1,43 @@
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
-import { originOf, securityHeaders } from './lib/security.ts';
+import { DEFAULT_LOCALE, LOCALE_CODES } from './i18n/config.ts';
+import { pageHeaders } from './lib/security.ts';
 
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
 
+const dev = process.env.NODE_ENV === 'development';
+
+/**
+ * Static export for Cloudflare Pages (step 14): `next build` writes `out/`, then
+ * scripts/pages-build.ts adds what the host needs (English at the root, _headers, _redirects,
+ * _routes.json, localized 404 pages). The language redirect runs in functions/_middleware.ts.
+ */
 const nextConfig: NextConfig = {
+  // `next dev` stays a regular server (an export validates every dev request against the
+  // static params, which breaks the rewrite below).
+  ...(dev ? {} : { output: 'export' as const }),
   reactStrictMode: true,
   poweredByHeader: false,
   // Workspace packages ship TypeScript source.
   transpilePackages: ['@imgalchemy/formats'],
-  async headers() {
-    const env = (process.env.NEXT_PUBLIC_ENV ?? 'development') as
-      'development' | 'staging' | 'production';
-    // v1 (cloud off): the browser never talks to the conversion API, so the CSP doesn't allow it.
-    const api =
-      process.env.NEXT_PUBLIC_CLOUD_ENABLED === 'true'
-        ? originOf(process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/v1')
-        : null;
-    const headers = securityHeaders({
-      env,
-      dev: process.env.NODE_ENV === 'development',
-      connect: [
-        api,
-        // Spec §15 and §19.4: analytics and error reports, when configured.
-        originOf(process.env.NEXT_PUBLIC_ANALYTICS_HOST),
-        // A DSN's origin is its ingest host (the key before @ is not part of it).
-        originOf(process.env.NEXT_PUBLIC_SENTRY_DSN),
-      ].filter((origin): origin is string => origin !== null),
-    });
-    // Spec §12.2: staging and previews are never indexed (robots.txt and meta robots too).
-    if (env !== 'production') headers.push({ key: 'X-Robots-Tag', value: 'noindex, nofollow' });
-    return [{ source: '/:path*', headers }];
-  },
+  // `next dev` only (an export has no server): the same headers as _headers, and English pages
+  // without prefix like on Pages.
+  ...(dev && {
+    async headers() {
+      return [{ source: '/:path*', headers: pageHeaders() }];
+    },
+    async rewrites() {
+      return {
+        beforeFiles: [
+          {
+            source: `/:path((?!${LOCALE_CODES.join('|')}|_next|og|icon\\.svg|robots\\.txt|sitemap\\.xml|llms\\.txt).*)`,
+            destination: `/${DEFAULT_LOCALE}/:path`,
+          },
+        ],
+      };
+    },
+  }),
 };
 
 export default withNextIntl(nextConfig);
