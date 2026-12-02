@@ -44,6 +44,22 @@ describe('GET /v1/health', () => {
   });
 });
 
+describe('security headers (spec §11)', () => {
+  it('are sent on every response, errors included', async () => {
+    for (const url of ['/v1/health', '/v1/nope']) {
+      const res = await app.inject({ method: 'GET', url });
+      expect(res.headers['content-security-policy'], url).toBe(
+        "default-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+      );
+      expect(res.headers['x-content-type-options'], url).toBe('nosniff');
+      expect(res.headers['x-frame-options'], url).toBe('DENY');
+      expect(res.headers['referrer-policy'], url).toBe('no-referrer');
+      // HSTS only in production (NODE_ENV=test here).
+      expect(res.headers['strict-transport-security'], url).toBeUndefined();
+    }
+  });
+});
+
 describe('unknown routes', () => {
   it('use the shared error format', async () => {
     const res = await app.inject({ method: 'GET', url: '/v1/nope' });

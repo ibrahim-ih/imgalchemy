@@ -51,3 +51,9 @@ Use logical utilities (`ms-*`, `pe-*`, `start-*`, `text-start`…). ESLint rejec
 
 - Licenses of every codec: [`THIRD_PARTY_LICENSES.md`](../../THIRD_PARTY_LICENSES.md). Test fixtures are generated (see `e2e/fixtures/README.md`).
 - `FileQueue` switches to a window virtualizer (`@tanstack/react-virtual`) above 50 files.
+
+## Security headers (spec §11)
+
+- `lib/security.ts` builds the headers that `next.config.ts` sends with every response: CSP, HSTS (staging and production only), `nosniff`, `Referrer-Policy`, `Permissions-Policy`, framing denied.
+- The CSP only allows scripts from our origin. `'unsafe-inline'` stays in `script-src` because the pages are static and Next.js writes its RSC payload in inline scripts (nonces would force dynamic rendering). `'wasm-unsafe-eval'` is for the codecs. `connect-src` lists the API origin from `NEXT_PUBLIC_API_URL`.
+- No `eval` in production code: Zod runs `jitless` (`lib/env.ts`). `e2e/security.spec.ts` fails on any CSP violation while converting on the device and on the server.

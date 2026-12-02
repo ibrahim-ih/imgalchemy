@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
+import { originOf, securityHeaders } from './lib/security.ts';
+
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
 
 const nextConfig: NextConfig = {
@@ -8,10 +10,18 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Workspace packages ship TypeScript source.
   transpilePackages: ['@imgalchemy/formats'],
-  // Spec §12.2: staging and previews are never indexed (robots.txt and meta robots too).
   async headers() {
-    if (process.env.NEXT_PUBLIC_ENV === 'production') return [];
-    return [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }];
+    const env = (process.env.NEXT_PUBLIC_ENV ?? 'development') as
+      'development' | 'staging' | 'production';
+    const api = originOf(process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/v1');
+    const headers = securityHeaders({
+      env,
+      dev: process.env.NODE_ENV === 'development',
+      connect: [api].filter((origin): origin is string => origin !== null),
+    });
+    // Spec §12.2: staging and previews are never indexed (robots.txt and meta robots too).
+    if (env !== 'production') headers.push({ key: 'X-Robots-Tag', value: 'noindex, nofollow' });
+    return [{ source: '/:path*', headers }];
   },
 };
 
