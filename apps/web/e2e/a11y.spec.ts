@@ -13,6 +13,9 @@ const pages = [
   '/formats/raw',
   '/ar/raw-to-jpg',
   '/de/convert/avif',
+  '/privacy',
+  '/ar/terms',
+  '/fr/legal',
 ];
 
 for (const path of pages) {
