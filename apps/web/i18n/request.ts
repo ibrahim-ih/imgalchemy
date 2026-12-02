@@ -9,5 +9,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
   return {
     locale,
     messages: await loadMessages(locale),
+    // Explicit, so the static pages don't depend on the build machine's time zone.
+    timeZone: 'UTC',
   };
 });

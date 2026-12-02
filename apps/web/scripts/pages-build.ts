@@ -54,6 +54,9 @@ await writeFile(
   path.join(out, '_headers'),
   [
     rule('/*', pageHeaders()),
+    // The pages.dev addresses serve the same site: only imgalchemy.com may be indexed.
+    rule('https://:project.pages.dev/*', [{ key: 'X-Robots-Tag', value: 'noindex' }]),
+    rule('https://:version.:project.pages.dev/*', [{ key: 'X-Robots-Tag', value: 'noindex' }]),
     // Extensionless files: Pages can't guess their type.
     rule('/og/*', [{ key: 'Content-Type', value: 'image/png' }]),
     rule('/_next/static/*', [

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { LOCALE_CODES } from './config.ts';
 import { loadMessages, withFallback } from './messages.ts';
 
 describe('withFallback', () => {
@@ -17,5 +18,15 @@ describe('loadMessages', () => {
     const ar = await loadMessages('ar');
     expect(ar.header.nav.formats).not.toBe(en.header.nav.formats);
     expect(Object.keys(ar).sort()).toEqual(Object.keys(en).sort());
+  });
+});
+
+describe('site metadata', () => {
+  it('fits the search snippet lengths in every language (spec §12.1)', async () => {
+    for (const locale of LOCALE_CODES) {
+      const { metadata } = await loadMessages(locale);
+      expect([...metadata.title].length, locale).toBeLessThanOrEqual(60);
+      expect([...metadata.description].length, locale).toBeLessThanOrEqual(155);
+    }
   });
 });

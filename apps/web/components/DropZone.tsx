@@ -3,7 +3,7 @@
 import { inputFormats } from '@imgalchemy/formats';
 import { Cloud, FolderOpen, ImagePlus, Lock } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { type DragEvent, useEffect, useRef, useState } from 'react';
+import { type DragEvent, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 import { filesFromClipboard, filesFromDataTransfer } from '@/lib/collectFiles.ts';
 import { CLOUD_ENABLED } from '@/lib/flags.ts';
@@ -20,6 +20,9 @@ function isTyping(target: EventTarget | null): boolean {
     (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
   );
 }
+
+/** The platform never changes during a visit: nothing to subscribe to. */
+const subscribeNever = () => () => {};
 
 /** Drop, click, paste or folder: every way in leads to the same queue (section 5.1). */
 /**
@@ -71,10 +74,13 @@ export function DropZone({ where: asked = 'device' }: { where?: 'device' | 'clou
     input.value = ''; // picking the same file again must fire `change` again
   };
 
-  const shortcut =
-    typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform)
-      ? '⌘V'
-      : 'Ctrl+V';
+  // The server HTML must not depend on the machine that built it: Ctrl+V there and on the first
+  // client render, ⌘V on Apple devices once hydrated (no hydration mismatch).
+  const shortcut = useSyncExternalStore(
+    subscribeNever,
+    () => (/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘V' : 'Ctrl+V'),
+    () => 'Ctrl+V',
+  );
 
   return (
     <section
