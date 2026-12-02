@@ -3,8 +3,9 @@ import { defineConfig, devices } from '@playwright/test';
 const PORT = Number(process.env.E2E_PORT ?? 3000);
 
 /**
- * E2E tests run against the production build (`pnpm build` first). Locally, an already running
- * `pnpm start` on the same port is reused.
+ * E2E tests run against the static export (`pnpm build` first), served like Cloudflare Pages
+ * (scripts/pages-serve.ts: _headers, _redirects, 404 pages, the language Function). Locally, an
+ * already running `pnpm start` on the same port is reused.
  */
 export default defineConfig({
   testDir: './e2e',

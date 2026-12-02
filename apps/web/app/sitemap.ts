@@ -6,3 +6,6 @@ import { sitemapEntries, sitemapPages } from '@/lib/seo/sitemap.ts';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return sitemapEntries(await sitemapPages());
 }
+
+// Static export (Cloudflare Pages): generated once at build time.
+export const dynamic = 'force-static';

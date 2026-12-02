@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --port 3000",
-    "build": "next build",
-    "start": "next start",
+    "build": "next build && node scripts/pages-build.ts",
+    "start": "node scripts/pages-serve.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "i18n:check": "node scripts/i18n-check.js",
     "test:e2e": "playwright test",
