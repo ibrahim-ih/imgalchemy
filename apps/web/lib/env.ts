@@ -1,5 +1,8 @@
 import { z } from 'zod';
 
+// No eval: Zod's JIT probes `new Function`, which the content security policy forbids (spec §11).
+z.config({ jitless: true });
+
 /** Public env vars, inlined at build time (spec §16). Validated once here. */
 const PublicEnvSchema = z.object({
   NEXT_PUBLIC_SITE_URL: z.url().default('http://localhost:3000'),
