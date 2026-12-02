@@ -13,7 +13,8 @@
 !.env.example
 apps/web/**
 !apps/web/package.json
-PROJECT_PROMPT.md
-CLAUDE.md
-CLAUDE.local.md
-.claude
+# Root notes and hidden folders (local tools, editors) never belong in an image.
+*.md
+.*
+!.npmrc
+!.env.example
