@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import type { Block, LegalDoc } from '@/content/legal/types.ts';
 import { fillTokens } from '@/content/legal/index.ts';
+import { analyticsEnabled } from '@/lib/analytics.ts';
 import { CLOUD_ENABLED } from '@/lib/flags.ts';
 import { LEGAL, PENDING } from '@/lib/legal.ts';
 
@@ -92,6 +93,8 @@ export async function LegalArticle({ doc, date }: { doc: LegalDoc; date: string 
                   {LEGAL.processors
                     // v1: no conversion server (lib/flags.ts).
                     .filter((p) => CLOUD_ENABLED || p.role !== 'apiHost')
+                    // Analytics: only when switched on in the build environment.
+                    .filter((p) => analyticsEnabled() || p.role !== 'analytics')
                     .map((p) => (
                       <tr key={p.role}>
                         <td className="px-4 py-3">

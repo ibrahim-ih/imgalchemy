@@ -39,6 +39,13 @@ export const LEGAL = {
       country: 'USA / EU',
       url: 'https://www.cloudflare.com/privacypolicy/',
     },
+    // Listed only when analytics are configured (NEXT_PUBLIC_ANALYTICS_*, lib/analytics.ts).
+    {
+      name: 'Umami Software, Inc. (Umami Cloud)',
+      role: 'analytics',
+      country: 'USA',
+      url: 'https://umami.is/privacy',
+    },
     // The conversion server comes with the cloud path (v2); hidden while it is off.
     { name: PENDING, role: 'apiHost', country: PENDING, url: '' },
     {

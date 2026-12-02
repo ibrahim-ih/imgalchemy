@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { contentSecurityPolicy, originOf, securityHeaders } from './security.ts';
+import { contentSecurityPolicy, originOf, pageHeaders, securityHeaders } from './security.ts';
 
 const directive = (csp: string, name: string) =>
   csp
@@ -57,5 +57,26 @@ describe('security headers (spec §11)', () => {
     expect(originOf('https://api.example.com/v1')).toBe('https://api.example.com');
     expect(originOf('')).toBeNull();
     expect(originOf('not a url')).toBeNull();
+  });
+});
+
+describe('page headers from the build environment', () => {
+  const connect = (vars: Record<string, string>) =>
+    pageHeaders({ NEXT_PUBLIC_ENV: 'production', ...vars })
+      .find((h) => h.key === 'Content-Security-Policy')
+      ?.value.split('; ')
+      .find((d) => d.startsWith('connect-src'));
+
+  it('allows the analytics API only when analytics are fully configured', () => {
+    const umami = {
+      NEXT_PUBLIC_ANALYTICS_PROVIDER: 'umami',
+      NEXT_PUBLIC_ANALYTICS_HOST: 'https://cloud.umami.is',
+      NEXT_PUBLIC_ANALYTICS_SITE: '00000000-0000-0000-0000-000000000000',
+    };
+    expect(connect(umami)).toBe("connect-src 'self' blob: data: https://cloud.umami.is");
+    expect(connect({ ...umami, NEXT_PUBLIC_ANALYTICS_SITE: '' })).toBe(
+      "connect-src 'self' blob: data:",
+    );
+    expect(connect({})).toBe("connect-src 'self' blob: data:");
   });
 });

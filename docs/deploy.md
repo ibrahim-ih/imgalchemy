@@ -48,8 +48,8 @@ Set them under **Settings → Environment variables**, separately for Production
 | `NEXT_PUBLIC_CLOUD_ENABLED` | `false`                   | `false`                  |
 | `NEXT_PUBLIC_RELEASE`       | the release tag, optional | optional                 |
 
-Analytics (`NEXT_PUBLIC_ANALYTICS_*`) and Sentry (`NEXT_PUBLIC_SENTRY_DSN`) stay empty until those
-services are chosen; see `.env.example`.
+Analytics: see [section 6](#6-audience-measurement-umami-cloud). Sentry (`NEXT_PUBLIC_SENTRY_DSN`) stays empty until
+it is set up; see `.env.example`.
 
 ## 2. Previews are staging
 
@@ -83,6 +83,46 @@ Routing**, free, forwards it to a personal address.
 - Check the headers on https://securityheaders.com (expected: A).
 - Submit `https://imgalchemy.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 - Ping IndexNow on each release (spec §12.2, launch checklist).
+
+## 6. Audience measurement (Umami Cloud)
+
+Visitors, page views, conversions and language changes, as aggregated numbers: no cookie, no
+identifier, no file name (spec §15). Events go straight from the browser to Umami's API
+(`https://cloud.umami.is/api/send`): no Umami script is loaded, and the CSP allows that origin
+only when the three variables below are set.
+
+1. In Umami Cloud: **Settings → Websites → (the site) → Edit**. The **Website ID** is the UUID shown
+   there (the same as `data-website-id` in the tracking code).
+2. In Cloudflare Pages: **Settings → Environment variables → Production** (not Preview, so
+   staging visits don't count):
+
+   | Variable                         | Value                    |
+   | -------------------------------- | ------------------------ |
+   | `NEXT_PUBLIC_ANALYTICS_PROVIDER` | `umami`                  |
+   | `NEXT_PUBLIC_ANALYTICS_HOST`     | `https://cloud.umami.is` |
+   | `NEXT_PUBLIC_ANALYTICS_SITE`     | the Website ID           |
+
+3. Redeploy production (**Deployments → latest production deployment → Retry deployment**): the
+   variables are read at build time.
+
+With these set, the privacy policy lists Umami among the service providers automatically.
+
+What arrives in Umami:
+
+| Event              | Properties                                              | When                                                    |
+| ------------------ | ------------------------------------------------------- | ------------------------------------------------------- |
+| page view          | path, referrer (without query string), browser language | every page                                              |
+| `file_added`       | `from` (format), `count`                                | files dropped or picked                                 |
+| `convert_started`  | `from`, `to`, `engine` (`device` / `cloud`), `count`    | a batch starts                                          |
+| `convert_done`     | `from`, `to`, `engine`, `ms`, `savedPct`                | each converted image                                    |
+| `convert_error`    | `code`                                                  | a conversion fails or is not available yet              |
+| `zip_download`     | `count`                                                 | "Download all"                                          |
+| `language_changed` | `from`, `to`, `method` (`button` / `auto`)              | language menu, or the automatic redirect on first visit |
+| `pair_page_view`   | `pair` (e.g. `heic-to-jpg`)                             | a conversion page is opened                             |
+| `cloud_notice`     | `action` (`continue` / `skip`)                          | v2 only (cloud path)                                    |
+
+In Umami: **Events** shows the counts per event; click an event to break it down by property
+(e.g. `language_changed` by `to`, `convert_done` by `to`).
 
 ## Limits of the free plan (as of December 2026)
 
