@@ -11,6 +11,8 @@ const pages = [
   '/heic-to-jpg',
   '/convert/webp',
   '/formats/raw',
+  '/ar/raw-to-jpg',
+  '/de/convert/avif',
 ];
 
 for (const path of pages) {

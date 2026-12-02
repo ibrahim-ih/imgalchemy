@@ -63,6 +63,16 @@ describe('pairs', () => {
   });
 });
 
+/** "Nothing is uploaded" promises, per language: never allowed on a pair that uses the server. */
+const NO_UPLOAD: Record<(typeof LOCALE_CODES)[number], RegExp> = {
+  en: /never leave your device|no upload|without upload/,
+  fr: /ne quittent jamais votre appareil|sans envoi|sans téléversement|aucun envoi/,
+  es: /nunca salen de tu dispositivo|sin subir|sin envío|sin enviar/,
+  de: /verlassen nie dein gerät|ohne upload|ohne hochladen/,
+  pt: /nunca saem do seu dispositivo|sem upload|sem enviar|sem envio/,
+  ar: /لا تغادر جهازك|دون رفع|بدون رفع/,
+};
+
 /** Spec §12.1 and §13.3 rules for every page written, in every language. */
 describe.each(LOCALE_CODES)('content in %s', (locale) => {
   it('respects the page template limits', async () => {
@@ -131,14 +141,14 @@ describe.each(LOCALE_CODES)('content in %s', (locale) => {
     for (const [slug, page] of Object.entries(pairs)) {
       if (findPair(slug)?.where !== 'cloud') continue;
       const text = [page.answer, page.description, ...page.explainer].join(' ').toLowerCase();
-      expect(text, slug).not.toMatch(/never leave your device|no upload|without upload/);
+      expect(text, slug).not.toMatch(NO_UPLOAD[locale]);
     }
   });
 });
 
-describe('English is complete', () => {
+describe.each(LOCALE_CODES)('%s is complete', (locale) => {
   it('covers every pair, hub and format', async () => {
-    const { pairs, formats, hubs } = await seoContent('en');
+    const { pairs, formats, hubs } = await seoContent(locale);
     expect(Object.keys(pairs).sort()).toEqual([...PAIR_SLUGS].sort());
     expect(Object.keys(hubs).sort()).toEqual([...HUB_FORMATS].sort());
     expect(Object.keys(formats)).toHaveLength(15);
