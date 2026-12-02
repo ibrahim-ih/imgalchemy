@@ -2,7 +2,11 @@ import { readFile } from 'node:fs/promises';
 
 import { type Page, expect, test } from '@playwright/test';
 
+import { CLOUD } from './flags.ts';
 import { isWebp, readZip } from './zip.ts';
+
+// The cloud path is off in v1 (lib/flags.ts): these run in the CI job that builds with it on.
+test.skip(!CLOUD, 'cloud path off (NEXT_PUBLIC_CLOUD_ENABLED)');
 
 const PSD = new URL('../../api/test/fixtures/sunset.psd', import.meta.url);
 const API = 'http://127.0.0.1:4000/v1';

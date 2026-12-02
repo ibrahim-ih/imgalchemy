@@ -2,6 +2,8 @@ import { readFile } from 'node:fs/promises';
 
 import { type Page, expect, test } from '@playwright/test';
 
+import { CLOUD } from './flags.ts';
+
 const PSD = new URL('../../api/test/fixtures/sunset.psd', import.meta.url);
 
 /** Records every Content-Security-Policy violation of the page, workers included. */
@@ -28,6 +30,8 @@ test('pages are served with the security headers (spec §11)', async ({ request 
     expect(csp, url).toContain("object-src 'none'");
     expect(csp, url).toContain("frame-ancestors 'none'");
     expect(csp, url).toContain('connect-src');
+    // v1: the browser never talks to the conversion API, so the CSP doesn't allow it.
+    expect(csp.includes(':4000'), url).toBe(CLOUD);
     expect(headers['x-content-type-options'], url).toBe('nosniff');
     expect(headers['referrer-policy'], url).toBe('strict-origin-when-cross-origin');
     expect(headers['x-frame-options'], url).toBe('DENY');
@@ -59,8 +63,12 @@ test('converting on the device and on the server breaks no CSP rule', async ({ p
     input.dispatchEvent(new Event('change', { bubbles: true }));
   }, psd);
   await expect(page.getByText('Converted to AVIF').first()).toBeVisible({ timeout: 60_000 });
-  // The API on another origin: upload, progress stream and download.
-  await page.getByRole('button', { name: 'Continue' }).click();
-  await expect(page.getByText('Converted to AVIF')).toHaveCount(2, { timeout: 60_000 });
+  if (CLOUD) {
+    // The API on another origin: upload, progress stream and download.
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page.getByText('Converted to AVIF')).toHaveCount(2, { timeout: 60_000 });
+  } else {
+    await expect(page.getByText('Converting PSD to AVIF is coming soon.')).toBeVisible();
+  }
   expect(violations).toEqual([]);
 });
