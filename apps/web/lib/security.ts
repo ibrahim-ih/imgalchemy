@@ -91,3 +91,30 @@ export function securityHeaders(options: SecurityOptions): Array<{ key: string; 
   }
   return headers;
 }
+
+/**
+ * Every header of a page, from the build environment: the security headers, the origins the
+ * browser may call, and noindex outside production (spec §12.2). Written to _headers for
+ * Cloudflare Pages (scripts/pages-build.ts) and sent by `next dev`.
+ */
+export function pageHeaders(
+  vars: Record<string, string | undefined> = process.env,
+): Array<{ key: string; value: string }> {
+  const env = (vars.NEXT_PUBLIC_ENV ?? 'development') as SecurityOptions['env'];
+  const headers = securityHeaders({
+    env,
+    dev: vars.NODE_ENV === 'development',
+    connect: [
+      // v1 (cloud off): the browser never talks to the conversion API.
+      vars.NEXT_PUBLIC_CLOUD_ENABLED === 'true'
+        ? originOf(vars.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/v1')
+        : null,
+      // Spec §15 and §19.4: analytics and error reports, when configured.
+      originOf(vars.NEXT_PUBLIC_ANALYTICS_HOST),
+      // A DSN's origin is its ingest host (the key before @ is not part of it).
+      originOf(vars.NEXT_PUBLIC_SENTRY_DSN),
+    ].filter((origin): origin is string => origin !== null),
+  });
+  if (env !== 'production') headers.push({ key: 'X-Robots-Tag', value: 'noindex, nofollow' });
+  return headers;
+}

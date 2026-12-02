@@ -20,3 +20,6 @@ export default function robots(): MetadataRoute.Robots {
     sitemap: new URL('/sitemap.xml', publicEnv.NEXT_PUBLIC_SITE_URL).toString(),
   };
 }
+
+// Static export (Cloudflare Pages): generated once at build time.
+export const dynamic = 'force-static';
