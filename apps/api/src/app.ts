@@ -105,6 +105,21 @@ export async function buildApp({
     'conversion engine ready',
   );
 
+  // Spec §11: the API only answers JSON and downloads, never pages. Nothing it sends may be
+  // rendered, framed or sniffed as another type.
+  app.addHook('onSend', async (_request, reply) => {
+    void reply.headers({
+      'content-security-policy': "default-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+      'x-content-type-options': 'nosniff',
+      'x-frame-options': 'DENY',
+      'referrer-policy': 'no-referrer',
+      'cross-origin-opener-policy': 'same-origin',
+      ...(env.NODE_ENV === 'production'
+        ? { 'strict-transport-security': 'max-age=63072000; includeSubDomains' }
+        : {}),
+    });
+  });
+
   await app.register(cors, {
     origin: env.CORS_ORIGINS,
     methods: ['GET', 'POST', 'DELETE'],
