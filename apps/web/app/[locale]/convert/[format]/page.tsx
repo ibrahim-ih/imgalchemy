@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Converter } from '@/components/Converter.tsx';
 import { JsonLd } from '@/components/JsonLd.tsx';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs.tsx';
+import { ComingSoon } from '@/components/seo/ComingSoon.tsx';
 import { LinkGrid, Section, pillClass } from '@/components/seo/Prose.tsx';
 import { getLocaleConfig, isLocale } from '@/i18n/config.ts';
 import { Link } from '@/i18n/navigation.ts';
@@ -13,7 +14,8 @@ import { alternatesFor } from '@/lib/alternates.ts';
 import { LOCAL_ENCODABLE } from '@/lib/engine/capabilities.ts';
 import { formatDate, localesWith, seoContent } from '@/lib/seo/content.ts';
 import { breadcrumbs, webApplication } from '@/lib/seo/jsonld.ts';
-import { HUB_FORMATS, PAIRS } from '@/lib/seo/pairs.ts';
+import { CLOUD_ENABLED } from '@/lib/flags.ts';
+import { HUB_FORMATS, LIVE_HUBS, LIVE_PAIRS, isLiveHub, whereFor } from '@/lib/seo/pairs.ts';
 
 /** Hub pages `/convert/[format]`: "Convert anything to WebP" (spec §4). */
 /**
@@ -41,18 +43,27 @@ export async function generateMetadata({
     return isLocale(locale) ? { title: (await getTranslations({ locale }))('notFound.title') } : {};
   }
   const path = `/convert/${page.format}`;
-  const locales = await localesWith((c) => c.hubs[page.format]);
+  const live = isLiveHub(page.format);
+  // v1: a hub only our server can serve is noindex and has no language alternates.
+  const locales = live ? await localesWith((c) => c.hubs[page.format]) : [page.locale];
   return {
     title: page.content.title,
     description: page.content.description,
-    alternates: alternatesFor(page.locale, path, locales),
+    // A noindex page has no language alternates: canonical only.
+    alternates: live
+      ? alternatesFor(page.locale, path, locales)
+      : { canonical: alternatesFor(page.locale, path, locales)?.canonical ?? path },
+    ...(live ? {} : { robots: { index: false, follow: true } }),
     openGraph: { title: page.content.title, description: page.content.description, url: path },
   };
 }
 
-/** Formats that can be converted to `to`, other than itself. */
+/** Formats that can be converted to `to` in this build, other than itself. */
 const sourcesOf = (to: FormatId) =>
-  inputFormats().filter((f) => f.id !== to && route(f.id, to) !== null);
+  inputFormats().filter(
+    (f) =>
+      f.id !== to && route(f.id, to) !== null && (CLOUD_ENABLED || whereFor(f.id, to) !== 'cloud'),
+  );
 
 export default async function HubPage({ params }: PageProps<'/[locale]/convert/[format]'>) {
   const page = await resolve(params);
@@ -67,7 +78,7 @@ export default async function HubPage({ params }: PageProps<'/[locale]/convert/[
     { name: t('seo.home'), path: '/' },
     { name: t('seo.hubH1', { to: label }), path },
   ];
-  const pages = PAIRS.filter((p) => p.to === format && all.pairs[p.slug]);
+  const pages = LIVE_PAIRS.filter((p) => p.to === format && all.pairs[p.slug]);
   const withPage = new Set(pages.map((p) => p.from));
   const others = sourcesOf(format).filter((f) => !withPage.has(f.id));
 
@@ -75,7 +86,9 @@ export default async function HubPage({ params }: PageProps<'/[locale]/convert/[
     <article className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-4 py-6 sm:py-10">
       <JsonLd
         data={[
-          webApplication(locale, path, t('seo.hubH1', { to: label }), content.description),
+          ...(isLiveHub(format)
+            ? [webApplication(locale, path, t('seo.hubH1', { to: label }), content.description)]
+            : []),
           breadcrumbs(locale, crumbs),
         ]}
       />
@@ -86,33 +99,46 @@ export default async function HubPage({ params }: PageProps<'/[locale]/convert/[
         </h1>
         <p className="text-lg text-pretty text-zinc-700 dark:text-zinc-300">{content.answer}</p>
       </div>
-      <Converter target={format} where={LOCAL_ENCODABLE.has(format) ? 'device' : 'cloud'} />
-      <Section id="sources" title={t('seo.hubSources', { to: label })}>
-        <LinkGrid>
-          {pages.map((p) => (
-            <li key={p.slug}>
-              <Link href={`/${p.slug}`} className={pillClass}>
-                {t('seo.pairLink', { from: p.fromLabel, to: p.toLabel })}
-              </Link>
-            </li>
-          ))}
-          {others.map((f) => (
-            <li key={f.id} className="inline-flex min-h-11 items-center px-3 text-sm">
-              {t('seo.hubNoPage', { from: f.label, to: label })}
-            </li>
-          ))}
-        </LinkGrid>
-        {all.formats[format] && (
-          <p>
-            <Link
-              href={`/formats/${format}`}
-              className="text-violet-800 underline underline-offset-2 dark:text-violet-300"
-            >
-              {t('seo.guideLink', { format: label })}
-            </Link>
-          </p>
-        )}
-      </Section>
+      {!isLiveHub(format) ? (
+        <ComingSoon
+          title={t('seo.soonTitle')}
+          text={t('seo.hubSoonText', { to: label })}
+          links={LIVE_HUBS.map((f) => ({
+            href: `/convert/${f}`,
+            label: t('seo.hubH1', { to: f === 'jpg' ? 'JPG' : getFormat(f).label }),
+          }))}
+        />
+      ) : (
+        <>
+          <Converter target={format} where={LOCAL_ENCODABLE.has(format) ? 'device' : 'cloud'} />
+          <Section id="sources" title={t('seo.hubSources', { to: label })}>
+            <LinkGrid>
+              {pages.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/${p.slug}`} className={pillClass}>
+                    {t('seo.pairLink', { from: p.fromLabel, to: p.toLabel })}
+                  </Link>
+                </li>
+              ))}
+              {others.map((f) => (
+                <li key={f.id} className="inline-flex min-h-11 items-center px-3 text-sm">
+                  {t('seo.hubNoPage', { from: f.label, to: label })}
+                </li>
+              ))}
+            </LinkGrid>
+            {all.formats[format] && (
+              <p>
+                <Link
+                  href={`/formats/${format}`}
+                  className="text-violet-800 underline underline-offset-2 dark:text-violet-300"
+                >
+                  {t('seo.guideLink', { format: label })}
+                </Link>
+              </p>
+            )}
+          </Section>
+        </>
+      )}
       <p className="text-sm text-zinc-600 dark:text-zinc-400">
         {t('seo.updated', { date: formatDate(content.updated, getLocaleConfig(locale).intl) })}
       </p>

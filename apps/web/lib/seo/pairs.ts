@@ -1,6 +1,7 @@
 import { type FormatId, formatFromSlug, getFormat, listFormats, route } from '@imgalchemy/formats';
 
 import { BROWSER_ONLY_INPUTS, LOCAL_DECODABLE, LOCAL_ENCODABLE } from '../engine/capabilities.ts';
+import { CLOUD_ENABLED } from '../flags.ts';
 
 /**
  * Priority pair pages (spec §12.1), in the spec's order. `jpg-to-pdf` waits for the image → PDF
@@ -83,16 +84,31 @@ export function findPair(slug: string): Pair | null {
   return PAIRS.find((p) => p.slug === slug) ?? null;
 }
 
-/** Other priority pairs with the same input or output, for "Related conversions". */
+/**
+ * A pair is live when this build can convert it: always with the cloud on; without it (v1),
+ * only pairs the browser converts. HEIC stays live: Safari converts it on the device.
+ */
+export const isLive = (pair: Pair, cloud = CLOUD_ENABLED) => cloud || pair.where !== 'cloud';
+
+/** Indexable pairs: in the sitemap, hreflang, llms.txt and internal links. */
+export const LIVE_PAIRS: readonly Pair[] = PAIRS.filter((p) => isLive(p));
+
+/** Other live pairs with the same input or output, for "Related conversions". */
 export function relatedPairs(pair: Pair, limit = 6): Pair[] {
   const same = (p: Pair) => p.slug !== pair.slug && (p.to === pair.to || p.from === pair.from);
-  return PAIRS.filter(same).slice(0, limit);
+  return LIVE_PAIRS.filter(same).slice(0, limit);
 }
 
 /** Hub pages `/convert/[format]`: popular outputs we can really write. */
 export const HUB_FORMATS: readonly FormatId[] = listFormats()
   .filter((f) => f.seo.popularAsTarget && f.encode.length > 0 && f.id !== 'pdf')
   .map((f) => f.id);
+
+/** A hub is live when the browser writes its format, or when the cloud is on. */
+export const isLiveHub = (format: FormatId, cloud = CLOUD_ENABLED) =>
+  cloud || LOCAL_ENCODABLE.has(format);
+
+export const LIVE_HUBS: readonly FormatId[] = HUB_FORMATS.filter((f) => isLiveHub(f));
 
 /** Format guides `/formats/[format]`: every format. */
 export const GUIDE_FORMATS: readonly FormatId[] = listFormats().map((f) => f.id);

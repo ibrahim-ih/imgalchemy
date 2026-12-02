@@ -9,7 +9,7 @@ import { Link } from '@/i18n/navigation.ts';
 import { alternatesFor } from '@/lib/alternates.ts';
 import { seoContent } from '@/lib/seo/content.ts';
 import { webApplication } from '@/lib/seo/jsonld.ts';
-import { PAIRS } from '@/lib/seo/pairs.ts';
+import { LIVE_PAIRS } from '@/lib/seo/pairs.ts';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]'>): Promise<Metadata> {
   const { locale } = await params;
@@ -22,7 +22,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
   setRequestLocale(locale as Locale);
   const t = await getTranslations();
   const { pairs } = await seoContent(locale as Locale);
-  const popular = PAIRS.filter((p) => pairs[p.slug]);
+  const popular = LIVE_PAIRS.filter((p) => pairs[p.slug]);
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 px-4 py-6 sm:py-10">

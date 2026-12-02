@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { LOCALE_CODES } from '@/i18n/config.ts';
 
 import { alternatesFor } from '../alternates.ts';
-import { seoContent } from './content.ts';
+import { forMode, rawSeoContent, seoContent } from './content.ts';
 import {
   breadcrumbs,
   faqPage,
@@ -12,7 +12,17 @@ import {
   serializeJsonLd,
   webApplication,
 } from './jsonld.ts';
-import { HUB_FORMATS, PAIRS, PAIR_SLUGS, findPair, relatedPairs, whereFor } from './pairs.ts';
+import {
+  HUB_FORMATS,
+  LIVE_HUBS,
+  LIVE_PAIRS,
+  PAIRS,
+  PAIR_SLUGS,
+  findPair,
+  isLive,
+  relatedPairs,
+  whereFor,
+} from './pairs.ts';
 import { sitemapEntries, sitemapPages } from './sitemap.ts';
 
 const words = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
@@ -146,6 +156,57 @@ describe.each(LOCALE_CODES)('content in %s', (locale) => {
   });
 });
 
+/** The word "server" in each language: absent from every live page of the v1 (cloud off). */
+const SERVER_WORD: Record<(typeof LOCALE_CODES)[number], RegExp> = {
+  en: /server/i,
+  fr: /serveur/i,
+  es: /servidor/i,
+  de: /server/i,
+  pt: /servidor/i,
+  ar: /خادم/,
+};
+
+describe.each(LOCALE_CODES)('v1 without the cloud, in %s', (locale) => {
+  it('keeps the HEIC pages and the live hubs free of any server promise', () => {
+    const v1 = forMode(rawSeoContent(locale), false);
+    for (const pair of PAIRS.filter((p) => p.where === 'safari')) {
+      const page = v1.pairs[pair.slug];
+      const text = [
+        page?.description,
+        page?.answer,
+        ...(page?.explainer ?? []),
+        ...(page?.faq ?? []).flatMap(({ q, a }) => [q, a]),
+      ].join(' ');
+      expect(text, pair.slug).not.toMatch(SERVER_WORD[locale]);
+    }
+    for (const id of LIVE_HUBS) {
+      const hub = v1.hubs[id];
+      expect(`${hub?.description} ${hub?.answer}`, id).not.toMatch(SERVER_WORD[locale]);
+    }
+  });
+
+  it('only replaces wording, never the page set', () => {
+    const raw = rawSeoContent(locale);
+    const v1 = forMode(raw, false);
+    expect(Object.keys(v1.pairs)).toEqual(Object.keys(raw.pairs));
+    expect(forMode(raw, true)).toBe(raw);
+  });
+});
+
+describe('v1 page set', () => {
+  it('leaves the pairs that need our server out of the indexable set', () => {
+    const slugs = LIVE_PAIRS.map((p) => p.slug);
+    expect(slugs).toContain('heic-to-jpg');
+    expect(slugs).toContain('jxl-to-jpg');
+    for (const slug of ['raw-to-jpg', 'nef-to-jpg', 'psd-to-png', 'pdf-to-jpg', 'jpg-to-jxl']) {
+      expect(slugs).not.toContain(slug);
+    }
+    expect(LIVE_HUBS).not.toContain('jxl');
+    expect(PAIRS.every((p) => isLive(p, true))).toBe(true);
+    expect(relatedPairs(heicToJpg()).every((p) => isLive(p))).toBe(true);
+  });
+});
+
 describe.each(LOCALE_CODES)('%s is complete', (locale) => {
   it('covers every pair, hub and format', async () => {
     const { pairs, formats, hubs } = await seoContent(locale);
@@ -228,6 +289,9 @@ describe('hreflang and sitemap', () => {
     expect(paths).toContain('/convert/webp');
     expect(paths).toContain('/formats/heic');
     expect(paths).not.toContain('/jpg-to-pdf');
+    // v1: pages of conversions that need our server stay out of the sitemap.
+    expect(paths).not.toContain('/raw-to-jpg');
+    expect(paths).not.toContain('/convert/jxl');
     const entries = sitemapEntries(pages);
     const home = entries.filter((e) => /^http:\/\/localhost:3000\/(fr|es|de|pt|ar)?$/.test(e.url));
     expect(home).toHaveLength(6);
