@@ -6,7 +6,7 @@ import { LEGAL, PENDING, pendingFields } from '@/lib/legal.ts';
 import { fillTokens, legalContent } from '@/content/legal/index.ts';
 import type { LegalDoc } from '@/content/legal/types.ts';
 
-const TOKENS = new Set(['email', 'ttl', 'maxMb', 'quota', 'updated']);
+const TOKENS = new Set(['email', 'repo', 'ttl', 'maxMb', 'quota', 'updated']);
 const text = (doc: LegalDoc) =>
   [
     doc.intro,
@@ -35,6 +35,7 @@ describe.each(LOCALE_CODES)('legal pages in %s', (locale) => {
     const p = text(privacy);
     for (const token of ['{ttl}', '{quota}', '{email}', '{updated}']) expect(p).toContain(token);
     expect(p).toContain('NEXT_LOCALE');
+    expect(p).toContain('{repo}');
     expect(privacy.sections.some((s) => s.processors)).toBe(true);
     const t = text(terms);
     for (const token of ['{maxMb}', '{quota}', '{ttl}', '{email}', 'MIT'])
@@ -68,8 +69,8 @@ describe('legal facts', () => {
     expect(fillTokens('{ttl} min, {maxMb} MB, {quota}/day, {updated}', '?', '2 Dec')).toBe(
       `${LEGAL.fileTtlMinutes} min, ${LEGAL.maxFileMb} MB, ${LEGAL.freeDailyConversions}/day, 2 Dec`,
     );
-    expect(fillTokens('{email}', '[pending]', '')).toBe(
-      LEGAL.email === PENDING ? '[pending]' : LEGAL.email,
+    expect(fillTokens('{email} {repo}', '[pending]', '')).toBe(
+      `${LEGAL.email} ${LEGAL.repository}`,
     );
   });
 
@@ -79,6 +80,13 @@ describe('legal facts', () => {
     expect(LEGAL.fileTtlMinutes * 60).toBe(env.FILE_TTL_SECONDS);
     expect(LEGAL.maxFileMb).toBe(env.MAX_FILE_SIZE_MB);
     expect(LEGAL.freeDailyConversions).toBe(env.FREE_DAILY_QUOTA);
+  });
+
+  it('know the publisher contact and host (open-source project, Cloudflare)', () => {
+    // Only the v2 conversion server is still undecided.
+    expect(pendingFields()).toEqual(['processors[1].name', 'processors[1].country']);
+    expect(LEGAL.email).toBe('contact@imgalchemy.com');
+    expect(LEGAL.host.name).toBe('Cloudflare, Inc.');
   });
 
   it('list what is still to be filled in before launch', () => {

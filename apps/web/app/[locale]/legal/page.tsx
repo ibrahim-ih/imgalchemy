@@ -41,7 +41,8 @@ export default async function LegalNoticePage({ params }: PageProps<'/[locale]/l
   const t = await getTranslations();
   // The notice is French: an undecided value reads "à compléter" whatever the page language.
   const v = (value: string) => (value === PENDING ? '[à compléter]' : value);
-  const { publisher, host, email } = LEGAL;
+  const { host, email, repository, site } = LEGAL;
+  const linkClass = 'underline underline-offset-2';
   // v1: no conversion server to declare (lib/flags.ts).
   const apiHost = CLOUD_ENABLED ? LEGAL.processors.find((p) => p.role === 'apiHost') : undefined;
 
@@ -56,13 +57,27 @@ export default async function LegalNoticePage({ params }: PageProps<'/[locale]/l
       <div lang="fr" dir="ltr" className="flex flex-col gap-8">
         <Part id="editeur" title="Éditeur du site">
           <p>
-            Le site ImgAlchemy est édité par {v(publisher.name)}, {v(publisher.status)}, dont
-            l’adresse est {v(publisher.address)}.
+            Le site ImgAlchemy ({site}) est édité à titre non professionnel par le projet open
+            source ImgAlchemy, sans activité commerciale. Son code source est publié sous licence
+            MIT sur GitHub :{' '}
+            <a href={repository} className={linkClass}>
+              {repository}
+            </a>
+            .
           </p>
-          <p>Contact : {v(email)}</p>
-        </Part>
-        <Part id="directeur" title="Directeur de la publication">
-          <p>{v(publisher.director)}</p>
+          <p>
+            Conformément à l’article 6, III, 2 de la loi n° 2004-575 du 21 juin 2004 pour la
+            confiance dans l’économie numérique, l’éditeur, personne physique agissant à titre non
+            professionnel, a choisi de ne pas rendre publique son identité. Ses coordonnées ont été
+            communiquées à l’hébergeur mentionné ci-dessous.
+          </p>
+          <p>
+            Contact :{' '}
+            <a href={`mailto:${email}`} className={linkClass}>
+              {email}
+            </a>
+            , ou par les tickets du dépôt GitHub.
+          </p>
         </Part>
         <Part id="hebergement" title="Hébergement">
           <p>
@@ -87,7 +102,11 @@ export default async function LegalNoticePage({ params }: PageProps<'/[locale]/l
             <Link href="/privacy" locale="fr" className="underline underline-offset-2">
               politique de confidentialité
             </Link>
-            . Pour exercer vos droits, écrivez à {v(email)}. Vous pouvez aussi saisir la CNIL.
+            . Pour exercer vos droits, écrivez à{' '}
+            <a href={`mailto:${email}`} className={linkClass}>
+              {email}
+            </a>
+            . Vous pouvez aussi saisir la CNIL.
           </p>
         </Part>
       </div>

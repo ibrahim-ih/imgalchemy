@@ -1,15 +1,38 @@
 import { getTranslations } from 'next-intl/server';
+import type { ReactNode } from 'react';
 
 import type { Block, LegalDoc } from '@/content/legal/types.ts';
 import { fillTokens } from '@/content/legal/index.ts';
 import { CLOUD_ENABLED } from '@/lib/flags.ts';
 import { LEGAL, PENDING } from '@/lib/legal.ts';
 
+/** The repository URL and the contact address become links; the rest stays text. */
+function linkify(text: string): ReactNode[] {
+  const targets = [LEGAL.repository, LEGAL.email];
+  return text
+    .split(
+      new RegExp(`(${targets.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`),
+    )
+    .map((part, i) =>
+      targets.includes(part as (typeof targets)[number]) ? (
+        <a
+          key={i}
+          href={part.includes('@') ? `mailto:${part}` : part}
+          className="underline underline-offset-2"
+        >
+          {part}
+        </a>
+      ) : (
+        part
+      ),
+    );
+}
+
 /** A legal page (privacy policy, terms of use) rendered from its written content. */
 export async function LegalArticle({ doc, date }: { doc: LegalDoc; date: string }) {
   const t = await getTranslations();
   const pending = `[${t('legal.pending')}]`;
-  const fill = (text: string) => fillTokens(text, pending, date);
+  const fill = (text: string) => linkify(fillTokens(text, pending, date));
   const show = (value: string) => (value === PENDING ? pending : value);
   const roles = {
     webHost: t('legal.roles.webHost'),
