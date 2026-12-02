@@ -2,6 +2,7 @@ import { DEFAULT_LOCALE, LOCALE_CODES, type Locale } from '@/i18n/config.ts';
 
 import { localizedPath } from '../alternates.ts';
 import { publicEnv } from '../env.ts';
+import { LEGAL } from '../legal.ts';
 import { seoContent } from './content.ts';
 import { GUIDE_FORMATS, HUB_FORMATS, PAIRS } from './pairs.ts';
 
@@ -32,6 +33,11 @@ export async function sitemapPages(): Promise<SitemapPage[]> {
     ...PAIRS.map((p) => ({ path: `/${p.slug}`, ...where((c) => c.pairs[p.slug]) })),
     ...HUB_FORMATS.map((f) => ({ path: `/convert/${f}`, ...where((c) => c.hubs[f]) })),
     ...GUIDE_FORMATS.map((f) => ({ path: `/formats/${f}`, ...where((c) => c.formats[f]) })),
+    ...['/privacy', '/terms', '/legal'].map((path) => ({
+      path,
+      locales: [...LOCALE_CODES],
+      lastModified: LEGAL.updated,
+    })),
   ];
   return pages.filter((p) => p.locales.length > 0);
 }

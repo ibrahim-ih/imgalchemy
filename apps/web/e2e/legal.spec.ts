@@ -1,0 +1,45 @@
+import { expect, test } from '@playwright/test';
+
+const LOCALES = ['', '/fr', '/es', '/de', '/pt', '/ar'];
+
+test('the legal pages exist in every language (spec §4, §11)', async ({ request }) => {
+  for (const prefix of LOCALES) {
+    for (const page of ['/privacy', '/terms', '/legal']) {
+      expect((await request.get(`${prefix}${page}`)).status(), `${prefix}${page}`).toBe(200);
+    }
+  }
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  expect(sitemap).toContain('<loc>http://localhost:3000/privacy</loc>');
+  expect(sitemap).toContain('<loc>http://localhost:3000/ar/terms</loc>');
+});
+
+test('the footer links to them, and the privacy policy covers what spec §11 asks', async ({
+  page,
+}) => {
+  await page.goto('/fr');
+  await page
+    .getByRole('navigation', { name: 'Informations légales' })
+    .getByRole('link', {
+      name: 'Confidentialité',
+    })
+    .click();
+  await expect(page).toHaveURL(/\/fr\/privacy$/);
+  await expect(page).toHaveTitle('Politique de confidentialité | ImgAlchemy');
+  await expect(page.getByText(/supprimé au plus tard au bout de 60 minutes/)).toBeVisible();
+  await expect(page.getByText(/un seul cookie, NEXT_LOCALE/)).toBeVisible();
+  await expect(page.getByRole('cell', { name: 'Cloudflare, Inc.' })).toBeVisible();
+  await expect(page.getByText(/20 conversions serveur par jour/)).toBeVisible();
+});
+
+test('the legal notice is in French on every language version', async ({ page }) => {
+  await page.goto('/de/legal');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Impressum');
+  await expect(page.getByText(/französische Recht/)).toBeVisible();
+  const notice = page.locator('[lang="fr"]');
+  await expect(notice.getByRole('heading', { name: 'Éditeur du site' })).toBeVisible();
+  await expect(notice.getByRole('heading', { name: 'Hébergement' })).toBeVisible();
+  await expect(notice.getByRole('link', { name: 'politique de confidentialité' })).toHaveAttribute(
+    'href',
+    '/fr/privacy',
+  );
+});

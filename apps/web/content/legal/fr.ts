@@ -1,0 +1,127 @@
+import type { LegalContent } from './types.ts';
+
+const fr: LegalContent = {
+  privacy: {
+    title: 'Politique de confidentialité',
+    description:
+      'Ce que deviennent vos images : conversion sur votre appareil, serveur sécurisé, suppression sous 1 heure, un seul cookie fonctionnel, aucun pistage.',
+    intro:
+      'ImgAlchemy n’a pas de comptes, ne demande aucune adresse e-mail et ne vend rien. Cette page explique précisément ce que deviennent vos images et le peu de données dont le service a besoin pour fonctionner.',
+    sections: [
+      {
+        heading: 'Vos images',
+        body: [
+          'La plupart des conversions se font entièrement dans votre navigateur : le fichier est lu et converti sur votre appareil, et ne nous est jamais envoyé. Pour chaque fichier, le convertisseur indique s’il reste sur votre appareil ou s’il a besoin de notre serveur sécurisé.',
+          'Certains formats ne peuvent pas être convertis dans un navigateur (RAW d’appareil photo, PSD, PDF, HEIC hors Safari, sortie JPEG XL…). Dans ce cas, nous vous demandons votre accord avant tout envoi. Si vous acceptez, le fichier part par une connexion chiffrée vers notre serveur, il est converti aussitôt, puis :',
+          {
+            list: [
+              'le fichier d’origine est supprimé dès la fin de la conversion ;',
+              'le fichier converti est supprimé au plus tard au bout de {ttl} minutes, et vous pouvez l’effacer tout de suite avec le bouton de suppression de sa carte ;',
+              'les fichiers sont stockés sous des noms aléatoires, jamais sous leur nom d’origine, et personne ne les regarde ;',
+              'la localisation, les informations de l’appareil photo et les autres métadonnées sont retirées du fichier converti.',
+            ],
+          },
+          'Nous ne revendiquons aucun droit sur vos images et ne les utilisons jamais à autre chose que la conversion demandée : ni analyse, ni entraînement, ni partage.',
+        ],
+      },
+      {
+        heading: 'Les données nécessaires au service',
+        body: [
+          'Pour protéger le serveur contre les abus, votre adresse IP est utilisée en mémoire pendant une minute afin de limiter le nombre de requêtes. La limite gratuite de {quota} conversions serveur par jour est comptée à partir d’une empreinte de votre adresse IP mélangée à un secret qui change chaque jour : elle ne permet ni de remonter jusqu’à vous, ni de relier vos visites d’un jour à l’autre.',
+          'Les journaux de notre serveur enregistrent les erreurs et les événements techniques. Ils ne contiennent jamais vos fichiers, leurs noms, les liens de téléchargement ni votre adresse IP.',
+        ],
+      },
+      {
+        heading: 'Cookies et stockage dans votre navigateur',
+        body: [
+          'ImgAlchemy utilise un seul cookie, NEXT_LOCALE, et uniquement si vous choisissez une langue avec le bouton prévu à cet effet. Il mémorise ce choix pendant un an. Il est strictement fonctionnel, c’est pourquoi il n’y a pas de bandeau cookies. Aucun cookie publicitaire ou de pistage n’est utilisé.',
+          'Votre navigateur conserve aussi, sur votre appareil uniquement, vos réglages de conversion, le dernier format choisi, votre thème clair ou sombre et, le temps de la session, votre accord pour utiliser le serveur sécurisé. Vous pouvez les effacer à tout moment depuis les réglages de votre navigateur.',
+        ],
+      },
+      {
+        heading: 'Mesure d’audience et rapports d’erreurs',
+        body: [
+          'Nous pouvons compter les visites et l’utilisation des fonctionnalités (par exemple « une conversion de PNG en WebP a eu lieu ») avec un service de mesure d’audience sans cookies, qui ne conserve pas les adresses IP et ne nous fournit que des chiffres agrégés. Les noms de fichiers et tout ce qui pourrait vous identifier ne sont jamais transmis.',
+          'Quand le site ou le serveur rencontre une erreur, un rapport technique (l’erreur, la page, la version du navigateur) peut être envoyé à notre service de suivi des erreurs pour que nous puissions la corriger. Ces rapports ne contiennent ni fichier, ni nom de fichier, ni adresse IP.',
+        ],
+      },
+      {
+        heading: 'Prestataires',
+        body: [
+          'Ces entreprises traitent des données pour notre compte, uniquement pour faire fonctionner le service. Le tableau ci-dessous les présente avec le pays où les données sont traitées.',
+        ],
+        processors: true,
+      },
+      {
+        heading: 'Base légale et vos droits',
+        body: [
+          'Au sens du RGPD, la conversion sur notre serveur repose sur votre demande (vous la lancez et l’acceptez), et la protection contre les abus, les statistiques et les rapports d’erreurs sur notre intérêt légitime à fournir un service fiable.',
+          'Comme nous ne gardons ni compte ni profil, nous ne détenons en général aucune donnée qui vous identifie. Vous disposez néanmoins d’un droit d’accès, de rectification, d’effacement et d’opposition : écrivez à {email}. Vous pouvez aussi adresser une réclamation à la CNIL.',
+        ],
+      },
+      {
+        heading: 'Modifications',
+        body: [
+          'Si cette politique évolue, la nouvelle version est publiée ici avec sa date. Dernière mise à jour : {updated}.',
+        ],
+      },
+    ],
+  },
+  terms: {
+    title: 'Conditions d’utilisation',
+    description:
+      'Les règles d’ImgAlchemy : un convertisseur d’images gratuit et sans compte, vos droits sur vos fichiers, un usage loyal du serveur et nos limites.',
+    intro:
+      'ImgAlchemy est un convertisseur d’images gratuit, sans compte ni abonnement. En l’utilisant, vous acceptez ces conditions, volontairement simples.',
+    sections: [
+      {
+        heading: 'Le service',
+        body: [
+          'ImgAlchemy convertit des images d’un format à un autre, dans votre navigateur quand c’est possible et sur notre serveur sécurisé sinon. Il est proposé gratuitement, sans inscription, sans publicité et sans option payante.',
+          'Les conversions sur le serveur sont limitées à des fichiers de {maxMb} Mo et à {quota} conversions par jour et par connexion. Les conversions faites dans votre navigateur ne sont pas limitées.',
+        ],
+      },
+      {
+        heading: 'Vos fichiers',
+        body: [
+          'Vous conservez tous vos droits sur les fichiers que vous convertissez ; nous n’en revendiquons aucun. Il vous appartient d’avoir le droit de les utiliser. Les fichiers envoyés à notre serveur sont supprimés comme le décrit la politique de confidentialité, au plus tard au bout de {ttl} minutes : gardez vos propres copies.',
+        ],
+      },
+      {
+        heading: 'Usage loyal',
+        body: [
+          'Merci de ne pas :',
+          {
+            list: [
+              'convertir des contenus illicites ou qui portent atteinte aux droits d’autrui ;',
+              'contourner les limites, surcharger le serveur ou automatiser des requêtes à grande échelle ;',
+              'attaquer le service, sa sécurité ou les fichiers d’autres personnes.',
+            ],
+          },
+          'Nous pouvons bloquer sans préavis l’accès d’une connexion qui ne respecte pas ces règles.',
+        ],
+      },
+      {
+        heading: 'Absence de garantie',
+        body: [
+          'Nous faisons de notre mieux pour fournir des conversions fiables et fidèles, mais le service est fourni en l’état, sans garantie de disponibilité ni de résultat. Certains fichiers peuvent ne pas se convertir, et une conversion peut modifier l’aspect d’une image (formats avec perte, couleurs, métadonnées).',
+          'Dans les limites prévues par la loi, nous ne pouvons être tenus responsables des dommages indirects, pertes de données ou manques à gagner liés à l’utilisation du service. Rien dans ces conditions ne limite les droits dont vous disposez en tant que consommateur.',
+        ],
+      },
+      {
+        heading: 'Code source ouvert',
+        body: [
+          'Le code source d’ImgAlchemy est publié sous licence MIT sur GitHub. Le nom et le logo d’ImgAlchemy ne sont pas couverts par cette licence.',
+        ],
+      },
+      {
+        heading: 'Modifications et droit applicable',
+        body: [
+          'Ces conditions peuvent évoluer ; la version publiée ici s’applique à partir de sa date. Dernière mise à jour : {updated}. Elles sont régies par le droit français. Pour toute question, écrivez à {email}.',
+        ],
+      },
+    ],
+  },
+};
+
+export default fr;
