@@ -1,0 +1,48 @@
+import type { ConvertOptions, FormatId } from '@imgalchemy/formats';
+
+/** Engines that run on the device. */
+export type LocalEngine = 'native' | 'wasm';
+
+export interface ConvertRequest {
+  /** Encoded input. Transferred to the worker (not copied). */
+  input: ArrayBuffer;
+  from: FormatId;
+  to: FormatId;
+  engine: LocalEngine;
+  options: ConvertOptions;
+  /** Pre-decoded image, for inputs only the main thread can decode (SVG). Transferred. */
+  bitmap?: ImageBitmap;
+}
+
+export interface ConvertResult {
+  output: ArrayBuffer;
+  mime: string;
+  width: number;
+  height: number;
+  /** Pages in the input when it has several (multi-page TIFF): only the first is converted. */
+  pages?: number;
+  /** Frames in an animated input (GIF): only the first is converted. */
+  frames?: number;
+}
+
+/** Error codes shared with the API (section 9), so the UI translates both the same way. */
+export type EngineErrorCode =
+  | 'CORRUPT_FILE'
+  | 'UNSUPPORTED_PAIR'
+  | 'TOO_MANY_PIXELS'
+  | 'INTERNAL'
+  /** This device can't read the file, our server can (HEIC the browser refuses). */
+  | 'NEEDS_SERVER';
+
+export class EngineError extends Error {
+  constructor(
+    readonly code: EngineErrorCode,
+    message: string,
+  ) {
+    super(message);
+    this.name = 'EngineError';
+  }
+}
+
+export type WorkerResponse =
+  { ok: true; result: ConvertResult } | { ok: false; code: EngineErrorCode; message: string };

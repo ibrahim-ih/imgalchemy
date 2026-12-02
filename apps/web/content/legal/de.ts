@@ -1,0 +1,156 @@
+import type { LegalContent } from './types.ts';
+
+const de: LegalContent = {
+  privacy: {
+    title: 'Datenschutzerklärung',
+    description:
+      'Was mit deinen Bildern passiert: Umwandlung auf deinem Gerät, sicherer Server, Löschung nach spätestens 1 Stunde, ein Funktions-Cookie, kein Tracking.',
+    intro:
+      'ImgAlchemy hat keine Konten, fragt nach keiner E-Mail-Adresse und verkauft nichts. Hier steht genau, was mit deinen Bildern geschieht und welche wenigen Daten der Dienst zum Funktionieren braucht. ImgAlchemy ist ein privates, nicht kommerzielles Open-Source-Projekt; der Code ist öffentlich unter {repo}.',
+    sections: [
+      {
+        heading: 'Deine Bilder',
+        body: [
+          'Die meisten Umwandlungen laufen vollständig in deinem Browser: Die Datei wird auf deinem Gerät gelesen und umgewandelt und nie an uns gesendet. Der Konverter zeigt bei jeder Datei an, ob sie auf deinem Gerät bleibt oder unseren sicheren Server braucht.',
+          'Manche Formate lassen sich im Browser nicht umwandeln (Kamera-RAW, PSD, PDF, HEIC außerhalb von Safari, JPEG-XL-Ausgabe …). Dafür fragen wir dich, bevor etwas gesendet wird. Stimmst du zu, gelangt die Datei über eine verschlüsselte Verbindung auf unseren Server, wird sofort umgewandelt, und:',
+          {
+            list: [
+              'die Originaldatei wird gelöscht, sobald die Umwandlung abgeschlossen ist;',
+              'die umgewandelte Datei wird spätestens nach {ttl} Minuten gelöscht, und du kannst sie mit der Löschen-Schaltfläche auf ihrer Karte sofort entfernen;',
+              'Dateien werden unter zufälligen Namen gespeichert, nie unter ihrem ursprünglichen Namen, und niemand sieht sie sich an;',
+              'Standort, Kameradaten und andere Metadaten werden aus der umgewandelten Datei entfernt.',
+            ],
+          },
+          'Wir beanspruchen keinerlei Rechte an deinen Bildern und nutzen sie für nichts anderes als die gewünschte Umwandlung: keine Auswertung, kein Training, keine Weitergabe.',
+        ],
+      },
+      {
+        heading: 'Daten, die der Dienst braucht',
+        body: [
+          'Zum Schutz des Servers vor Missbrauch wird deine IP-Adresse eine Minute lang im Arbeitsspeicher verwendet, um die Anzahl der Anfragen zu begrenzen. Das kostenlose Tageslimit von {quota} Server-Umwandlungen wird über einen Hashwert deiner IP-Adresse gezählt, der mit einem täglich wechselnden Geheimnis gebildet wird. So lässt er sich weder auf dich zurückführen noch von einem Tag zum nächsten verknüpfen.',
+          'Unsere Server-Logs erfassen Fehler und technische Ereignisse. Sie enthalten nie deine Dateien, deren Namen, Download-Links oder deine IP-Adresse.',
+        ],
+      },
+      {
+        heading: 'Cookies und Speicher in deinem Browser',
+        body: [
+          'ImgAlchemy verwendet ein einziges Cookie, NEXT_LOCALE, und auch nur, wenn du über die Sprachauswahl eine Sprache wählst. Es merkt sich diese Wahl ein Jahr lang. Es ist technisch notwendig, deshalb gibt es kein Cookie-Banner. Werbe- oder Tracking-Cookies gibt es nicht.',
+          'Dein Browser speichert außerdem, nur auf deinem Gerät, deine Umwandlungseinstellungen, das zuletzt gewählte Format, dein helles oder dunkles Design und für die laufende Sitzung deine Zustimmung zur Nutzung des sicheren Servers. Du kannst diese Daten jederzeit in den Browsereinstellungen löschen.',
+        ],
+      },
+      {
+        heading: 'Reichweitenmessung und Fehlerberichte',
+        body: [
+          'Wir zählen gegebenenfalls Seitenaufrufe und die Nutzung von Funktionen (zum Beispiel „eine Umwandlung von PNG in WebP wurde durchgeführt“) mit einem Analysedienst, der keine Cookies setzt, keine IP-Adressen speichert und uns nur zusammengefasste Zahlen liefert. Dateinamen und alles, was dich identifizieren könnte, werden nie übertragen.',
+          'Tritt auf der Website oder dem Server ein Fehler auf, kann ein technischer Bericht (der Fehler, die Seite, die Browserversion) an unseren Dienst zur Fehlerüberwachung gesendet werden, damit wir ihn beheben können. Diese Berichte enthalten keine Dateien, keine Dateinamen und keine IP-Adressen.',
+        ],
+      },
+      {
+        heading: 'Dienstleister',
+        body: [
+          'Diese Unternehmen verarbeiten Daten in unserem Auftrag, ausschließlich um den Dienst bereitzustellen. Die Tabelle zeigt sie zusammen mit dem Land, in dem die Daten verarbeitet werden.',
+        ],
+        processors: true,
+      },
+      {
+        heading: 'Rechtsgrundlage und deine Rechte',
+        body: [
+          'Nach der DSGVO beruht die Umwandlung auf unserem Server auf deiner Anfrage (du startest sie und stimmst ihr zu); Missbrauchsschutz, Statistiken und Fehlerberichte beruhen auf unserem berechtigten Interesse an einem zuverlässigen Dienst.',
+          'Da wir weder Konten noch Profile speichern, haben wir in der Regel keine Daten, die dich identifizieren. Du hast dennoch das Recht auf Auskunft, Berichtigung, Löschung und Widerspruch: Schreib an {email}. Außerdem kannst du dich bei einer Datenschutzaufsichtsbehörde beschweren (in Frankreich bei der CNIL).',
+        ],
+      },
+      {
+        heading: 'Änderungen',
+        body: [
+          'Ändert sich diese Erklärung, wird die neue Fassung hier mit Datum veröffentlicht. Zuletzt aktualisiert: {updated}.',
+        ],
+      },
+    ],
+  },
+  terms: {
+    title: 'Nutzungsbedingungen',
+    description:
+      'Die Regeln für ImgAlchemy: ein kostenloser Bildkonverter ohne Konto, deine Rechte an deinen Dateien, faire Nutzung des Servers und unsere Grenzen.',
+    intro:
+      'ImgAlchemy ist ein kostenloser Bildkonverter ohne Konto und ohne Abo. Wenn du ihn nutzt, akzeptierst du diese bewusst einfach gehaltenen Bedingungen.',
+    sections: [
+      {
+        heading: 'Der Dienst',
+        body: [
+          'ImgAlchemy wandelt Bilder zwischen Formaten um, wenn möglich in deinem Browser, sonst auf unserem sicheren Server. Der Dienst ist kostenlos, ohne Registrierung, ohne Werbung und ohne kostenpflichtige Optionen.',
+          'Umwandlungen auf dem Server sind auf Dateien bis {maxMb} MB und {quota} Umwandlungen pro Tag und Verbindung begrenzt. Umwandlungen in deinem Browser sind unbegrenzt.',
+        ],
+      },
+      {
+        heading: 'Deine Dateien',
+        body: [
+          'Alle Rechte an den Dateien, die du umwandelst, bleiben bei dir; wir beanspruchen keine. Du bist dafür verantwortlich, sie nutzen zu dürfen. Dateien auf unserem Server werden wie in der Datenschutzerklärung beschrieben gelöscht, spätestens nach {ttl} Minuten: Behalte deine eigenen Kopien.',
+        ],
+      },
+      {
+        heading: 'Faire Nutzung',
+        body: [
+          'Bitte nicht:',
+          {
+            list: [
+              'rechtswidrige Inhalte oder Inhalte umwandeln, die Rechte anderer verletzen;',
+              'die Grenzen umgehen, den Server überlasten oder Anfragen in großem Umfang automatisieren;',
+              'den Dienst, seine Sicherheit oder die Dateien anderer angreifen.',
+            ],
+          },
+          'Wir können den Zugang einer Verbindung, die gegen diese Regeln verstößt, ohne Vorankündigung sperren.',
+        ],
+      },
+      {
+        heading: 'Keine Gewähr',
+        body: [
+          'Wir geben unser Bestes für zuverlässige und originalgetreue Umwandlungen, der Dienst wird aber so bereitgestellt, wie er ist, ohne Gewähr für Verfügbarkeit oder Ergebnis. Manche Dateien lassen sich vielleicht nicht umwandeln, und eine Umwandlung kann das Aussehen eines Bildes verändern (verlustbehaftete Formate, Farben, Metadaten).',
+          'Soweit gesetzlich zulässig, haften wir nicht für mittelbare Schäden, Datenverlust oder entgangenen Gewinn durch die Nutzung des Dienstes. Deine Rechte als Verbraucher werden durch diese Bedingungen nicht eingeschränkt.',
+        ],
+      },
+      {
+        heading: 'Open Source',
+        body: [
+          'ImgAlchemy ist ein privates, nicht kommerzielles Open-Source-Projekt einer Privatperson, keines Unternehmens. Der Quellcode ist unter der MIT-Lizenz unter {repo} veröffentlicht: Jeder kann nachvollziehen, wie es funktioniert. Name und Logo von ImgAlchemy fallen nicht unter diese Lizenz.',
+        ],
+      },
+      {
+        heading: 'Änderungen und anwendbares Recht',
+        body: [
+          'Diese Bedingungen können sich ändern; die hier veröffentlichte Fassung gilt ab ihrem Datum. Zuletzt aktualisiert: {updated}. Es gilt französisches Recht. Bei Fragen schreib an {email}.',
+        ],
+      },
+    ],
+  },
+  local: {
+    privacy: {
+      0: [
+        'Jede Umwandlung läuft vollständig in deinem Browser: Die Datei wird auf deinem Gerät gelesen und umgewandelt und nie an uns gesendet. Es gibt keinen Upload, also auch nichts, was wir speichern, ansehen oder löschen müssten.',
+        'Standort, Kameradaten und andere Metadaten werden aus der umgewandelten Datei entfernt.',
+        'Manche Formate brauchen mehr, als ein Browser kann (Kamera-RAW, PSD, PDF, HEIC außerhalb von Safari, JPEG-XL-Ausgabe). Sie sind als „demnächst“ angekündigt, und bis dahin wird nirgendwohin etwas gesendet.',
+      ],
+      1: [
+        'ImgAlchemy hat keinen Server, der deine Dateien empfängt. Wie bei jeder Website werden die Seiten von unserem Hoster und seinem Netzwerk ausgeliefert, die technische Daten wie deine IP-Adresse nur verarbeiten, um die Seiten bereitzustellen und vor Angriffen zu schützen.',
+      ],
+      2: [
+        'ImgAlchemy verwendet ein einziges Cookie, NEXT_LOCALE, und auch nur, wenn du über die Sprachauswahl eine Sprache wählst. Es merkt sich diese Wahl ein Jahr lang. Es ist technisch notwendig, deshalb gibt es kein Cookie-Banner. Werbe- oder Tracking-Cookies gibt es nicht.',
+        'Dein Browser speichert außerdem, nur auf deinem Gerät, deine Umwandlungseinstellungen, das zuletzt gewählte Format und dein helles oder dunkles Design. Du kannst diese Daten jederzeit in den Browsereinstellungen löschen.',
+      ],
+      5: [
+        'Nach der DSGVO beruhen Statistiken und Fehlerberichte auf unserem berechtigten Interesse an einem zuverlässigen Dienst. Deine Bilder verarbeiten wir nie.',
+        'Da wir weder Konten noch Profile speichern, haben wir keine Daten, die dich identifizieren. Du hast dennoch das Recht auf Auskunft, Berichtigung, Löschung und Widerspruch: Schreib an {email}. Außerdem kannst du dich bei einer Datenschutzaufsichtsbehörde beschweren (in Frankreich bei der CNIL).',
+      ],
+    },
+    terms: {
+      0: [
+        'ImgAlchemy wandelt Bilder in deinem Browser zwischen Formaten um. Der Dienst ist kostenlos, ohne Registrierung, ohne Werbung, ohne kostenpflichtige Optionen und ohne Limit.',
+        'Einige Formate, die einen Server brauchen (Kamera-RAW, PSD, PDF, JPEG-XL-Ausgabe …), folgen bald.',
+      ],
+      1: [
+        'Alle Rechte an den Dateien, die du umwandelst, bleiben bei dir; wir beanspruchen keine. Du bist dafür verantwortlich, sie nutzen zu dürfen. Deine Dateien bleiben auf deinem Gerät: Wir erhalten sie nie.',
+      ],
+    },
+  },
+};
+
+export default de;

@@ -1,0 +1,60 @@
+import type { Metadata } from 'next';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+
+import { Converter } from '@/components/Converter.tsx';
+import { JsonLd } from '@/components/JsonLd.tsx';
+import { LinkGrid, Section, pillClass } from '@/components/seo/Prose.tsx';
+import type { Locale } from '@/i18n/config.ts';
+import { Link } from '@/i18n/navigation.ts';
+import { alternatesFor } from '@/lib/alternates.ts';
+import { seoContent } from '@/lib/seo/content.ts';
+import { webApplication } from '@/lib/seo/jsonld.ts';
+import { LIVE_PAIRS } from '@/lib/seo/pairs.ts';
+
+export async function generateMetadata({ params }: PageProps<'/[locale]'>): Promise<Metadata> {
+  const { locale } = await params;
+  return { alternates: alternatesFor(locale as Locale, '/') };
+}
+
+/** The home page is the tool (section 3, rule 1): headline, drop zone, then the queue. */
+export default async function HomePage({ params }: PageProps<'/[locale]'>) {
+  const { locale } = await params;
+  setRequestLocale(locale as Locale);
+  const t = await getTranslations();
+  const { pairs } = await seoContent(locale as Locale);
+  const popular = LIVE_PAIRS.filter((p) => pairs[p.slug]);
+
+  return (
+    <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 px-4 py-6 sm:py-10">
+      <JsonLd
+        data={webApplication(locale as Locale, '/', 'ImgAlchemy', t('metadata.description'))}
+      />
+      <div className="flex flex-col items-center gap-2 text-center">
+        <h1 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+          {t('home.hero.title')}
+        </h1>
+        <p className="text-pretty text-zinc-600 dark:text-zinc-400">{t('home.hero.subtitle')}</p>
+        <p className="text-sm font-medium text-violet-900 dark:text-violet-200">
+          {t('home.hero.free')}
+        </p>
+      </div>
+      <Converter />
+      {popular.length > 0 && (
+        // Below the tool (spec §3 rule 12): links to the pair pages, crawlable without JavaScript.
+        <div className="mt-10 w-full">
+          <Section id="popular" title={t('seo.popular')}>
+            <LinkGrid>
+              {popular.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/${p.slug}`} className={pillClass}>
+                    {t('seo.pairLink', { from: p.fromLabel, to: p.toLabel })}
+                  </Link>
+                </li>
+              ))}
+            </LinkGrid>
+          </Section>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-time GitHub setup for ImgAlchemy (PROJECT_PROMPT.md section 17.4).
+# One-time GitHub setup for ImgAlchemy (spec §17.4).
 # Requires: gh CLI authenticated with admin rights on the repo.
 # Usage: scripts/github-setup.sh <owner>/<repo>
 set -euo pipefail

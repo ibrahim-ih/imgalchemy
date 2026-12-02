@@ -1,0 +1,62 @@
+@import 'tailwindcss';
+
+/* Dark mode follows the `dark` class set by THEME_INIT_SCRIPT / ThemeToggle. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-accent: #6d28d9;
+  --color-accent-light: #a855f7;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --radius-card: 12px;
+  --radius-input: 8px;
+}
+
+:lang(ar) {
+  --font-sans: var(--font-noto-arabic), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Format chip colors come from the registry as inline CSS variables. */
+.format-chip {
+  background-color: color-mix(in srgb, var(--chip) 14%, transparent);
+  color: color-mix(in srgb, var(--chip) 50%, black);
+}
+
+.dark .format-chip {
+  background-color: color-mix(in srgb, var(--chip) 22%, transparent);
+  color: color-mix(in srgb, var(--chip) 60%, white);
+}
+
+/* Overall conversion progress: accent bar on a neutral track, in both themes. */
+.progress {
+  appearance: none;
+  border: 0;
+  border-radius: 9999px;
+  overflow: hidden;
+  background-color: var(--color-zinc-200);
+  accent-color: var(--color-accent);
+}
+
+.progress::-webkit-progress-bar {
+  background-color: var(--color-zinc-200);
+}
+
+.progress::-webkit-progress-value {
+  background-color: var(--color-accent);
+  transition: inline-size 200ms;
+}
+
+.progress::-moz-progress-bar {
+  background-color: var(--color-accent);
+}
+
+.dark .progress,
+.dark .progress::-webkit-progress-bar {
+  background-color: var(--color-zinc-700);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress::-webkit-progress-value {
+    transition: none;
+  }
+}

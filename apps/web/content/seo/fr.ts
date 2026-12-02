@@ -1,0 +1,11 @@
+import type { SeoContent } from '@/lib/seo/content.ts';
+
+import { formats } from './fr/formats.ts';
+import { hubs } from './fr/hubs.ts';
+import { local } from './fr/local.ts';
+import { pairs } from './fr/pairs.ts';
+
+/** French SEO content, written for French readers rather than translated line by line. */
+const fr: SeoContent = { pairs, formats, hubs, local };
+
+export default fr;

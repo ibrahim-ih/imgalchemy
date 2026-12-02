@@ -1,0 +1,858 @@
+import type { SeoContent } from '@/lib/seo/content.ts';
+
+const UPDATED = '2026-11-30';
+
+export const pairs: SeoContent['pairs'] = {
+  'heic-to-jpg': {
+    title: 'HEIC to JPG Converter — Free & Private',
+    description:
+      'Convert iPhone HEIC photos to JPG for free. In Safari it happens on your device; elsewhere our secure server deletes them within an hour.',
+    answer:
+      'To convert HEIC to JPG, drop your iPhone photos on ImgAlchemy and download the JPGs. It is free and needs no sign-up; in Safari your photos never leave your device, and other browsers use our secure server, which deletes them within an hour.',
+    explainer: [
+      'HEIC is the format iPhones and iPads have used for photos since iOS 11 in 2017. It stores the picture with the HEVC (H.265) video codec, so a photo usually takes about half the space of a JPEG of similar quality. The catch is support: Windows needs an extra extension to open it, many websites refuse it at upload, and older apps simply show an error.',
+      'JPG (JPEG) is the opposite trade-off. It dates from 1992, it is less efficient, and it opens absolutely everywhere: every phone, computer, browser, printer kiosk and photo service.',
+      'Converting HEIC to JPG is therefore the safe choice when you send photos to someone, upload them to a form or a marketplace, or keep them in a library that has to last. ImgAlchemy keeps the orientation of your photos, removes the location and camera metadata by default, and lets you set the JPG quality (82 by default, a good balance between size and detail). Safari on Mac and iPhone can read HEIC itself, so the conversion runs on your device; in other browsers we ask before sending the files to our server.',
+    ],
+    faq: [
+      {
+        q: 'How do I convert HEIC to JPG on Windows?',
+        a: 'Open this page in any browser, drop the HEIC files and download the JPGs. Windows does not need the HEIF extension for this, because the conversion is done for you, either in the browser or on our secure server.',
+      },
+      {
+        q: 'Does converting HEIC to JPG lose quality?',
+        a: 'A little, because JPG compresses differently, but at the default quality of 82 the difference is hard to see. Raise the quality in Settings if you plan to edit or print the photos.',
+      },
+      {
+        q: 'Is it safe to convert HEIC photos online?',
+        a: 'In Safari the photos never leave your device. In other browsers they go to our server only after you agree, are converted right away, and are deleted within an hour. Location data is removed by default.',
+      },
+      {
+        q: 'Can I convert many HEIC photos at once?',
+        a: 'Yes. Drop a whole folder or select hundreds of photos; they convert one after another and you can download them together as a ZIP.',
+      },
+      {
+        q: 'Why are my iPhone photos HEIC?',
+        a: 'Because "High Efficiency" is the default camera format on iPhone. You can switch to "Most Compatible" in Settings > Camera > Formats to take JPGs directly.',
+      },
+    ],
+    updated: UPDATED,
+  },
+  'heic-to-png': {
+    title: 'HEIC to PNG Converter — Free & Private',
+    description:
+      'Turn iPhone HEIC photos into lossless PNG files, free and without sign-up. On your device in Safari, deleted within an hour elsewhere.',
+    answer:
+      'To convert HEIC to PNG, drop the photos on ImgAlchemy, keep PNG selected and download the files. It is free; Safari converts on your device, and other browsers use our secure server only after you agree.',
+    explainer: [
+      'HEIC photos come from iPhones and iPads and are compressed with HEVC, which keeps them small but makes them hard to open outside Apple devices. PNG is a lossless format: once your photo is in PNG, saving it again or editing it never adds new compression artifacts.',
+      'That makes PNG the better target when the photo is a starting point rather than a final result: a screenshot of your phone to annotate, a picture you will retouch in an editor, an image for a design mock-up, or a cut-out that needs transparency later. The price is size. A PNG of a photo is often several times larger than the same photo as JPG, because lossless compression cannot discard the fine noise that real photos contain.',
+      'If you only want to share or upload your photos, HEIC to JPG is usually the better choice. If you want to keep every pixel exactly as decoded, choose PNG. ImgAlchemy keeps the orientation and removes location metadata, and you can turn on OxiPNG optimization in Settings to shave off extra bytes without any loss.',
+    ],
+    faq: [
+      {
+        q: 'Is PNG better than JPG for iPhone photos?',
+        a: 'PNG keeps every pixel but makes much bigger files. For sharing, JPG is enough; for editing, design work or archiving a decoded master copy, PNG is safer.',
+      },
+      {
+        q: 'Why is my PNG so much bigger than the HEIC?',
+        a: 'HEIC uses modern lossy compression and PNG is lossless. Photos have a lot of fine detail that lossless compression has to keep, so the file grows.',
+      },
+      {
+        q: 'Can I convert HEIC to PNG without uploading?',
+        a: 'Yes in Safari on Mac, iPhone and iPad, which decodes HEIC itself. Other browsers cannot read HEIC, so the photos go to our secure server after you agree, and are deleted within an hour.',
+      },
+      {
+        q: 'Does the PNG keep transparency?',
+        a: 'Camera photos have no transparent areas, so there is nothing to keep. If the HEIC image has an alpha channel, the PNG keeps it.',
+      },
+    ],
+    updated: UPDATED,
+  },
+  'webp-to-jpg': {
+    title: 'WebP to JPG Converter — Free & Private',
+    description:
+      'Convert WebP images to JPG in your browser: free, no sign-up, no upload. Batch convert and download everything as a ZIP.',
+    answer:
+      'To convert WebP to JPG, drop the images on ImgAlchemy and download the JPGs. It is free, has no limit, and your images never leave your device.',
+    explainer: [
+      'WebP is the format Google released in 2010 to make web pages lighter. Today every major browser displays it, which is why so many images you save from websites end up as .webp files. Outside the browser it is another story: some photo editors, older Office versions, printing services and upload forms still reject it.',
+      'JPG is the universal fallback. It is slightly bigger than WebP for the same quality, but nobody will ask you what it is. Converting WebP to JPG is the quickest way to make a downloaded image usable in a document, an email attachment, a print order or a site that only accepts JPG.',
+      'One thing to know: JPG has no transparency. If the WebP has transparent areas, as logos and stickers often do, they are filled with white by default; you can pick another background color in Settings. If you need to keep transparency, convert WebP to PNG instead. Animated WebP files are converted to a still JPG of their first frame.',
+    ],
+    faq: [
+      {
+        q: 'How do I save a WebP image as JPG?',
+        a: 'Save the image, drop the .webp file here and download the JPG. Your browser does the conversion, so it works on Windows, Mac, Linux, Android and iPhone.',
+      },
+      {
+        q: 'Why do websites use WebP instead of JPG?',
+        a: 'WebP files are usually 25–35 % smaller than JPGs of similar quality, according to Google, so pages load faster.',
+      },
+      {
+        q: 'What happens to transparent areas when converting WebP to JPG?',
+        a: 'JPG cannot store transparency, so those areas get a background color: white by default, or any color you choose in Settings.',
+      },
+      {
+        q: 'Does converting WebP to JPG reduce quality?',
+        a: 'Very slightly. At the default quality of 82 you will not see a difference on screen; use a higher value for printing.',
+      },
+    ],
+    updated: UPDATED,
+  },
+  'webp-to-png': {
+    title: 'WebP to PNG Converter — Free & Private',
+    description:
+      'Convert WebP to PNG and keep transparency, right in your browser. Free, no sign-up, nothing uploaded, batch download as ZIP.',
+    answer:
+      'To convert WebP to PNG, drop the images on ImgAlchemy, choose PNG and download the files. Transparency is kept, it is free, and nothing leaves your device.',
+    explainer: [
+      'WebP images can be lossy or lossless, and both kinds can carry transparency. PNG is the long-established lossless format that every editor, design tool and operating system understands, which makes it the natural target when a WebP needs to be edited.',
+      'This conversion is the right one for logos, icons, stickers, screenshots and graphics with sharp edges or transparent backgrounds. Converting a lossless WebP to PNG keeps every pixel. Converting a lossy WebP freezes it as it is: PNG cannot restore details the WebP compression already removed, but it will not add new artifacts either, however often you save it.',
+      'Expect bigger files. PNG compression is efficient for flat colors and text but much less so for photos, so a WebP photo can grow several times when turned into PNG. If the image is a photo and you only need compatibility, WebP to JPG gives a smaller file. In Settings you can turn on OxiPNG optimization, which recompresses the PNG losslessly to make it smaller.',
+    ],
+    faq: [
+      {
+        q: 'Does WebP to PNG keep transparency?',
+        a: 'Yes. Transparent and semi-transparent areas are kept exactly, which is the main reason to choose PNG over JPG.',
+      },
+      {
+        q: 'Why is the PNG bigger than the WebP?',
+        a: 'WebP compresses better, especially in lossy mode. PNG is lossless and stores more data, so the same image takes more space.',
+      },
+      {
+        q: 'Can I convert animated WebP to PNG?',
+        a: 'You get a PNG of the first frame. PNG itself has no widely supported animation, so for moving images convert WebP to GIF instead.',
+      },
+      {
+        q: 'Is the conversion done on my computer?',
+        a: 'Yes. Your browser decodes the WebP and writes the PNG locally; the file is never uploaded.',
+      },
+    ],
+    updated: UPDATED,
+  },
+  'png-to-jpg': {
+    title: 'PNG to JPG Converter — Free & Private',
+    description:
+      'Shrink PNG images by converting them to JPG in your browser. Free, unlimited, no upload. Choose quality and background color.',
+    answer:
+      'To convert PNG to JPG, drop your PNG files on ImgAlchemy and download the JPGs. It is free, unlimited, and the images never leave your device.',
+    explainer: [
+      'PNG stores images without loss, which is perfect for screenshots, diagrams and graphics with text, but heavy for photos. A photo saved as PNG is often three to five times larger than the same photo as a good-quality JPG, and that weight shows up in slow pages, full mailboxes and upload limits.',
+      'Converting PNG to JPG trades a small, usually invisible loss of detail for a much smaller file. It makes sense for photos, scans and screenshots of photos you want to email, upload or publish. For images made of flat colors and sharp text, JPG compression can create faint halos around letters; keep those as PNG, or try PNG to WebP, which handles both cases well.',
+      'Transparency is the other difference. JPG has none, so transparent pixels are filled with a background color, white by default. ImgAlchemy lets you choose that color and the JPG quality, and uses MozJPEG with progressive encoding by default, which gives smaller files at the same quality than most image editors.',
+    ],
+    faq: [
+      {
+        q: 'How much smaller is JPG than PNG?',
+        a: 'For photos, often 3 to 5 times smaller at quality 82. For screenshots with large flat areas the gain is smaller, and PNG can even win.',
+      },
+      {
+        q: 'What happens to the transparent background?',
+        a: 'It becomes white by default. Pick any other background color in Settings before converting.',
+      },
+      {
+        q: 'Is PNG to JPG lossless?',
+        a: 'No, JPG is a lossy format. At high quality the loss is not visible, but if you need an exact copy keep the PNG.',
+      },
+      {
+        q: 'Can I convert PNG to JPG on my phone?',
+        a: 'Yes. Open this page on Android or iPhone, choose the images from your gallery and download the JPGs; the conversion runs on the phone.',
+      },
+    ],
+    updated: UPDATED,
+  },
+  'jpg-to-png': {
+    title: 'JPG to PNG Converter — Free & Private',
+    description:
+      'Convert JPG photos to lossless PNG in your browser, for editing or design work. Free, no sign-up, no upload, batch ZIP download.',
+    answer:
+      'To convert JPG to PNG, drop the JPG files on ImgAlchemy, choose PNG and download the results. It is free and the conversion happens entirely on your device.',
+    explainer: [
+      'People convert JPG to PNG for two reasons: a tool or a template only accepts PNG, or the image is going to be edited several times. Each time a JPG is saved it is compressed again and loses a bit more detail; a PNG can be edited and saved over and over without that generation loss.',
+      'What the conversion cannot do is bring back quality. The PNG is an exact copy of the decoded JPG, including any compression artifacts already in it, and it does not create transparency by itself: the background stays as it was. To get a transparent background you would cut the subject out in an editor after converting.',
+      'The PNG will be larger than the JPG, sometimes much larger for photos, because it stores every pixel without loss. If the goal is a smaller or more modern file rather than editing, JPG to WebP or JPG to AVIF will serve you better. In Settings, OxiPNG optimization can reduce the PNG size a little further without touching a single pixel.',
+    ],
+    faq: [
+      {
+        q: 'Does converting JPG to PNG improve quality?',
+        a: 'No. The PNG keeps the JPG exactly as it is, artifacts included. It only stops further losses when you edit and save again.',
+      },
+      {
+        q: 'Will the PNG have a transparent background?',
+        a: 'No. A JPG has no transparency, so the converted PNG has the same opaque background. Remove the background in an editor afterwards if you need it.',
+      },
+      {
+        q: 'Why is my PNG larger than the JPG?',
+        a: 'PNG compression is lossless, so it keeps all the fine detail of the photo, which takes more space than JPG’s lossy compression.',
+      },
+      {
+        q: 'How do I convert several JPGs to PNG at once?',
+        a: 'Select or drop all the files together. They convert in parallel and you can download them in one ZIP.',
+      },
+    ],
+    updated: UPDATED,
+  },
+  'png-to-webp': {
+    title: 'PNG to WebP Converter — Free & Private',
+    description:
+      'Make PNG images lighter for the web: convert to WebP in your browser, with transparency. Free, unlimited, nothing uploaded.',
+    answer:
+      'To convert PNG to WebP, drop your PNGs on ImgAlchemy and download the WebP files. It is free, keeps transparency, and runs entirely in your browser.',
+    explainer: [
+      'WebP was designed to replace both JPG and PNG on the web. In lossless mode it is typically around a quarter smaller than PNG, and in lossy mode it can make a PNG photo many times lighter while still supporting transparency, which JPG cannot do.',
+      'That combination makes PNG to WebP the classic optimization for websites: product photos on white or transparent backgrounds, illustrations, banners and screenshots. Smaller images mean faster pages, better Core Web Vitals and less bandwidth, and every current browser displays WebP.',
+      'ImgAlchemy uses lossy WebP at quality 80 by default, a good fit for photos and most graphics. For logos, text and pixel art, turn on Lossless in Settings to keep every pixel, and raise the effort setting to squeeze a few more bytes at the cost of a slower conversion. Keep your original PNGs if you might need them for print or for apps that still do not open WebP.',
+    ],
+    faq: [
+      {
+        q: 'Is WebP better than PNG?',
+        a: 'For the web, usually yes: smaller files with transparency. PNG remains more compatible with older software and print workflows.',
+      },
+      {
+        q: 'Does PNG to WebP keep transparency?',
+        a: 'Yes, in both lossy and lossless WebP. Semi-transparent edges are kept too.',
+      },
+      {
+        q: 'Should I use lossless or lossy WebP?',
+        a: 'Lossy for photos and most images; lossless for logos, text, screenshots and pixel art where every pixel matters.',
+      },
+      {
+        q: 'Do all browsers support WebP?',
+        a: 'Yes, Chrome, Edge, Firefox and Safari (since version 14) all display WebP.',
+      },
+    ],
+    updated: UPDATED,
+  },
+  'jpg-to-webp': {
+    title: 'JPG to WebP Converter — Free & Private',
+    description:
+      'Convert JPG photos to WebP for faster websites, free and in your browser. No upload, no limit, quality control, ZIP download.',
+    answer:
+      'To convert JPG to WebP, drop your photos on ImgAlchemy and download the WebP files. It is free, has no limit, and the photos never leave your device.',
+    explainer: [
+      'Google reports that WebP images are about 25–35 % smaller than JPGs of comparable quality. On a page full of photos that is a real saving in loading time, mobile data and hosting costs, which is why performance tools like Lighthouse suggest serving images in WebP.',
+      'Converting JPG to WebP re-encodes the photo, so start from the best JPG you have, ideally the original from the camera or the export from your editor rather than an image that has already been compressed several times. At quality 80, the default, most people cannot tell the WebP from the JPG on screen.',
+      'WebP is meant for publishing: websites, online shops, blogs and apps. For sending photos to people or printing, JPG is still the more compatible format, so keep the originals. If you are optimizing a site and your audience uses recent browsers, compare with JPG to AVIF, which often goes even smaller.',
+    ],
+    faq: [
+      {
+        q: 'How much smaller is WebP than JPG?',
+        a: 'Usually 25–35 % at similar visual quality, depending on the photo. Try a few quality settings to find your balance.',
+      },
+      {
+        q: 'Does converting JPG to WebP lose quality?',
+        a: 'It is a second lossy compression, but at quality 80 the difference is not visible in normal viewing.',
+      },
+      {
+        q: 'Is WebP good for SEO?',
+        a: 'Lighter images make pages faster, and speed is part of the page experience Google measures. The format itself is not a ranking factor.',
+      },
+      {
+        q: 'Can I convert JPG to WebP in bulk?',
+        a: 'Yes. Drop a folder of photos; they convert in parallel in your browser and download together as a ZIP.',
+      },
+    ],
+    updated: UPDATED,
+  },
+  'avif-to-jpg': {
+    title: 'AVIF to JPG Converter — Free & Private',
+    description:
+      'Open AVIF images anywhere by converting them to JPG. Free, in your browser, no sign-up and no upload. Batch ZIP download.',
+    answer:
+      'To convert AVIF to JPG, drop the AVIF files on ImgAlchemy and download the JPGs. It is free, and the conversion happens on your device, without upload.',
+    explainer: [
+      'AVIF is a recent image format based on the AV1 video codec, published by the Alliance for Open Media in 2019. It is remarkably efficient, often smaller than WebP for the same quality, and modern browsers display it. That is why more and more websites serve AVIF, and why images you save from the web sometimes turn out to be .avif files.',
+      'The problem appears once the image leaves the browser. Many photo viewers, office suites, older phones, printing services and upload forms cannot open AVIF yet. Converting it to JPG gives you a file that works everywhere, at the cost of a larger size.',
+      'Like JPG, AVIF is mostly used as a lossy format, so the conversion does not lose much more than what the AVIF already lost. AVIF can also hold transparency, which JPG cannot: transparent areas are filled with white by default, or with the color you choose in Settings. If you need to keep transparency, convert AVIF to PNG instead.',
+    ],
+    faq: [
+      {
+        q: 'Why can’t I open an AVIF file?',
+        a: 'Support outside browsers is still patchy, especially in older Windows apps and photo editors. Converting to JPG makes the image readable everywhere.',
+      },
+      {
+        q: 'Is AVIF better than JPG?',
+        a: 'For compression, yes: AVIF files are often half the size of a JPG at similar quality. JPG wins on compatibility.',
+      },
+      {
+        q: 'Does AVIF to JPG work on iPhone?',
+        a: 'Yes. Safari supports AVIF since iOS 16, and older devices use our built-in decoder, so the conversion runs on the phone.',
+      },
+      {
+        q: 'What happens to transparency?',
+        a: 'JPG has none, so transparent pixels get a background color, white by default. Use AVIF to PNG to keep it.',
+      },
+    ],
+    updated: UPDATED,
+  },
+  'avif-to-png': {
+    title: 'AVIF to PNG Converter — Free & Private',
+    description:
+      'Convert AVIF to PNG and keep transparency, directly in your browser. Free, no sign-up, nothing uploaded, ZIP for batches.',
+    answer:
+      'To convert AVIF to PNG, drop the AVIF images on ImgAlchemy, select PNG and download the files. Transparency is kept and the conversion stays on your device.',
+    explainer: [
+      'AVIF can store transparent images with excellent compression, which makes it popular for stickers, product cut-outs and illustrations on modern websites. Editing tools and design apps are another matter: many still cannot open AVIF, while PNG works in all of them.',
+      'Converting AVIF to PNG gives you a lossless copy of the decoded image, alpha channel included. From there you can edit, layer and save as many times as you like without adding compression artifacts. Details the AVIF encoder already discarded cannot come back, but nothing more is lost.',
+      'Expect the PNG to be much bigger than the AVIF; that is the cost of lossless storage. For a file that is only meant to be viewed or shared, AVIF to JPG is lighter, but it drops transparency. Our converter reads AVIF with your browser’s own decoder when it has one, and with a built-in decoder otherwise, so it works in every browser.',
+    ],
+    faq: [
+      {
+        q: 'Does AVIF to PNG keep the transparent background?',
+        a: 'Yes. The alpha channel is copied to the PNG, including soft semi-transparent edges.',
+      },
+      {
+        q: 'Which is better, AVIF or PNG?',
+        a: 'AVIF is far smaller, PNG is lossless and universally supported. Use AVIF to publish and PNG to edit.',
+      },
+      {
+        q: 'Can I convert AVIF to PNG in Windows Paint?',
+        a: 'Only with extra codecs installed. This page converts in any browser without installing anything.',
+      },
+      {
+        q: 'Is my image uploaded?',
+        a: 'No. The AVIF is decoded and the PNG written inside your browser.',
+      },
+    ],
+    updated: UPDATED,
+  },
+  'jpg-to-avif': {
+    title: 'JPG to AVIF Converter — Free & Private',
+    description:
+      'Compress JPG photos to AVIF for very light web images. Free, in your browser, no upload. Choose quality and speed.',
+    answer:
+      'To convert JPG to AVIF, drop your photos on ImgAlchemy, select AVIF and download the files. It is free and the encoding runs on your device.',
+    explainer: [
+      'AVIF is one of the most efficient image formats available. Built on the royalty-free AV1 codec, it often produces files around half the size of a JPG of similar visual quality, and it keeps smooth gradients and skies cleaner than JPG at low sizes. Chrome, Edge, Firefox and Safari 16 and later all display it.',
+      'Converting JPG to AVIF is therefore a strong optimization for photo-heavy websites, galleries and online shops. It is a second lossy compression, so start from the highest-quality JPG you have. The default quality of 60 on our AVIF scale gives results comparable to a good JPG; raise it for detailed images.',
+      'AVIF encoding is demanding. The conversion runs in background workers so the page stays responsive, but large batches take longer than WebP. The effort setting trades speed for smaller files. Keep your JPG originals: AVIF is for publishing, and older software cannot open it.',
+    ],
+    faq: [
+      {
+        q: 'How much smaller is AVIF than JPG?',
+        a: 'Often around 50 %, sometimes more, at similar visual quality. The exact gain depends on the photo and the settings.',
+      },
+      {
+        q: 'Why is AVIF conversion slower than WebP?',
+        a: 'The AV1 encoder searches harder for an efficient result. Lower the effort setting for faster, slightly larger files.',
+      },
+      {
+        q: 'Is AVIF supported on iPhone?',
+        a: 'Yes, Safari has displayed AVIF since iOS 16 and macOS Ventura.',
+      },
+      {
+        q: 'Should I use AVIF or WebP for my website?',
+        a: 'AVIF usually wins on size, WebP on encoding speed and support in older browsers. Many sites serve AVIF with a WebP or JPG fallback.',
+      },
+    ],
+    updated: UPDATED,
+  },
+  'png-to-avif': {
+    title: 'PNG to AVIF Converter — Free & Private',
+    description:
+      'Convert PNG to AVIF and cut image size while keeping transparency. Free, in your browser, no sign-up and no upload.',
+    answer:
+      'To convert PNG to AVIF, drop your PNG files on ImgAlchemy, select AVIF and download the results. Transparency is kept and the files never leave your device.',
+    explainer: [
+      'PNG is lossless and widely supported, but large. AVIF supports transparency too, with modern AV1 compression, so a PNG illustration, product cut-out or screenshot can become a fraction of its size while keeping its transparent background.',
+      'The gain is most dramatic for photographic PNGs, which compress poorly without loss. For flat graphics with text the AVIF is still smaller, but check the result at your chosen quality: very low settings can soften thin lines. For logos and icons that must stay pixel-perfect, PNG to WebP in lossless mode is the safer optimization.',
+      'AVIF is aimed at websites and apps; every current browser displays it, but many desktop programs do not open it yet, so keep the PNG originals. The encoder runs in background workers in your browser, so even large batches do not freeze the page.',
+      'A typical use is a product catalogue: hundreds of cut-out photos on transparent backgrounds, which AVIF can make several times lighter than the original PNG files.',
+    ],
+    faq: [
+      {
+        q: 'Does AVIF support transparency like PNG?',
+        a: 'Yes. AVIF has a full alpha channel, so transparent backgrounds survive the conversion.',
+      },
+      {
+        q: 'Is PNG to AVIF lossless?',
+        a: 'No, our AVIF output is lossy. At the default quality the difference is hard to see, but keep the PNG if you need an exact copy.',
+      },
+      {
+        q: 'How do I make my website images smaller?',
+        a: 'Convert PNG and JPG images to AVIF or WebP, resize them to the size they are displayed at, and keep originals for editing.',
+      },
+      {
+        q: 'Will AVIF files open in Photoshop?',
+        a: 'Only in recent versions or with plug-ins. Keep the PNG for editing and use AVIF for publishing.',
+      },
+    ],
+    updated: UPDATED,
+  },
+  'png-to-ico': {
+    title: 'PNG to ICO Converter — Favicons, Free',
+    description:
+      'Create a multi-size ICO favicon from a PNG in your browser: 16, 32, 48 and 256 px in one file. Free, no upload.',
+    answer:
+      'To convert PNG to ICO, drop a square PNG on ImgAlchemy and download the ICO file, which contains the 16, 32, 48 and 256-pixel sizes. It is free and runs in your browser.',
+    explainer: [
+      'ICO is the icon format of Windows and the traditional format of the favicon.ico file that browsers look for at the root of a website. Its particularity is that one file holds several sizes of the same icon, so each place it appears, a browser tab, a shortcut or the taskbar, can use the size that looks sharpest.',
+      'ImgAlchemy builds that file from your PNG: it fits the image into a transparent square for each size and stores each size as a PNG inside the ICO, which every modern system supports. By default you get 16, 32, 48 and 256 pixels; you can choose a smaller set in Settings.',
+      'Start from a square PNG of at least 256×256 with a transparent background, and keep the design simple: at 16 pixels fine text and thin lines disappear. Modern sites usually add PNG icons and an SVG favicon declared in the HTML, but a favicon.ico at the root remains the most widely understood fallback.',
+    ],
+    faq: [
+      {
+        q: 'What size should a favicon PNG be?',
+        a: 'Start from a square PNG of at least 256×256 pixels. The ICO includes smaller versions generated from it.',
+      },
+      {
+        q: 'Which sizes are inside the ICO file?',
+        a: '16, 32, 48 and 256 pixels by default. Settings offers smaller sets, such as 16, 32 and 48.',
+      },
+      {
+        q: 'Does the ICO keep transparency?',
+        a: 'Yes. Each size is stored as a PNG inside the ICO, alpha channel included.',
+      },
+      {
+        q: 'How do I add a favicon.ico to my website?',
+        a: 'Put the file at the root of your site as /favicon.ico. Browsers request it automatically; you can also declare it with a link rel="icon" tag.',
+      },
+    ],
+    updated: UPDATED,
+  },
+  'svg-to-png': {
+    title: 'SVG to PNG Converter — Free & Private',
+    description:
+      'Rasterize SVG files to PNG with transparency, safely in your browser. Free, no sign-up, nothing uploaded, batch ZIP download.',
+    answer:
+      'To convert SVG to PNG, drop the SVG files on ImgAlchemy and download the PNGs. Transparency is kept and the files are converted in your browser.',
+    explainer: [
+      'SVG describes an image with shapes and text rather than pixels, so it stays sharp at any size. That is perfect for logos and icons on the web, but many places still want a bitmap: social networks, email signatures, presentation software, app stores and older editors.',
+      'Converting SVG to PNG renders the drawing into pixels at the size defined in the SVG, keeping transparent areas transparent. PNG is the right target because it is lossless: edges and flat colors stay crisp, with none of the halos JPG would add around them.',
+      'For safety, the SVG is drawn the way an image tag draws it: scripts inside the file never run and external images or fonts are never fetched. That also means an SVG relying on web fonts loaded from elsewhere shows a fallback font; converting the text to outlines in your design tool avoids it. Files without a declared size are rendered 1024 pixels wide.',
+    ],
+    faq: [
+      {
+        q: 'What size will the PNG be?',
+        a: 'The width and height declared in the SVG. Files without a size are rendered 1024 pixels wide, keeping their proportions.',
+      },
+      {
+        q: 'Does SVG to PNG keep the transparent background?',
+        a: 'Yes. Areas with no fill stay transparent in the PNG.',
+      },
+      {
+        q: 'Why does my text look different in the PNG?',
+        a: 'External web fonts are not loaded, for safety. Convert text to outlines in your editor, or embed the font in the SVG.',
+      },
+      {
+        q: 'Is it safe to convert an SVG file?',
+        a: 'Yes. The SVG is rendered like an image, so any script it contains never runs, and nothing is uploaded.',
+      },
+    ],
+    updated: UPDATED,
+  },
+  'gif-to-webp': {
+    title: 'GIF to WebP Converter — Free & Private',
+    description:
+      'Convert GIF images to lighter WebP files in your browser. Free, no sign-up, no upload. Batch convert and download as ZIP.',
+    answer:
+      'To convert GIF to WebP, drop the GIF files on ImgAlchemy and download the WebP images. It is free and runs on your device.',
+    explainer: [
+      'GIF dates back to 1987. It is limited to 256 colors per frame and compresses poorly, which is why GIF files are often surprisingly heavy. WebP supports millions of colors and full transparency, and is usually much lighter.',
+      'ImgAlchemy currently converts the first frame of a GIF to WebP. For still GIFs, such as old logos, buttons and simple graphics, that is all you need: the WebP looks the same or better and is lighter. For an animated GIF the result is a still image of its first frame, and the file card says so; keeping animations is planned for our secure server.',
+      'WebP is displayed by every current browser, so the converted images can go straight onto a website. For graphics with flat colors and text, turn on Lossless in Settings to keep the edges crisp.',
+      'Static GIF buttons, badges and old banners are good candidates: the WebP keeps their look, supports semi-transparent edges, and loads faster on mobile connections.',
+    ],
+    faq: [
+      {
+        q: 'Is WebP smaller than GIF?',
+        a: 'Almost always, often several times smaller for still images, with more colors available.',
+      },
+      {
+        q: 'Does GIF to WebP keep the animation?',
+        a: 'Not yet: the first frame is converted and the file card tells you when a GIF was animated.',
+      },
+      {
+        q: 'Does WebP keep GIF transparency?',
+        a: 'Yes, and better: WebP supports semi-transparent pixels, while GIF only has fully transparent ones.',
+      },
+      {
+        q: 'Can I use WebP instead of GIF on my website?',
+        a: 'Yes, every current browser displays WebP, and lighter images make pages faster.',
+      },
+    ],
+    updated: UPDATED,
+  },
+  'webp-to-gif': {
+    title: 'WebP to GIF Converter — Free & Private',
+    description:
+      'Convert WebP images to GIF for apps and old software that need it. Free, in your browser, no upload. Choose the color count.',
+    answer:
+      'To convert WebP to GIF, drop the WebP files on ImgAlchemy, select GIF and download the results. It is free and the conversion stays on your device.',
+    explainer: [
+      'GIF is old and limited, yet some places still accept nothing else: messaging apps and forums that take GIF but not WebP, legacy content management systems, email newsletters, and software from before WebP existed. Converting WebP to GIF is a compatibility move.',
+      'The main limit is color. A GIF can hold at most 256 colors, so ImgAlchemy builds the best palette it can for your image; photos may show some banding, while logos, icons and flat illustrations convert cleanly. You can reduce the number of colors in Settings to make the file smaller.',
+      'Transparency is kept, but GIF only knows fully transparent or fully opaque pixels, so soft edges become hard. An animated WebP is converted to a still GIF of its first frame for now. For photos you need to share widely, WebP to JPG gives a better-looking and smaller result.',
+      'For stickers and simple graphics with a handful of colors, the GIF often ends up small and looks identical to the WebP.',
+    ],
+    faq: [
+      {
+        q: 'Why does my GIF look grainy?',
+        a: 'GIF is limited to 256 colors. Photos with smooth gradients lose some nuance; graphics with few colors look the same.',
+      },
+      {
+        q: 'Does WebP to GIF keep the animation?',
+        a: 'Not yet. You get a still GIF of the first frame.',
+      },
+      {
+        q: 'Can I make the GIF smaller?',
+        a: 'Lower the number of colors in Settings. 64 or 128 colors are often enough for simple graphics.',
+      },
+      {
+        q: 'Is the transparent background kept?',
+        a: 'Yes, but GIF has only on/off transparency, so semi-transparent edges become either solid or transparent.',
+      },
+    ],
+    updated: UPDATED,
+  },
+  'jfif-to-jpg': {
+    title: 'JFIF to JPG Converter — Free & Private',
+    description:
+      'Rename-proof way to turn .jfif files into standard .jpg images, in your browser. Free, no upload, batch ZIP download.',
+    answer:
+      'To convert JFIF to JPG, drop the .jfif files on ImgAlchemy and download them as .jpg. It is free, instant, and the images never leave your device.',
+    explainer: [
+      'A .jfif file is a JPEG. JFIF, the JPEG File Interchange Format, is the standard way JPEG images have been stored since the early 1990s; the .jfif extension mostly appears when Windows saves images from a browser, because of how a registry setting maps the image type to an extension.',
+      'The image inside is fine, but some upload forms, apps and online services check the extension and refuse anything that is not .jpg or .jpeg. That is why a quick JFIF to JPG conversion is often all you need.',
+      'ImgAlchemy reads the file by its content, not its name, recognizes it as a JPEG and writes a standard .jpg. You can keep the quality high in Settings to avoid any visible change, and location metadata is removed by default. If you only have one file and trust it, renaming .jfif to .jpg also works.',
+      'The conversion also tidies the file: a clean .jpg name, the orientation applied to the pixels, and no hidden metadata travelling with the picture.',
+    ],
+    faq: [
+      {
+        q: 'What is a JFIF file?',
+        a: 'A JPEG image with a .jfif extension. JFIF is the file format behind most JPEG images.',
+      },
+      {
+        q: 'Can I just rename .jfif to .jpg?',
+        a: 'Usually yes, since it is the same format. Converting is safer when you have many files or want metadata removed.',
+      },
+      {
+        q: 'Why does Windows save images as JFIF?',
+        a: 'A registry setting associates the JPEG type with the .jfif extension on some systems, so browsers use it when saving.',
+      },
+      {
+        q: 'Does JFIF to JPG reduce quality?',
+        a: 'The image is re-encoded; at the default quality of 82 the change is invisible, and higher settings keep it even closer.',
+      },
+    ],
+    updated: UPDATED,
+  },
+  'tiff-to-jpg': {
+    title: 'TIFF to JPG Converter — Free & Private',
+    description:
+      'Convert large TIFF scans and photos to light JPG files in your browser. Free, no upload, multi-page notice, ZIP for batches.',
+    answer:
+      'To convert TIFF to JPG, drop the TIFF files on ImgAlchemy and download the JPGs. It is free and the conversion runs on your device.',
+    explainer: [
+      'TIFF has been around since 1986 and remains the format of scanners, professional photography and print. It can store images without loss and in high bit depths, which makes the files large: a single scanned page or photo can weigh tens of megabytes.',
+      'For sharing, email or the web, those files are impractical, and many browsers and phones cannot even display TIFF. Converting to JPG reduces the size dramatically while keeping a quality that is more than enough on screen and for ordinary prints.',
+      'ImgAlchemy reads uncompressed, LZW and Deflate TIFF files with its own decoder, so it works in every browser. A TIFF can contain several pages, such as a multi-page scan; for now the first page is converted and the file card tells you how many pages the file had. Keep your TIFF originals for archiving and professional printing.',
+      'A typical case is a batch of scanned documents or film negatives: converted to JPG, a whole album becomes small enough to share by email or upload to a photo service.',
+    ],
+    faq: [
+      {
+        q: 'Why are TIFF files so large?',
+        a: 'They usually store images without loss, sometimes in 16 bits per channel, so every detail is kept at a high cost in size.',
+      },
+      {
+        q: 'Can I convert a multi-page TIFF to JPG?',
+        a: 'The first page is converted for now, and the card shows how many pages the file contains.',
+      },
+      {
+        q: 'Is JPG good enough instead of TIFF?',
+        a: 'For screens, email and most prints, yes at high quality. For archiving and professional print work, keep the TIFF.',
+      },
+      {
+        q: 'Do I need Photoshop to open TIFF?',
+        a: 'No. This page converts TIFF in any browser, and the JPG opens everywhere.',
+      },
+    ],
+    updated: UPDATED,
+  },
+  'bmp-to-jpg': {
+    title: 'BMP to JPG Converter — Free & Private',
+    description:
+      'Shrink heavy BMP images by converting them to JPG in your browser. Free, unlimited, no upload, batch ZIP download.',
+    answer:
+      'To convert BMP to JPG, drop the BMP files on ImgAlchemy and download the JPGs. It is free, unlimited, and runs on your device.',
+    explainer: [
+      'BMP is the bitmap format of Windows. It usually stores every pixel with no compression at all, which is why a BMP is often ten times larger than the same picture as a JPG. Old software, screenshots from older systems and some industrial or scientific tools still produce BMP files.',
+      'Converting BMP to JPG makes those images light enough to email, upload and store, and readable by any phone or website. For photos and scans the quality loss is invisible at normal settings.',
+      'For screenshots, diagrams and images with text, PNG is often a better target than JPG: it is lossless, still much smaller than BMP, and keeps letters sharp. Both conversions run entirely in your browser.',
+      'Screenshots from older Windows versions, images exported by measuring instruments and pictures from early digital cameras are typical examples. Because BMP is so simple, your browser decodes it directly, so even large batches convert quickly without any upload, and you can download all the results together in one ZIP file.',
+    ],
+    faq: [
+      {
+        q: 'How much smaller is JPG than BMP?',
+        a: 'Often 10 to 20 times smaller for photos, because BMP is usually uncompressed.',
+      },
+      {
+        q: 'Should I convert BMP to JPG or PNG?',
+        a: 'JPG for photos, PNG for screenshots, text and graphics that must stay sharp.',
+      },
+      {
+        q: 'Does BMP to JPG lose quality?',
+        a: 'Slightly, as JPG is lossy; at quality 82 or above it is not visible on screen.',
+      },
+      {
+        q: 'Is BMP still used?',
+        a: 'Rarely for photos, but it remains common in older Windows software, embedded systems and some scientific tools.',
+      },
+    ],
+    updated: UPDATED,
+  },
+  'raw-to-jpg': {
+    title: 'RAW to JPG Converter — Free Camera RAW',
+    description:
+      'Convert camera RAW files (NEF, CR2, ARW, DNG and more) to JPG, free. Processed on our secure server, deleted within an hour.',
+    answer:
+      'To convert RAW to JPG, drop your camera files on ImgAlchemy, agree to use our secure server, and download the JPGs. It is free, and the files are deleted within an hour.',
+    explainer: [
+      'A RAW file is what the camera sensor recorded, before any processing: Nikon NEF, Canon CR2 and CR3, Sony ARW, Fujifilm RAF, Panasonic RW2, Olympus ORF and Adobe DNG are all RAW formats. They keep far more information than a JPG, which is great for editing exposure and white balance, but they are large and need special software to open.',
+      'Browsers cannot read RAW files, so this conversion runs on our server with LibRaw, the open-source library behind many RAW tools. It applies the white balance chosen by your camera and outputs a standard sRGB image, which we then save as a JPG. The result is close to the photo you saw on the camera screen, ready to share.',
+      'This is a quick development, not a replacement for a full RAW editor: there is no manual exposure or color grading. Before uploading we always ask for your agreement; files are deleted within an hour, the free daily limit is 20 cloud conversions, and each file can be up to 50 MB.',
+    ],
+    faq: [
+      {
+        q: 'Which RAW formats can I convert?',
+        a: 'NEF, NRW, CR2, CR3, ARW, DNG, ORF, RAF, RW2 and other formats supported by LibRaw.',
+      },
+      {
+        q: 'Why do RAW files need a server?',
+        a: 'Browsers cannot decode camera RAW, so we use LibRaw on our secure server. Files are deleted within an hour.',
+      },
+      {
+        q: 'Will the JPG look like my camera’s JPG?',
+        a: 'Close, since the camera white balance is used, but cameras apply their own picture styles that LibRaw does not copy exactly.',
+      },
+      {
+        q: 'Is there a limit?',
+        a: 'Up to 50 MB per file and 20 cloud conversions per day for free. Formats your browser converts have no limit.',
+      },
+    ],
+    updated: UPDATED,
+  },
+  'nef-to-jpg': {
+    title: 'NEF to JPG Converter — Free Nikon RAW',
+    description:
+      'Convert Nikon NEF RAW photos to JPG for free. Processed on our secure server with LibRaw, deleted within an hour.',
+    answer:
+      'To convert NEF to JPG, drop your Nikon RAW files on ImgAlchemy, agree to use our secure server, and download the JPGs. It is free and the files are deleted within an hour.',
+    explainer: [
+      'NEF, short for Nikon Electronic Format, is the RAW format of Nikon cameras, from entry-level DSLRs to the Z mirrorless series. A NEF keeps all the data the sensor captured, usually in 12 or 14 bits per channel, along with the camera settings. That flexibility is invaluable when editing, but NEF files are large and most phones, websites and office apps cannot open them.',
+      'Converting NEF to JPG gives you a light, universal copy to share, upload or send to someone who does not own a RAW editor. Our server develops the file with LibRaw, using the white balance recorded by the camera, and saves a standard sRGB JPG.',
+      'Because browsers cannot read NEF, we ask for your agreement before uploading; the files are deleted within an hour. Keep the NEF originals: they remain the best source for any serious editing in software such as Nikon NX Studio, Lightroom or darktable.',
+    ],
+    faq: [
+      {
+        q: 'How do I open a NEF file without Nikon software?',
+        a: 'Convert it to JPG here, or use a RAW editor such as darktable, RawTherapee or Lightroom.',
+      },
+      {
+        q: 'Does NEF to JPG lose quality?',
+        a: 'The JPG has less data than the NEF, so keep the original for editing. For viewing and sharing, the JPG looks fine.',
+      },
+      {
+        q: 'Are NEF files from Z cameras supported?',
+        a: 'Yes, as long as LibRaw supports the camera model, which covers current Nikon cameras.',
+      },
+      {
+        q: 'Are my NEF files kept on your server?',
+        a: 'No. They are converted right away and deleted within an hour; you can also delete them at once.',
+      },
+    ],
+    updated: UPDATED,
+  },
+  'cr2-to-jpg': {
+    title: 'CR2 to JPG Converter — Free Canon RAW',
+    description:
+      'Convert Canon CR2 RAW photos to JPG for free, on our secure server with LibRaw. Files deleted within an hour, no sign-up.',
+    answer:
+      'To convert CR2 to JPG, drop your Canon RAW files on ImgAlchemy, agree to use our secure server, and download the JPGs. It is free and nothing is kept more than an hour.',
+    explainer: [
+      'CR2 is the RAW format Canon used for more than a decade, roughly from 2004 to 2018, in EOS cameras such as the 5D, 6D, 7D and the Rebel series. Newer Canon cameras save CR3 instead. Like every RAW file, a CR2 stores the unprocessed sensor data, which leaves a lot of room for editing but cannot be opened by most everyday apps.',
+      'Converting CR2 to JPG produces a ready-to-share photo using the white balance your camera recorded. The development is done with LibRaw on our secure server, because no browser can decode CR2. The output is a standard sRGB JPG at the quality you choose.',
+      'If you shot many CR2 files, drop them all at once: they are processed one after another and you can download everything as a ZIP. Free use includes 20 cloud conversions a day and files of up to 50 MB. CR3 files are supported the same way.',
+    ],
+    faq: [
+      {
+        q: 'What is the difference between CR2 and CR3?',
+        a: 'CR3 is the newer Canon RAW format, used since 2018, with smaller files. Both convert to JPG here.',
+      },
+      {
+        q: 'Can I convert CR2 to JPG on a phone?',
+        a: 'Yes. The phone sends the file to our server, which develops it and sends back the JPG.',
+      },
+      {
+        q: 'Why does the JPG look flatter than on my camera?',
+        a: 'Cameras apply picture styles to their own JPGs. Our development uses neutral processing with the camera white balance.',
+      },
+      {
+        q: 'How long are CR2 files kept?',
+        a: 'They are deleted within an hour, and you can delete them yourself right after downloading.',
+      },
+    ],
+    updated: UPDATED,
+  },
+  'dng-to-jpg': {
+    title: 'DNG to JPG Converter — Free & Private',
+    description:
+      'Convert DNG raw photos from phones and cameras to JPG for free. Processed on our secure server, deleted within an hour.',
+    answer:
+      'To convert DNG to JPG, drop the DNG files on ImgAlchemy, agree to use our secure server, and download the JPGs. It is free and files are deleted within an hour.',
+    explainer: [
+      'DNG, the Digital Negative, is an open RAW format published by Adobe in 2004. Some cameras such as Leica and Pentax models save DNG directly, smartphones use it for their pro or RAW modes, including Apple ProRAW on iPhone, and photographers convert other RAW formats to DNG for archiving.',
+      'A DNG is technically a TIFF-based file, but the image inside is raw sensor data that must be developed. That is why browsers and most apps cannot show it, and why we develop it on our secure server with LibRaw, using the camera white balance, before saving a standard JPG.',
+      'Phone DNGs can be large, often 20 to 40 MB; our free cloud limit is 50 MB per file and 20 conversions per day. We always ask before uploading, and the files are deleted within an hour. Keep the DNG if you plan to edit the photo later.',
+      'The result is a standard sRGB JPG, ready for any phone, website or print service.',
+    ],
+    faq: [
+      {
+        q: 'How do I open a DNG file?',
+        a: 'Convert it to JPG here, or use a RAW editor such as Lightroom, darktable or the Photos app on recent Macs.',
+      },
+      {
+        q: 'Can I convert iPhone ProRAW DNG to JPG?',
+        a: 'Yes. Drop the DNG here; it is developed on our secure server and returned as a JPG.',
+      },
+      {
+        q: 'Why is my DNG file so big?',
+        a: 'It holds raw sensor data in high bit depth, sometimes with extra processing data, so it is much larger than a JPG.',
+      },
+      {
+        q: 'Is converting DNG to JPG safe?',
+        a: 'Files are uploaded only after you agree, converted right away and deleted within an hour. Location data is removed by default.',
+      },
+    ],
+    updated: UPDATED,
+  },
+  'psd-to-png': {
+    title: 'PSD to PNG Converter — Free & Private',
+    description:
+      'Turn Photoshop PSD files into PNG images without Photoshop. Free, on our secure server, files deleted within an hour.',
+    answer:
+      'To convert PSD to PNG, drop the PSD files on ImgAlchemy, agree to use our secure server, and download the PNGs. It is free and the files are deleted within an hour.',
+    explainer: [
+      'PSD is Adobe Photoshop’s working format. It stores layers, masks, adjustment layers and text separately, which is what makes it editable, and it is why you cannot open a PSD in a browser or in most image viewers.',
+      'Fortunately, Photoshop saves a flattened composite image inside each PSD when “Maximize compatibility” is on, which is the default. ImgAlchemy reads that composite with ImageMagick on our secure server and saves it as a PNG, keeping transparency. You get exactly what the document looked like when it was last saved.',
+      'Layers are not exported separately, and if a PSD was saved without the compatibility option the composite may be missing; re-saving it with the option fixes that. Because PSD needs a server, we ask before uploading; files are deleted within an hour, with 20 free cloud conversions per day and up to 50 MB per file.',
+      'That makes it easy to share a design with a client or a teammate who does not use Photoshop.',
+    ],
+    faq: [
+      {
+        q: 'How do I open a PSD file without Photoshop?',
+        a: 'Convert it to PNG here to see and share the image. To edit layers, use an editor such as Photopea, GIMP or Affinity Photo.',
+      },
+      {
+        q: 'Does PSD to PNG keep transparency?',
+        a: 'Yes. Transparent areas of the document stay transparent in the PNG.',
+      },
+      {
+        q: 'Can I export each layer as a PNG?',
+        a: 'Not here: we export the flattened image. Use an editor to export layers one by one.',
+      },
+      {
+        q: 'Why does my converted PSD look different?',
+        a: 'The composite is stored when the file is saved. If the PSD was saved without “Maximize compatibility”, re-save it with that option.',
+      },
+    ],
+    updated: UPDATED,
+  },
+  'pdf-to-jpg': {
+    title: 'PDF to JPG Converter — Free, First Page',
+    description:
+      'Turn the first page of a PDF into a JPG image for free. Rendered on our secure server, files deleted within an hour.',
+    answer:
+      'To convert PDF to JPG, drop the PDF on ImgAlchemy, agree to use our secure server, and download the JPG of its first page. It is free and the file is deleted within an hour.',
+    explainer: [
+      'PDF is made for documents, not images. When you need a picture of a page, to put a flyer on social media, insert a page into a slide, preview a document or upload it where only images are accepted, a JPG is the format to use.',
+      'Our server renders the page with PDFium, the PDF engine of the Chrome browser, at 150 dots per inch, which gives a sharp image for screens and documents, then saves it as a JPG. Text, vector graphics and photos on the page are all rendered as they appear in a PDF reader.',
+      'For now only the first page is converted; full multi-page export is planned. Files are uploaded only after you agree, are deleted within an hour, and the free limits are 20 cloud conversions per day and 50 MB per file.',
+      'For pages that are mostly text or line drawings, pick PNG as the target instead: letters stay sharper and the file is often smaller than a JPG.',
+    ],
+    faq: [
+      {
+        q: 'Can I convert every page of a PDF to JPG?',
+        a: 'Not yet: the first page is converted. Exporting all pages is planned.',
+      },
+      {
+        q: 'What resolution is the JPG?',
+        a: 'The page is rendered at 150 DPI. An A4 page gives an image of about 1240×1754 pixels.',
+      },
+      {
+        q: 'Is it safe to upload a PDF?',
+        a: 'Files are sent only after you agree, converted right away and deleted within an hour. Avoid uploading confidential documents to any online service if you can.',
+      },
+      {
+        q: 'Should I use PDF to PNG instead?',
+        a: 'For pages full of text and diagrams, PNG gives sharper letters; choose PNG as the target in the converter.',
+      },
+    ],
+    updated: UPDATED,
+  },
+  'jxl-to-jpg': {
+    title: 'JPEG XL to JPG Converter — Free & Private',
+    description:
+      'Convert JPEG XL (.jxl) images to JPG in your browser so they open everywhere. Free, no upload, batch ZIP download.',
+    answer:
+      'To convert JXL to JPG, drop the .jxl files on ImgAlchemy and download the JPGs. It is free and the decoding runs in your browser.',
+    explainer: [
+      'JPEG XL is a modern image format standardized in 2022. It compresses very efficiently, supports wide color, high bit depth and transparency, and can even recompress existing JPEG files losslessly to make them about 20 % smaller. Safari 17 displays it, and some cameras and editors now save it.',
+      'Support elsewhere is still thin: Chrome and Edge do not display JPEG XL, and many apps and upload forms reject .jxl files. Converting to JPG gives you a file anyone can open.',
+      'Our converter uses your browser’s own decoder when it has one, and otherwise downloads a JPEG XL decoder once, when you first convert a .jxl file. It is larger than our other codecs, so the first conversion may take a moment on a slow connection, but the conversion itself happens on your device. Transparent areas are filled with white, or the color you choose in Settings.',
+      'Once converted, the JPG can be shared, printed or uploaded anywhere, while you keep the JPEG XL original.',
+    ],
+    faq: [
+      {
+        q: 'What is a JXL file?',
+        a: 'A JPEG XL image, a modern format with better compression than JPEG and support for HDR and transparency.',
+      },
+      {
+        q: 'Why can’t Chrome open JXL images?',
+        a: 'Chrome removed its experimental JPEG XL support. Safari displays it; for other browsers, convert to JPG.',
+      },
+      {
+        q: 'Does JXL to JPG lose quality?',
+        a: 'The JPG is a lossy copy, but at the default quality the difference is not visible on screen.',
+      },
+      {
+        q: 'Is the file uploaded?',
+        a: 'No, the JPEG XL is decoded and the JPG written in your browser.',
+      },
+    ],
+    updated: UPDATED,
+  },
+  'jpg-to-jxl': {
+    title: 'JPG to JPEG XL Converter — Free',
+    description:
+      'Convert JPG photos to JPEG XL for smaller, modern files. Free, encoded on our secure server, files deleted within an hour.',
+    answer:
+      'To convert JPG to JPEG XL, drop your photos on ImgAlchemy, agree to use our secure server, and download the .jxl files. It is free and the files are deleted within an hour.',
+    explainer: [
+      'JPEG XL is designed as a long-term successor to JPEG. It gives smaller files at the same quality, keeps more detail in highlights and shadows, and supports HDR, wide color and transparency. Photographers and archivists like it because it is efficient and royalty-free.',
+      'Encoding JPEG XL takes more computing power and a large encoder, so ImgAlchemy does it on our secure server instead of making your browser download it. We ask before uploading, encode the photo with the quality and effort from Settings, and delete the files within an hour.',
+      'Before publishing JPEG XL images, check where they will be viewed: Safari displays them, Chrome and Edge currently do not, so websites still need a JPG, WebP or AVIF fallback. For web performance today, JPG to AVIF or JPG to WebP are the safer choices; JPEG XL shines for archives and workflows that support it.',
+      'Your original JPGs stay untouched on your device; only copies are sent to the server.',
+    ],
+    faq: [
+      {
+        q: 'Is JPEG XL better than JPG?',
+        a: 'Yes for compression and features: smaller files, HDR and transparency. JPG still wins on compatibility.',
+      },
+      {
+        q: 'Which browsers support JPEG XL?',
+        a: 'Safari 17 and later. Chrome and Edge do not display it at the moment.',
+      },
+      {
+        q: 'Why is JPG to JXL done on a server?',
+        a: 'The JPEG XL encoder is too heavy to download into every browser, so we run it on our secure server and delete files within an hour.',
+      },
+      {
+        q: 'Should I convert my photo archive to JPEG XL?',
+        a: 'It can save space, but keep the original JPGs until the software you rely on reads JPEG XL.',
+      },
+    ],
+    updated: UPDATED,
+  },
+};

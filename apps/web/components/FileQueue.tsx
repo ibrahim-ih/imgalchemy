@@ -1,0 +1,48 @@
+'use client';
+
+import dynamic from 'next/dynamic';
+import { useTranslations } from 'next-intl';
+import { useEffect, useRef, useState } from 'react';
+
+import { useQueue } from '@/lib/store.ts';
+
+const loadBody = () => import('./QueueBody.tsx').then((m) => m.QueueBody);
+
+/**
+ * The queue only shows once files are added, so its code (cards, settings, virtualized list)
+ * stays out of the landing page bundle (section 19.3). It is prefetched when the page is idle,
+ * so it's ready before the first drop.
+ */
+const QueueBody = dynamic(loadBody, { ssr: false });
+
+export function FileQueue() {
+  const t = useTranslations();
+  const count = useQueue((s) => s.items.length);
+  const [announcement, setAnnouncement] = useState('');
+  const previousCount = useRef(0);
+
+  useEffect(() => {
+    const added = count - previousCount.current;
+    previousCount.current = count;
+    if (added > 0) setAnnouncement(t('queue.added', { count: added }));
+  }, [count, t]);
+
+  useEffect(() => {
+    const prefetch = () => void loadBody();
+    if ('requestIdleCallback' in window) {
+      const id = requestIdleCallback(prefetch, { timeout: 3000 });
+      return () => cancelIdleCallback(id);
+    }
+    const timer = setTimeout(prefetch, 1500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  return (
+    <>
+      <p aria-live="polite" className="sr-only">
+        {announcement}
+      </p>
+      {count > 0 && <QueueBody />}
+    </>
+  );
+}

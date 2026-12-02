@@ -1,0 +1,92 @@
+import { readFile } from 'node:fs/promises';
+
+import { type Page, expect, test } from '@playwright/test';
+
+import { CLOUD } from './flags.ts';
+
+const fixture = async (name: string, mimeType: string) => ({
+  name,
+  mimeType,
+  buffer: await readFile(new URL(`./fixtures/${name}`, import.meta.url)),
+});
+
+/** First bytes of the converted file behind the card's download link. */
+const outputHead = (page: Page) =>
+  page
+    .locator('a[download]')
+    .first()
+    .evaluate(async (a) => {
+      const bytes = new Uint8Array(
+        await (await fetch((a as HTMLAnchorElement).href)).arrayBuffer(),
+      );
+      return String.fromCharCode(...bytes.slice(0, 12));
+    });
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/');
+});
+
+test('converts a TIFF on the device', async ({ page }) => {
+  await page.getByTestId('file-input').setInputFiles(await fixture('sunset.tif', 'image/tiff'));
+  await expect(page.getByText('Converted to WebP')).toBeVisible();
+  expect((await outputHead(page)).slice(8, 12)).toBe('WEBP');
+  await expect(page.getByRole('link', { name: 'Download sunset.webp' })).toBeVisible();
+});
+
+test('converts LZW and multi-page TIFFs, and says only the first page was kept', async ({
+  page,
+}) => {
+  await page
+    .getByTestId('file-input')
+    .setInputFiles([
+      await fixture('sunset-lzw.tif', 'image/tiff'),
+      await fixture('two-pages.tif', 'image/tiff'),
+    ]);
+  await expect(page.getByText('Converted to WebP')).toHaveCount(2);
+  await expect(
+    page.getByText('Only the first page was converted (the file has 2 pages).'),
+  ).toHaveCount(1);
+});
+
+test('decodes JPEG XL on the device', async ({ page }) => {
+  await page.getByTestId('file-input').setInputFiles(await fixture('sunset.jxl', 'image/jxl'));
+  await page.getByLabel('Convert to').selectOption('png');
+  await expect(page.getByText('Converted to PNG')).toBeVisible();
+  expect((await outputHead(page)).slice(1, 4)).toBe('PNG');
+});
+
+test('writes static GIFs and keeps the first frame of an animated GIF', async ({ page }) => {
+  await page.evaluate(() => localStorage.setItem('imgalchemy:target', 'gif'));
+  await page.reload();
+  await page
+    .getByTestId('file-input')
+    .setInputFiles([
+      await fixture('sunset.tif', 'image/tiff'),
+      await fixture('animated.gif', 'image/gif'),
+    ]);
+  await expect(page.getByText('Converted to GIF')).toHaveCount(2);
+  expect((await outputHead(page)).slice(0, 6)).toBe('GIF89a');
+  await expect(page.getByText('Animated GIF: only the first frame was kept.')).toHaveCount(1);
+
+  await page.getByRole('button', { name: /^Settings/ }).click();
+  await expect(page.getByLabel('Colors')).toHaveValue('256');
+  // gifenc has no dithering: the option isn't offered.
+  await expect(page.getByLabel('Dithering')).toHaveCount(0);
+});
+
+test('HEIC asks for the secure server when the browser has no HEIC decoder', async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName === 'webkit', 'Safari decodes HEIC itself');
+  await page.getByTestId('file-input').setInputFiles(await fixture('sunset.heic', 'image/heic'));
+  await expect(
+    page.getByText(
+      CLOUD
+        ? 'Needs our secure server: waiting for your OK'
+        : 'HEIC converts on your device in Safari. Other browsers are coming soon.',
+    ),
+  ).toBeVisible();
+  // The card falls back to the format chip when the thumbnail can't be shown.
+  await expect(page.getByRole('img', { name: 'sunset.heic' })).toHaveCount(0);
+});

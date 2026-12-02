@@ -1,0 +1,80 @@
+# Third-party licenses
+
+Libraries that ship to the browser with ImgAlchemy, with their license. Each license text is in
+the package (`node_modules/<package>/LICENSE*`); codecs compiled to WebAssembly also include the
+license of the upstream project (`codec/LICENSE.codec.md` in the jSquash packages).
+
+Before adding a codec, add it here and check its license (see the project spec, §18.3).
+
+## Image codecs (loaded on demand, in a Web Worker)
+
+| Package                                                   | Version | License      | Used for                                       | Upstream codec                           |
+| --------------------------------------------------------- | ------- | ------------ | ---------------------------------------------- | ---------------------------------------- |
+| [@jsquash/jpeg](https://github.com/jamsinclair/jSquash)   | 1.6.0   | Apache-2.0   | JPEG decode/encode (MozJPEG)                   | MozJPEG / libjpeg-turbo (BSD-style, IJG) |
+| [@jsquash/png](https://github.com/jamsinclair/jSquash)    | 3.1.1   | Apache-2.0   | PNG decode/encode                              | see `codec/LICENSE.codec.md`             |
+| [@jsquash/oxipng](https://github.com/jamsinclair/jSquash) | 2.3.0   | Apache-2.0   | PNG optimization                               | OxiPNG (MIT)                             |
+| [@jsquash/webp](https://github.com/jamsinclair/jSquash)   | 1.5.0   | Apache-2.0   | WebP decode/encode                             | libwebp (BSD-3-Clause)                   |
+| [@jsquash/avif](https://github.com/jamsinclair/jSquash)   | 2.1.1   | Apache-2.0   | AVIF decode/encode (single-threaded build)     | libavif (BSD-2-Clause)                   |
+| [@jsquash/jxl](https://github.com/jamsinclair/jSquash)    | 1.3.0   | Apache-2.0   | JPEG XL **decode only**                        | libjxl (BSD-3-Clause)                    |
+| [utif2](https://github.com/photopea/UTIF.js)              | 4.1.0   | MIT          | TIFF decode                                    | —                                        |
+| [pako](https://github.com/nodeca/pako)                    | 1.0.11  | MIT AND Zlib | deflate data inside TIFF (dependency of utif2) | zlib port                                |
+| [gifenc](https://github.com/mattdesl/gifenc)              | 1.0.3   | MIT          | static GIF encode                              | —                                        |
+
+## Other browser libraries
+
+| Package                                                                        | Version | License    | Used for                   |
+| ------------------------------------------------------------------------------ | ------- | ---------- | -------------------------- |
+| [client-zip](https://github.com/Touffy/client-zip)                             | 2.5.1   | MIT        | "Download all" ZIP         |
+| [comlink](https://github.com/GoogleChromeLabs/comlink)                         | 4.4.2   | Apache-2.0 | Web Worker messaging       |
+| [wasm-feature-detect](https://github.com/GoogleChromeLabs/wasm-feature-detect) | 1.10.1  | Apache-2.0 | WebAssembly feature checks |
+
+## API server (not shipped to browsers)
+
+| Package                                                                                             | Version              | License           | Used for                               |
+| --------------------------------------------------------------------------------------------------- | -------------------- | ----------------- | -------------------------------------- |
+| [sharp](https://github.com/lovell/sharp)                                                            | 0.35.6               | Apache-2.0        | image conversion                       |
+| [libvips](https://github.com/libvips/libvips) (prebuilt `@img/sharp-libvips-*`, dynamically linked) | 1.3.5 (libvips 8.18) | LGPL-3.0-or-later | image processing library used by sharp |
+| [bullmq](https://github.com/taskforcesh/bullmq)                                                     | 6.7.10               | MIT               | job queue                              |
+| [ioredis](https://github.com/redis/ioredis)                                                         | 6.1.0                | MIT               | Redis client                           |
+| [fastify](https://github.com/fastify/fastify)                                                       | 5.12.8               | MIT               | HTTP server                            |
+| [@fastify/multipart](https://github.com/fastify/fastify-multipart)                                  | 10.1.9               | MIT               | file uploads                           |
+| [@fastify/rate-limit](https://github.com/fastify/fastify-rate-limit)                                | 11.3.0               | MIT               | requests per minute                    |
+| [@fastify/cors](https://github.com/fastify/fastify-cors)                                            | 11.4.3               | MIT               | CORS                                   |
+
+libvips is LGPL: it is used unmodified as a shared library, which the LGPL allows in a project
+under another license. Its source is at https://github.com/libvips/libvips.
+
+## API Docker image (`docker/api.Dockerfile`)
+
+Native libraries compiled or installed in the image (Alpine 3.24). All are used unmodified, as
+shared libraries or as separate programs.
+
+| Library                                                                                 | Version       | License                                        | Used for                                       |
+| --------------------------------------------------------------------------------------- | ------------- | ---------------------------------------------- | ---------------------------------------------- |
+| libvips (compiled, `SHARP_FORCE_GLOBAL_LIBVIPS=1`)                                      | 8.18.8        | LGPL-2.1-or-later                              | sharp's image library                          |
+| libheif (compiled **without** x265 or any HEVC encoder)                                 | 1.23.7        | LGPL-3.0-or-later                              | HEIC/AVIF container                            |
+| libde265                                                                                | 1.1.3         | LGPL-3.0-or-later                              | HEVC (HEIC) decoding                           |
+| dav1d, aom                                                                              | 1.5.3, 3.14.1 | BSD-2-Clause                                   | AV1 (AVIF) decoding/encoding                   |
+| libjxl                                                                                  | 0.11.2        | BSD-3-Clause (Apache-2.0 in Alpine's metadata) | JPEG XL                                        |
+| PDFium ([pdfium-binaries](https://github.com/bblanchon/pdfium-binaries), chromium/8179) | 8179          | BSD-3-Clause / Apache-2.0                      | PDF rendering (first page) in libvips          |
+| ImageMagick (separate program, `docker/imagemagick-policy.xml`)                         | 7.1.2         | ImageMagick License                            | PSD, BMP, ICO, TGA; GIF and palette PNG output |
+| LibRaw tools (`dcraw_emu`, `raw-identify`, separate programs)                           | 0.22.2        | LGPL-2.1-only or CDDL-1.0                      | camera RAW                                     |
+| libjpeg-turbo, libspng, libpng, libwebp, libtiff, libexif, lcms2, highway, glib, expat  | Alpine 3.24   | BSD/MIT/libpng/libtiff, LGPL (libexif, glib)   | codecs and libvips dependencies                |
+| Node.js                                                                                 | 24.22.3       | MIT                                            | runtime                                        |
+| tini                                                                                    | 0.19.0        | MIT                                            | init process                                   |
+
+Decisions for step 10 (no GPL code in the image):
+
+- **No HEIC output**: an HEVC encoder is either GPL (x265) or patent-encumbered; HEIC stays input-only (also open decision #5 of the spec).
+- **PDF with PDFium**, not poppler (GPL-2.0).
+- **No libimagequant** (GPL-3.0 since 4.x): libvips is built without it; GIF output and palette PNG go through ImageMagick's own quantizer.
+- HEVC decoding (libde265) and HEIC input on the server: patent situation to keep an eye on (spec §18.3).
+
+## Not used, on purpose
+
+| Library                        | Why                                                                                                                |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| libheif-js                     | LGPL-3.0 and HEVC patent questions. HEIC is decoded by the browser itself (Safari); other browsers use the server. |
+| gifsicle-wasm-browser          | Bundles gifsicle (GPL-2.0). Static GIF output uses gifenc; animated GIF is for the server, later.                  |
+| JPEG XL encoder                | About 500 KB gzipped of WebAssembly: JPEG XL output is handled by the server.                                      |
+| x265, poppler, libimagequant 4 | GPL (see the Docker image decisions above).                                                                        |

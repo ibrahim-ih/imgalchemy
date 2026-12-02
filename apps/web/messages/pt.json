@@ -1,0 +1,242 @@
+{
+  "metadata": {
+    "title": "ImgAlchemy — Conversor de imagens grátis e privado",
+    "description": "Converta qualquer imagem para qualquer formato: HEIC, WebP, AVIF, PNG, JPG e mais. Grátis, sem cadastro, e seus arquivos nunca saem do seu dispositivo."
+  },
+  "a11y": {
+    "skipToContent": "Ir para o conteúdo"
+  },
+  "header": {
+    "home": "Início do ImgAlchemy",
+    "nav": {
+      "label": "Principal",
+      "tools": "Ferramentas",
+      "converter": "Conversor de imagens",
+      "formats": "Formatos"
+    }
+  },
+  "language": {
+    "label": "Idioma: {language}. Mudar de idioma",
+    "suggestion": {
+      "showing": "Exibindo em {language}",
+      "switchBack": "Voltar para {language}",
+      "dismiss": "Fechar"
+    }
+  },
+  "theme": {
+    "toDark": "Mudar para o tema escuro",
+    "toLight": "Mudar para o tema claro"
+  },
+  "footer": {
+    "tagline": "ImgAlchemy · Converta qualquer imagem para qualquer formato. Privado, instantâneo e grátis.",
+    "github": "Código-fonte no GitHub",
+    "privacy": "Privacidade",
+    "terms": "Termos de uso",
+    "legal": "Aviso legal",
+    "legalNav": "Informações legais"
+  },
+  "home": {
+    "hero": {
+      "title": "Converta qualquer imagem para qualquer formato",
+      "subtitle": "HEIC, WebP, AVIF, PNG, JPG e mais. Seus arquivos nunca saem do seu dispositivo.",
+      "free": "Grátis · Sem cadastro · Sem anúncios"
+    }
+  },
+  "formats": {
+    "title": "Formatos compatíveis",
+    "intro": "Todos os formatos que o ImgAlchemy lê e grava. A maioria das conversões acontece no seu dispositivo; algumas usam nosso servidor seguro, que apaga seus arquivos em até 1 hora.",
+    "format": "Formato",
+    "extensions": "Extensões",
+    "read": "Leitura",
+    "write": "Gravação",
+    "local": "No seu dispositivo",
+    "cloud": "Nuvem segura",
+    "none": "—",
+    "soon": "Em breve",
+    "introLocal": "Todos os formatos que o ImgAlchemy lê e grava. As conversões acontecem no seu dispositivo; os poucos formatos que precisam de mais chegam em breve."
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "text": "Esta página não existe ou foi movida.",
+    "back": "Voltar ao conversor"
+  },
+  "dropzone": {
+    "title": "Solte suas imagens aqui",
+    "dropping": "Solte para adicionar suas imagens",
+    "or": "ou",
+    "choose": "Escolher imagens",
+    "chooseFolder": "Escolher uma pasta",
+    "paste": "Você também pode colar uma imagem com {shortcut}.",
+    "privacy": "Seus arquivos nunca saem do seu dispositivo",
+    "accepted": "Formatos aceitos: {formats}"
+  },
+  "queue": {
+    "title": "{count, plural, one {# arquivo} other {# arquivos}}",
+    "clear": "Limpar tudo",
+    "added": "{count, plural, one {# arquivo adicionado} other {# arquivos adicionados}}",
+    "manyFiles": "São muitos arquivos ({count}). A conversão vai levar um tempo, e você pode continuar usando a página.",
+    "downloadAll": "Baixar tudo (ZIP)",
+    "zipping": "Preparando o ZIP…",
+    "zipError": "Não foi possível criar o ZIP. Tente novamente."
+  },
+  "card": {
+    "remove": "Remover {name}",
+    "detectedAs": "Detectado como {format}",
+    "large": "Arquivo grande: a conversão pode ser lenta neste dispositivo.",
+    "download": "Baixar {name}",
+    "downloadShort": "Baixar",
+    "stop": "Parar a conversão de {name}",
+    "retry": "Converter {name} novamente",
+    "retryShort": "Tentar de novo",
+    "badgeDevice": "No seu dispositivo",
+    "badgeCloud": "Nuvem segura",
+    "deleteFromServer": "Excluir {name} do nosso servidor agora"
+  },
+  "rejected": {
+    "title": "{count, plural, one {Não foi possível adicionar # arquivo} other {Não foi possível adicionar # arquivos}}",
+    "unsupported": "formato de imagem não compatível",
+    "empty": "arquivo vazio",
+    "unreadable": "não foi possível ler",
+    "more": "{count, plural, one {e mais #} other {e mais #}}",
+    "supported": "Formatos compatíveis: {formats}.",
+    "dismiss": "Fechar"
+  },
+  "convert": {
+    "target": "Converter para",
+    "button": "{count, plural, one {Converter # arquivo} other {Converter # arquivos}}",
+    "allDone": "Tudo convertido",
+    "cancel": "Cancelar",
+    "progress": "{done} de {total} convertidos",
+    "settings": "Configurações",
+    "progressLabel": "Progresso da conversão",
+    "soonOption": "{format} (em breve)"
+  },
+  "status": {
+    "queued": "Aguardando…",
+    "converting": "Convertendo…",
+    "uploading": "Enviando… {percent}",
+    "serverConverting": "Convertendo no nosso servidor seguro…",
+    "awaitingConsent": "Precisa do nosso servidor seguro: aguardando sua confirmação",
+    "skipped": "Ignorado: precisa do nosso servidor seguro",
+    "cancelled": "Cancelado",
+    "done": "Convertido para {format}",
+    "smaller": "{percent} menor",
+    "larger": "{percent} maior",
+    "largerTip": "Maior que o original: tente outro formato ou uma qualidade menor.",
+    "firstPage": "Só a primeira página foi convertida (o arquivo tem {pages} páginas).",
+    "firstFrame": "GIF animado: só o primeiro quadro foi mantido.",
+    "deletedFromServer": "Excluído do nosso servidor.",
+    "problem": {
+      "corrupt": "Este arquivo parece danificado e não pôde ser lido.",
+      "tooLarge": "Esta imagem é grande demais para converter neste dispositivo.",
+      "unsupported": "Esta conversão não é possível.",
+      "internal": "Algo deu errado. Tente novamente.",
+      "cloud": "Nosso servidor seguro não está acessível agora. Tente novamente em instantes.",
+      "pending": "A conversão a partir de {format} chega em breve.",
+      "quota": "As conversões gratuitas na nuvem de hoje acabaram. Os formatos que o seu navegador converte continuam funcionando.",
+      "cloudTooLarge": "Este arquivo é grande demais para a conversão na nuvem (máx. {max}). Tente reduzi-lo primeiro.",
+      "offline": "Você está offline — tentaremos de novo quando voltar.",
+      "expired": "O arquivo convertido já foi excluído do nosso servidor. Converta-o novamente.",
+      "timeout": "A conversão demorou demais. Tente com um arquivo menor.",
+      "soon": "A conversão de {from} em {to} chega em breve.",
+      "heicSoon": "O HEIC é convertido no seu dispositivo no Safari. Os outros navegadores chegam em breve."
+    }
+  },
+  "settings": {
+    "title": "Configurações de {format}",
+    "close": "Fechar configurações",
+    "metadata": "Localização, dados da câmera e outros metadados são sempre removidos.",
+    "rename": "Nomes dos arquivos",
+    "renameHint": "{name} = nome original, {ext} = nova extensão, {n} = posição na lista.",
+    "renamePreview": "Exemplo: {example}",
+    "autoConvert": "Converter automaticamente",
+    "autoConvertHint": "Desativado: um botão Converter inicia a conversão.",
+    "reset": "Restaurar padrões",
+    "effortHint": "Mais alto é mais lento, mas gera arquivos menores.",
+    "summary": {
+      "value": "{label} {value}",
+      "whiteBackground": "Fundo branco",
+      "blackBackground": "Fundo preto",
+      "background": "Fundo {color}",
+      "noMetadata": "Sem metadados"
+    }
+  },
+  "options": {
+    "quality": "Qualidade",
+    "progressive": "Progressivo",
+    "background": "Fundo",
+    "optimize": "Otimizar com OxiPNG",
+    "lossless": "Sem perdas",
+    "effort": "Esforço",
+    "icoSizes": "Tamanhos",
+    "colors": "Cores"
+  },
+  "cloud": {
+    "notice": "{count, plural, one {# arquivo precisa do nosso servidor seguro.} other {# arquivos precisam do nosso servidor seguro.}} Eles são excluídos em até 1 hora.",
+    "learnMore": "Saiba mais",
+    "continue": "Continuar",
+    "skip": "{count, plural, one {Ignorar este arquivo} other {Ignorar estes arquivos}}"
+  },
+  "seo": {
+    "home": "Início",
+    "h1": "Converter {from} para {to}",
+    "whereDevice": "Seus arquivos nunca saem do seu dispositivo",
+    "whereCloud": "Envio seguro, excluídos em até 1 hora",
+    "whereSafari": "No seu dispositivo no Safari; os outros navegadores usam nosso servidor seguro, que exclui os arquivos em até 1 hora",
+    "howTo": "Como converter {from} para {to}",
+    "step1": "Solte seus arquivos {from} no conversor acima ou escolha-os no seu dispositivo.",
+    "step2Device": "{to} já está selecionado. Ajuste a qualidade ou outras opções em Configurações, se quiser.",
+    "step2Cloud": "{to} já está selecionado. Aceite enviar os arquivos para nosso servidor seguro, que os exclui em até 1 hora.",
+    "step3": "Baixe cada arquivo {to}, ou todos de uma vez em um ZIP.",
+    "why": "Por que converter {from} para {to}?",
+    "compare": "Qual a diferença entre {from} e {to}?",
+    "faq": "Perguntas frequentes",
+    "related": "Conversões relacionadas",
+    "popular": "Conversões populares",
+    "updated": "Última atualização: {date}",
+    "pairLink": "{from} para {to}",
+    "feature": "Característica",
+    "compression": "Compressão",
+    "transparency": "Transparência",
+    "animation": "Animação",
+    "support": "Compatibilidade",
+    "size": "Tamanho típico",
+    "lossy": "Com perdas",
+    "lossless": "Sem perdas",
+    "both": "Com ou sem perdas",
+    "yes": "Sim",
+    "no": "Não",
+    "hubH1": "Converter para {to}",
+    "hubSources": "Formatos que você pode converter para {to}",
+    "hubNoPage": "{from} para {to}",
+    "glance": "{format} em resumo",
+    "extensions": "Extensões de arquivo",
+    "reads": "O ImgAlchemy lê",
+    "writes": "O ImgAlchemy grava",
+    "convertFrom": "Converter {format} para outro formato",
+    "convertTo": "Converter outros formatos para {format}",
+    "guideLink": "Sobre o {format}",
+    "whereSafariLocal": "No seu dispositivo no Safari; outros navegadores em breve",
+    "soonTitle": "Em breve",
+    "soonText": "Converter {from} em {to} precisa do nosso servidor seguro, que ainda não está aberto. Enquanto isso, estas conversões funcionam direto no seu navegador:",
+    "hubSoonText": "Converter em {to} precisa do nosso servidor seguro, que ainda não está aberto. Enquanto isso, estes formatos são criados direto no seu navegador:"
+  },
+  "legal": {
+    "pending": "a completar",
+    "processor": "Fornecedor",
+    "role": "Função",
+    "country": "País",
+    "roles": {
+      "webHost": "Hospedagem do site",
+      "apiHost": "Hospedagem do servidor de conversão",
+      "cdn": "Rede, segurança e distribuição (CDN)",
+      "analytics": "Medição de audiência, sem cookies",
+      "errors": "Relatórios de erros"
+    },
+    "notice": {
+      "title": "Aviso legal",
+      "description": "Editor, hospedagem e contato do ImgAlchemy, conforme exige a lei francesa.",
+      "intro": "A lei francesa exige este aviso. Ele está escrito em francês, o idioma da lei que segue."
+    }
+  }
+}
