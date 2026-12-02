@@ -10,7 +10,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "i18n:check": "node scripts/i18n-check.js",
     "test:e2e": "playwright test",
-    "js-budget": "node scripts/js-budget.js"
+    "js-budget": "node scripts/js-budget.js",
+    "lighthouse": "lhci autorun --config=./lighthouserc.cjs"
   },
   "dependencies": {
     "@imgalchemy/formats": "workspace:*",
@@ -37,6 +38,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@imgalchemy/config": "workspace:*",
+    "@lhci/cli": "0.16.1",
     "@playwright/test": "1.63.0",
     "@tailwindcss/postcss": "4.3.5",
     "@types/react": "19.3.3",

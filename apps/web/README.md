@@ -22,6 +22,7 @@ Use logical utilities (`ms-*`, `pe-*`, `start-*`, `text-start`…). ESLint rejec
 
 - Unit (Vitest): `i18n/*.test.ts`, `lib/*.test.ts`, run by `pnpm test` at the root.
 - E2E (Playwright, `e2e/`): `pnpm build && pnpm test:e2e`. Covers language detection, crawlers, the language button, RTL overflow, the theme and axe accessibility checks (WCAG 2.2 AA) in light and dark mode, on desktop and mobile.
+- Lighthouse (SEO 100, accessibility and best practices ≥ 95 on the main page types): `NEXT_PUBLIC_ENV=production pnpm build && pnpm lighthouse` (a staging build is noindex, so it cannot score 100). Reports go to `.lighthouseci/`; CI runs it in the `lighthouse` job.
 
 ## Converter state
 
