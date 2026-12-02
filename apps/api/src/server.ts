@@ -1,10 +1,13 @@
 import { buildApp } from './app.ts';
 import { loadEnv } from './env.ts';
+import { initMonitoring } from './lib/monitoring.ts';
 
 const env = loadEnv();
+const report = await initMonitoring(env);
 
 const app = await buildApp({
   env,
+  report,
   logger:
     env.NODE_ENV === 'development'
       ? { level: env.LOG_LEVEL, transport: { target: 'pino-pretty' } }

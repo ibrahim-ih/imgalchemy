@@ -9,6 +9,7 @@ import type { Env } from './env.ts';
 import { detectCapabilities } from './lib/capabilities.ts';
 import { ApiError } from './lib/errors.ts';
 import { CLEANUP_EVERY_MS, cleanup, makeProcessor } from './lib/jobs.ts';
+import type { ReportError } from './lib/monitoring.ts';
 import { MemoryQuota, RedisQuota } from './lib/quota.ts';
 import { LocalStorage } from './lib/storage.ts';
 import { type RunTool, runTool } from './lib/tools.ts';
@@ -30,6 +31,8 @@ export interface BuildAppOptions {
   /** Native tools runner and PATH lookup, replaced in tests. */
   run?: RunTool;
   which?: (name: string) => Promise<boolean>;
+  /** Unexpected errors (HTTP 500), for the error monitoring service. */
+  report?: ReportError;
 }
 
 declare module 'fastify' {
@@ -51,6 +54,7 @@ export async function buildApp({
   redisPrefix,
   run = runTool,
   which,
+  report = () => {},
 }: BuildAppOptions): Promise<FastifyInstance> {
   // Spec §11: no IPs, file names or download tokens in the logs.
   const serializers = {
@@ -184,6 +188,7 @@ export async function buildApp({
       return;
     }
     request.log.error({ err: error }, 'unhandled error');
+    report(error);
     void reply.code(500).send(apiError('INTERNAL', 'Internal server error.'));
   });
 

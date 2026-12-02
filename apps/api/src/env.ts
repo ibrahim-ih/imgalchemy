@@ -46,6 +46,10 @@ const EnvSchema = z
     JOB_TIMEOUT_MS: int(1000, 30_000),
     WORKER_CONCURRENCY: int(1, 2),
     RATE_LIMIT_PER_MINUTE: int(1, 60),
+    /** Sentry error reports (spec §19.4), off when empty. */
+    SENTRY_DSN: z.union([z.url(), z.literal('')]).default(''),
+    /** Release name sent with error reports: the git tag in production. */
+    SENTRY_RELEASE: z.string().default('dev'),
   })
   .superRefine((env, ctx) => {
     if (env.NODE_ENV === 'production' && env.SIGNING_SECRET === DEFAULT_SECRET) {
