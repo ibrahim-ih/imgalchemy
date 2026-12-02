@@ -18,23 +18,28 @@ export interface Processor {
 }
 
 export const LEGAL = {
-  publisher: {
-    name: PENDING,
-    /** e.g. "Entrepreneur individuel (micro-entreprise), SIRET …" or "Particulier". */
-    status: PENDING,
-    address: PENDING,
-    director: PENDING,
-  },
-  /** Privacy requests, legal notices and vulnerability reports (SECURITY.md links to GitHub). */
-  email: PENDING,
+  /**
+   * ImgAlchemy is a personal, non-commercial open-source project (MIT). As a non-professional
+   * publisher, it uses the option of LCEN art. 6-III-2: no public identity, the host holds it.
+   */
+  site: 'https://imgalchemy.com',
+  repository: 'https://github.com/ibrahim-ih/imgalchemy',
+  /** Privacy requests, legal notices and vulnerability reports (Cloudflare Email Routing). */
+  email: 'contact@imgalchemy.com',
   /** Mentions légales: the host of the site, with its address and phone number. */
   host: {
-    name: PENDING,
-    address: PENDING,
-    phone: PENDING,
+    name: 'Cloudflare, Inc.',
+    address: '101 Townsend St, San Francisco, CA 94107, USA',
+    phone: '+1 (650) 319-8930',
   },
   processors: [
-    { name: PENDING, role: 'webHost', country: PENDING, url: '' },
+    {
+      name: 'Cloudflare, Inc.',
+      role: 'webHost',
+      country: 'USA / EU',
+      url: 'https://www.cloudflare.com/privacypolicy/',
+    },
+    // The conversion server comes with the cloud path (v2); hidden while it is off.
     { name: PENDING, role: 'apiHost', country: PENDING, url: '' },
     {
       name: 'Cloudflare, Inc.',

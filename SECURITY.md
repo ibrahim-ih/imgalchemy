@@ -10,7 +10,8 @@ Only the latest release and the `develop` branch receive security fixes.
 ## Reporting a vulnerability
 
 Please do **not** open a public issue. Report it privately through GitHub:
-[Report a vulnerability](https://github.com/ibrahim-ih/imgalchemy/security/advisories/new).
+[Report a vulnerability](https://github.com/ibrahim-ih/imgalchemy/security/advisories/new),
+or by e-mail to [contact@imgalchemy.com](mailto:contact@imgalchemy.com).
 
 Include what you found, the steps or a proof of concept to reproduce it, and the impact you
 expect. If the report involves a file that triggers the problem, attach it to the advisory, not
@@ -24,7 +25,7 @@ What happens next:
 
 ## Scope
 
-In scope: the web app, the conversion API, the Docker image and this repository's code and CI.
+In scope: the web app at https://imgalchemy.com, the conversion API, the Docker image and this repository's code and CI.
 Particularly welcome: ways to read another person's files, to bypass the one-hour deletion, to
 run code through a crafted image (decoders, ImageMagick, LibRaw, PDFium, SVG), to make the server
 exhaust its resources with a single file, or to get past the content security policy.

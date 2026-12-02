@@ -1,6 +1,6 @@
 /**
  * Written legal pages, per language. Text may contain tokens filled from `lib/legal.ts` when the
- * page renders: {email}, {ttl} (minutes), {maxMb}, {quota}, {updated}.
+ * page renders: {email}, {repo}, {ttl} (minutes), {maxMb}, {quota}, {updated}.
  */
 export type Block = string | { list: string[] };
 

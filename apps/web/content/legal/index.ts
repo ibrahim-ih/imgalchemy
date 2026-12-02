@@ -38,6 +38,7 @@ export function fillTokens(text: string, pending: string, date: string): string 
   const show = (value: string) => (value === PENDING ? pending : value);
   const values: Record<string, string> = {
     email: show(LEGAL.email),
+    repo: LEGAL.repository,
     ttl: String(LEGAL.fileTtlMinutes),
     maxMb: String(LEGAL.maxFileMb),
     quota: String(LEGAL.freeDailyConversions),

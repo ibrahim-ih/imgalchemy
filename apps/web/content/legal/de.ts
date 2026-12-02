@@ -6,7 +6,7 @@ const de: LegalContent = {
     description:
       'Was mit deinen Bildern passiert: Umwandlung auf deinem Gerät, sicherer Server, Löschung nach spätestens 1 Stunde, ein Funktions-Cookie, kein Tracking.',
     intro:
-      'ImgAlchemy hat keine Konten, fragt nach keiner E-Mail-Adresse und verkauft nichts. Hier steht genau, was mit deinen Bildern geschieht und welche wenigen Daten der Dienst zum Funktionieren braucht.',
+      'ImgAlchemy hat keine Konten, fragt nach keiner E-Mail-Adresse und verkauft nichts. Hier steht genau, was mit deinen Bildern geschieht und welche wenigen Daten der Dienst zum Funktionieren braucht. ImgAlchemy ist ein privates, nicht kommerzielles Open-Source-Projekt; der Code ist öffentlich unter {repo}.',
     sections: [
       {
         heading: 'Deine Bilder',
@@ -111,7 +111,7 @@ const de: LegalContent = {
       {
         heading: 'Open Source',
         body: [
-          'Der Quellcode von ImgAlchemy ist unter der MIT-Lizenz auf GitHub veröffentlicht. Name und Logo von ImgAlchemy fallen nicht unter diese Lizenz.',
+          'ImgAlchemy ist ein privates, nicht kommerzielles Open-Source-Projekt einer Privatperson, keines Unternehmens. Der Quellcode ist unter der MIT-Lizenz unter {repo} veröffentlicht: Jeder kann nachvollziehen, wie es funktioniert. Name und Logo von ImgAlchemy fallen nicht unter diese Lizenz.',
         ],
       },
       {

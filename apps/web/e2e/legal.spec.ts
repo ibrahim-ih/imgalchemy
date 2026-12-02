@@ -28,7 +28,7 @@ test('the footer links to them, and the privacy policy covers what spec §11 ask
   await expect(page).toHaveURL(/\/fr\/privacy$/);
   await expect(page).toHaveTitle('Politique de confidentialité | ImgAlchemy');
   await expect(page.getByText(/un seul cookie, NEXT_LOCALE/)).toBeVisible();
-  await expect(page.getByRole('cell', { name: 'Cloudflare, Inc.' })).toBeVisible();
+  await expect(page.getByRole('cell', { name: 'Cloudflare, Inc.' }).first()).toBeVisible();
   if (CLOUD) {
     await expect(page.getByText(/supprimé au plus tard au bout de 60 minutes/)).toBeVisible();
     await expect(page.getByText(/20 conversions serveur par jour/)).toBeVisible();
@@ -48,6 +48,20 @@ test('the legal notice is in French on every language version', async ({ page })
   await expect(page.getByText(/französische Recht/)).toBeVisible();
   const notice = page.locator('[lang="fr"]');
   await expect(notice.getByRole('heading', { name: 'Éditeur du site' })).toBeVisible();
+  // Non-professional publisher (LCEN art. 6-III-2), contact and host known: nothing left to fill.
+  await expect(notice.getByText(/article 6, III, 2/)).toBeVisible();
+  await expect(
+    notice.getByRole('link', { name: 'contact@imgalchemy.com' }).first(),
+  ).toHaveAttribute('href', 'mailto:contact@imgalchemy.com');
+  await expect(notice.getByText(/Cloudflare, Inc\., 101 Townsend St/)).toBeVisible();
+  const placeholders = page.getByText(/à compléter/);
+  if (CLOUD) {
+    // Only the v2 conversion server is still undecided (lib/legal.ts), and only its line says so.
+    await expect(placeholders).toHaveCount(1);
+    await expect(placeholders).toHaveText(/^Le serveur de conversion est hébergé par/);
+  } else {
+    await expect(placeholders).toHaveCount(0);
+  }
   await expect(notice.getByRole('heading', { name: 'Hébergement' })).toBeVisible();
   await expect(notice.getByRole('link', { name: 'politique de confidentialité' })).toHaveAttribute(
     'href',
