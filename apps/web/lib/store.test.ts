@@ -10,6 +10,14 @@ import {
   useQueue,
 } from './store.ts';
 
+/** The cloud flag (lib/flags.ts), switched per test: on by default to test the cloud path. */
+const flags = vi.hoisted(() => ({ cloud: true }));
+vi.mock('./flags.ts', () => ({
+  get CLOUD_ENABLED() {
+    return flags.cloud;
+  },
+}));
+
 /** Every call the fake engine received, still pending until `finish` is called. */
 interface Call {
   to: FormatId;
@@ -320,6 +328,40 @@ describe('conversion runner', () => {
 });
 
 const PSD = Uint8Array.from([0x38, 0x42, 0x50, 0x53, 0, 1, 0, 0]);
+
+describe('v1, cloud off', () => {
+  beforeEach(() => {
+    flags.cloud = false;
+    return () => {
+      flags.cloud = true;
+    };
+  });
+
+  it('marks server-only conversions as coming soon, never asks, never uploads', async () => {
+    const HEIC = Uint8Array.from([0, 0, 0, 0x18, ...[...'ftypheic'].map((c) => c.charCodeAt(0))]);
+    await useQueue
+      .getState()
+      .addFiles([new File([PSD], 'layers.psd'), new File([HEIC], 'IMG_0001.HEIC')]);
+    useQueue.getState().convertNew();
+    await idle();
+    const [psd, heic] = useQueue.getState().items;
+    expect(psd?.conversion).toEqual({ status: 'error', problem: 'soon', to: 'webp' });
+    expect(heic?.conversion).toMatchObject({ status: 'error', problem: 'heicSoon' });
+    expect(useQueue.getState().cloudConsent).toBe('ask');
+    expect(cloud.upload).not.toHaveBeenCalled();
+    expect(calls).toHaveLength(0);
+  });
+
+  it('Convert does not retry them: nothing can fix them in this version', async () => {
+    await useQueue.getState().addFiles([new File([PSD], 'layers.psd')]);
+    useQueue.getState().convertNew();
+    await idle();
+    useQueue.getState().convertAll();
+    await idle();
+    expect(useQueue.getState().items[0]?.conversion).toMatchObject({ problem: 'soon' });
+    expect(cloud.upload).not.toHaveBeenCalled();
+  });
+});
 
 describe('cloud path', () => {
   const addPsd = async () => {

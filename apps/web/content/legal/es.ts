@@ -122,6 +122,35 @@ const es: LegalContent = {
       },
     ],
   },
+  local: {
+    privacy: {
+      0: [
+        'Todas las conversiones se hacen por completo en tu navegador: el archivo se lee y se convierte en tu dispositivo y nunca nos llega. No se sube nada, así que no hay nada que guardar, mirar ni borrar por nuestra parte.',
+        'La ubicación, los datos de la cámara y el resto de metadatos se eliminan del archivo convertido.',
+        'Algunos formatos necesitan más de lo que puede hacer un navegador (RAW de cámara, PSD, PDF, HEIC fuera de Safari, salida JPEG XL). Se anuncian como disponibles próximamente y, mientras tanto, no se envía nada a ningún sitio.',
+      ],
+      1: [
+        'ImgAlchemy no tiene ningún servidor que reciba tus archivos. Como cualquier sitio web, las páginas las entrega nuestro proveedor de alojamiento y su red, que tratan datos técnicos como tu dirección IP solo para servir las páginas y protegerlas frente a ataques.',
+      ],
+      2: [
+        'ImgAlchemy usa una sola cookie, NEXT_LOCALE, y solo si eliges un idioma con el botón de idioma. Recuerda esa elección durante un año. Es estrictamente funcional, por eso no hay banner de cookies. No hay cookies publicitarias ni de seguimiento.',
+        'Tu navegador también guarda, solo en tu dispositivo, tus ajustes de conversión, el último formato elegido y tu tema claro u oscuro. Puedes borrarlos cuando quieras desde los ajustes del navegador.',
+      ],
+      5: [
+        'Según el RGPD, las estadísticas y los informes de errores se basan en nuestro interés legítimo en ofrecer un servicio fiable. Nunca tratamos tus imágenes.',
+        'Como no guardamos cuentas ni perfiles, no tenemos ningún dato que te identifique. Aun así, tienes derecho a acceder a tus datos, rectificarlos, suprimirlos y oponerte a su tratamiento: escríbenos a {email}. También puedes presentar una reclamación ante tu autoridad de protección de datos (en España, la AEPD; en Francia, la CNIL).',
+      ],
+    },
+    terms: {
+      0: [
+        'ImgAlchemy convierte imágenes de un formato a otro en tu navegador. Es gratuito, sin registro, sin publicidad, sin opciones de pago y sin límites.',
+        'Algunos formatos que necesitan un servidor (RAW de cámara, PSD, PDF, salida JPEG XL…) llegarán pronto.',
+      ],
+      1: [
+        'Conservas todos los derechos sobre los archivos que conviertes; nosotros no reclamamos ninguno. Eres responsable de tener derecho a usarlos. Tus archivos se quedan en tu dispositivo: nunca los recibimos.',
+      ],
+    },
+  },
 };
 
 export default es;

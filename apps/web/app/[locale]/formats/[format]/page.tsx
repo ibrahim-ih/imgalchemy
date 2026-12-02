@@ -11,7 +11,7 @@ import { Link } from '@/i18n/navigation.ts';
 import { alternatesFor } from '@/lib/alternates.ts';
 import { formatDate, localesWith, seoContent } from '@/lib/seo/content.ts';
 import { absoluteUrl, breadcrumbs } from '@/lib/seo/jsonld.ts';
-import { GUIDE_FORMATS, HUB_FORMATS, PAIRS } from '@/lib/seo/pairs.ts';
+import { GUIDE_FORMATS, LIVE_HUBS, LIVE_PAIRS } from '@/lib/seo/pairs.ts';
 
 /** Format guides `/formats/[format]` (spec §4): what it is, pros and cons, compatibility. */
 /**
@@ -66,8 +66,8 @@ export default async function FormatGuidePage({ params }: PageProps<'/[locale]/f
     { name: t('header.nav.formats'), path: '/formats' },
     { name: def.label, path },
   ];
-  const from = PAIRS.filter((p) => p.from === format && all.pairs[p.slug]);
-  const to = PAIRS.filter((p) => p.to === format && all.pairs[p.slug]);
+  const from = LIVE_PAIRS.filter((p) => p.from === format && all.pairs[p.slug]);
+  const to = LIVE_PAIRS.filter((p) => p.to === format && all.pairs[p.slug]);
   const yesNo = (value: boolean) => (value ? t('seo.yes') : t('seo.no'));
   const compression =
     def.features.lossy && def.features.lossless
@@ -152,7 +152,7 @@ export default async function FormatGuidePage({ params }: PageProps<'/[locale]/f
           </LinkGrid>
         </Section>
       )}
-      {(to.length > 0 || HUB_FORMATS.includes(format)) && (
+      {(to.length > 0 || LIVE_HUBS.includes(format)) && (
         <Section id="to" title={t('seo.convertTo', { format: def.label })}>
           <LinkGrid>
             {to.map((p) => (
@@ -162,7 +162,7 @@ export default async function FormatGuidePage({ params }: PageProps<'/[locale]/f
                 </Link>
               </li>
             ))}
-            {HUB_FORMATS.includes(format) && all.hubs[format] && (
+            {LIVE_HUBS.includes(format) && all.hubs[format] && (
               <li>
                 <Link href={`/convert/${format}`} className={pillClass}>
                   {t('seo.hubH1', { to: def.label })}

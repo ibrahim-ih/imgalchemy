@@ -1,6 +1,19 @@
 import { expect, test } from '@playwright/test';
 
+import { CLOUD } from './flags.ts';
+
 /** The priority pair pages (spec §12.1), in English; every other language has the same set. */
+/** Pairs only our server converts: noindex "coming soon" pages while the cloud is off (v1). */
+const CLOUD_ONLY = [
+  'raw-to-jpg',
+  'nef-to-jpg',
+  'cr2-to-jpg',
+  'dng-to-jpg',
+  'psd-to-png',
+  'pdf-to-jpg',
+  'jpg-to-jxl',
+];
+
 const PAIRS = [
   'heic-to-jpg',
   'heic-to-png',
@@ -90,6 +103,17 @@ test('every pair page answers, with valid structured data', async ({ request }) 
       blocks.every((b) => b['@context'] === 'https://schema.org'),
       slug,
     ).toBe(true);
+    expect(html, slug).toMatch(/<link rel="canonical" href="[^"]+\/[a-z0-9]+-to-[a-z0-9]+"/);
+    if (!CLOUD && CLOUD_ONLY.includes(slug)) {
+      // v1: reachable, but promises nothing and isn't indexed.
+      expect(blocks.map((b) => b['@type']).sort(), slug).toEqual([
+        'BreadcrumbList',
+        'Organization',
+      ]);
+      expect(html, slug).toContain('<meta name="robots" content="noindex, follow"/>');
+      expect(html, slug).not.toContain('hrefLang="x-default"');
+      continue;
+    }
     expect(blocks.map((b) => b['@type']).sort(), slug).toEqual([
       'BreadcrumbList',
       'FAQPage',
@@ -97,7 +121,6 @@ test('every pair page answers, with valid structured data', async ({ request }) 
       'Organization',
       'WebApplication',
     ]);
-    expect(html, slug).toMatch(/<link rel="canonical" href="[^"]+\/[a-z0-9]+-to-[a-z0-9]+"/);
     expect(html, slug).toContain('hrefLang="x-default"');
   }
 });
@@ -132,8 +155,12 @@ test('translated pages are written in their language, with every alternate', asy
   }
   await page.goto('/ar/raw-to-jpg');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-  await expect(page.getByText('رفع آمن، وحذف خلال ساعة واحدة').first()).toBeVisible();
-  await expect(page.getByText('ملفاتك لا تغادر جهازك أبدًا')).toHaveCount(0);
+  if (CLOUD) {
+    await expect(page.getByText('رفع آمن، وحذف خلال ساعة واحدة').first()).toBeVisible();
+    await expect(page.getByText('ملفاتك لا تغادر جهازك أبدًا')).toHaveCount(0);
+  } else {
+    await expect(page.getByRole('heading', { name: 'قريبًا' })).toBeVisible();
+  }
 });
 
 test('a pair page presets the converter and keeps its privacy promise honest', async ({ page }) => {
@@ -153,10 +180,24 @@ test('a pair page presets the converter and keeps its privacy promise honest', a
   await expect(page.getByText('Converted to JPEG')).toBeVisible();
   await expect(page.getByText('Your files never leave your device').first()).toBeVisible();
 
-  // A pair that uses our server never claims "no upload" (spec §21).
-  await page.goto('/raw-to-jpg');
-  await expect(page.getByText('Your files never leave your device')).toHaveCount(0);
-  await expect(page.getByText('Uploaded securely, deleted within 1 hour').first()).toBeVisible();
+  if (CLOUD) {
+    // A pair that uses our server never claims "no upload" (spec §21).
+    await page.goto('/raw-to-jpg');
+    await expect(page.getByText('Your files never leave your device')).toHaveCount(0);
+    await expect(page.getByText('Uploaded securely, deleted within 1 hour').first()).toBeVisible();
+  } else {
+    // v1: no converter and no promise on a conversion that needs the server.
+    await page.goto('/raw-to-jpg');
+    await expect(page.getByRole('heading', { name: 'Coming soon' })).toBeVisible();
+    await expect(page.getByTestId('file-input')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'TIFF to JPG' })).toBeVisible();
+    // HEIC stays live: Safari converts it on the device.
+    await page.goto('/heic-to-jpg');
+    await expect(
+      page.getByText('On your device in Safari; other browsers coming soon'),
+    ).toBeVisible();
+    await expect(page.getByText(/secure server/)).toHaveCount(0);
+  }
 });
 
 test('staging is never indexed (spec §12.2)', async ({ request }) => {
@@ -174,6 +215,11 @@ test('sitemap, llms.txt and Open Graph images', async ({ request }) => {
   expect(sitemap).toContain('hreflang="ar" href="http://localhost:3000/ar"');
   expect(sitemap).toMatch(/<lastmod>2026-11-30/);
   expect(sitemap).toContain('<loc>http://localhost:3000/fr/heic-to-jpg</loc>');
+  if (!CLOUD) {
+    expect(sitemap).not.toContain('/raw-to-jpg');
+    expect(sitemap).not.toContain('/convert/jxl');
+    expect(await (await request.get('/llms.txt')).text()).not.toMatch(/raw-to-jpg|secure server/);
+  }
   expect(sitemap).toContain('hreflang="de" href="http://localhost:3000/de/formats/heic"');
 
   const llms = await request.get('/llms.txt');

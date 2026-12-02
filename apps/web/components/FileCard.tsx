@@ -296,6 +296,7 @@ function ConversionStatus({
             t,
             conversion.problem,
             getFormat(format).label,
+            conversion.to ? getFormat(conversion.to).label : '',
             // The API counts in binary megabytes (MAX_FILE_SIZE_MB × 1024²): "50 MB".
             new Intl.NumberFormat(locale, {
               style: 'unit',
@@ -312,6 +313,7 @@ function problemMessage(
   t: ReturnType<typeof useTranslations>,
   problem: ConversionProblem,
   format: string,
+  to: string,
   max: string,
 ): string {
   switch (problem) {
@@ -337,5 +339,9 @@ function problemMessage(
       return t('status.problem.expired');
     case 'timeout':
       return t('status.problem.timeout');
+    case 'soon':
+      return t('status.problem.soon', { from: format, to });
+    case 'heicSoon':
+      return t('status.problem.heicSoon');
   }
 }

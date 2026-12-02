@@ -13,7 +13,11 @@ const nextConfig: NextConfig = {
   async headers() {
     const env = (process.env.NEXT_PUBLIC_ENV ?? 'development') as
       'development' | 'staging' | 'production';
-    const api = originOf(process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/v1');
+    // v1 (cloud off): the browser never talks to the conversion API, so the CSP doesn't allow it.
+    const api =
+      process.env.NEXT_PUBLIC_CLOUD_ENABLED === 'true'
+        ? originOf(process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/v1')
+        : null;
     const headers = securityHeaders({
       env,
       dev: process.env.NODE_ENV === 'development',

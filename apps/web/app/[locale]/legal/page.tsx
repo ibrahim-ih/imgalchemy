@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import type { Locale } from '@/i18n/config.ts';
 import { Link } from '@/i18n/navigation.ts';
 import { alternatesFor } from '@/lib/alternates.ts';
+import { CLOUD_ENABLED } from '@/lib/flags.ts';
 import { LEGAL, PENDING } from '@/lib/legal.ts';
 
 /**
@@ -41,7 +42,8 @@ export default async function LegalNoticePage({ params }: PageProps<'/[locale]/l
   // The notice is French: an undecided value reads "à compléter" whatever the page language.
   const v = (value: string) => (value === PENDING ? '[à compléter]' : value);
   const { publisher, host, email } = LEGAL;
-  const apiHost = LEGAL.processors.find((p) => p.role === 'apiHost');
+  // v1: no conversion server to declare (lib/flags.ts).
+  const apiHost = CLOUD_ENABLED ? LEGAL.processors.find((p) => p.role === 'apiHost') : undefined;
 
   return (
     <article className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 py-10">

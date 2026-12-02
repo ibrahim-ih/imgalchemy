@@ -51,7 +51,9 @@
     "write": "Schreiben",
     "local": "Auf deinem Gerät",
     "cloud": "Sichere Cloud",
-    "none": "—"
+    "none": "—",
+    "soon": "Demnächst",
+    "introLocal": "Alle Formate, die ImgAlchemy lesen und schreiben kann. Umgewandelt wird auf deinem Gerät; die wenigen Formate, die mehr brauchen, folgen bald."
   },
   "notFound": {
     "title": "Seite nicht gefunden",
@@ -106,7 +108,8 @@
     "cancel": "Abbrechen",
     "progress": "{done} von {total} umgewandelt",
     "settings": "Einstellungen",
-    "progressLabel": "Fortschritt der Umwandlung"
+    "progressLabel": "Fortschritt der Umwandlung",
+    "soonOption": "{format} (demnächst)"
   },
   "status": {
     "queued": "Wartet…",
@@ -134,7 +137,9 @@
       "cloudTooLarge": "Diese Datei ist zu groß für die Umwandlung in der Cloud (max. {max}). Verkleinere sie zuerst.",
       "offline": "Du bist offline – neuer Versuch, sobald du wieder online bist.",
       "expired": "Die umgewandelte Datei wurde bereits von unserem Server gelöscht. Wandle sie erneut um.",
-      "timeout": "Die Umwandlung hat zu lange gedauert. Versuche es mit einer kleineren Datei."
+      "timeout": "Die Umwandlung hat zu lange gedauert. Versuche es mit einer kleineren Datei.",
+      "soon": "Die Umwandlung von {from} in {to} kommt bald.",
+      "heicSoon": "HEIC wird in Safari auf deinem Gerät umgewandelt. Andere Browser folgen bald."
     }
   },
   "settings": {
@@ -210,7 +215,11 @@
     "writes": "ImgAlchemy schreibt es",
     "convertFrom": "{format} in ein anderes Format umwandeln",
     "convertTo": "Andere Formate in {format} umwandeln",
-    "guideLink": "Über {format}"
+    "guideLink": "Über {format}",
+    "whereSafariLocal": "In Safari auf deinem Gerät; andere Browser folgen bald",
+    "soonTitle": "Demnächst verfügbar",
+    "soonText": "Für {from} in {to} braucht es unseren sicheren Server, der noch nicht geöffnet ist. Bis dahin funktionieren diese Umwandlungen direkt in deinem Browser:",
+    "hubSoonText": "Für die Umwandlung in {to} braucht es unseren sicheren Server, der noch nicht geöffnet ist. Bis dahin entstehen diese Formate direkt in deinem Browser:"
   },
   "legal": {
     "pending": "noch offen",

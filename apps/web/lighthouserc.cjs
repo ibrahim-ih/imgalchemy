@@ -11,7 +11,7 @@ const PAGES = [
   '/',
   '/ar',
   '/heic-to-jpg',
-  '/raw-to-jpg',
+  '/webp-to-jpg',
   '/png-to-webp',
   '/convert/webp',
   '/formats/heic',

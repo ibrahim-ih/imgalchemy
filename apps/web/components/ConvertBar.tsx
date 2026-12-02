@@ -1,19 +1,27 @@
 'use client';
 
-import { type FormatId, getFormat, isFormatId } from '@imgalchemy/formats';
+import { type FormatId, getFormat, isFormatId, listFormats } from '@imgalchemy/formats';
 import { ArrowRight, ChevronDown, LoaderCircle, SlidersHorizontal } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState } from 'react';
 
-import { LOCAL_TARGETS } from '@/lib/engine/capabilities.ts';
+import { LOCAL_ENCODABLE, LOCAL_TARGETS } from '@/lib/engine/capabilities.ts';
+import { CLOUD_ENABLED } from '@/lib/flags.ts';
 import { type SummaryPart, summaryParts } from '@/lib/settings.ts';
-import { targetFor, useQueue } from '@/lib/store.ts';
+import { COMING_SOON, targetFor, useQueue } from '@/lib/store.ts';
 
 /** The panel is only downloaded when opened: it isn't part of the landing page budget. */
 const SettingsPanel = dynamic(() => import('./SettingsPanel.tsx').then((m) => m.SettingsPanel), {
   ssr: false,
 });
+
+/** Outputs only our server writes (JPEG XL, TIFF…): listed as "coming soon" while it's closed. */
+const SERVER_TARGETS = CLOUD_ENABLED
+  ? []
+  : listFormats()
+      .filter((f) => f.encode.includes('server') && !LOCAL_ENCODABLE.has(f.id))
+      .map((f) => f.id);
 
 /** Files dropped together arrive in a few batches: wait a moment before starting. */
 const AUTO_CONVERT_DELAY_MS = 150;
@@ -38,7 +46,11 @@ export function ConvertBar() {
 
   const count = (status: string) => items.filter((i) => i.conversion.status === status).length;
   const idle = count('idle');
-  const stopped = count('error') + count('cancelled');
+  // Files whose conversion isn't available yet don't count: no button can fix them.
+  const stopped =
+    items.filter(
+      (i) => i.conversion.status === 'error' && !COMING_SOON.includes(i.conversion.problem),
+    ).length + count('cancelled');
   const done = count('done');
   const todo = idle + stopped;
 
@@ -75,6 +87,11 @@ export function ConvertBar() {
           ].map((id) => (
             <option key={id} value={id}>
               {getFormat(id).label}
+            </option>
+          ))}
+          {SERVER_TARGETS.filter((id) => id !== target).map((id) => (
+            <option key={id} value={id} disabled>
+              {t('convert.soonOption', { format: getFormat(id).label })}
             </option>
           ))}
         </select>

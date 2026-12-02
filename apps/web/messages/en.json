@@ -51,7 +51,9 @@
     "write": "Write",
     "local": "On your device",
     "cloud": "Secure cloud",
-    "none": "—"
+    "none": "—",
+    "soon": "Coming soon",
+    "introLocal": "Every format ImgAlchemy can read and write. Conversions happen on your device, and the few formats that need more are coming soon."
   },
   "notFound": {
     "title": "Page not found",
@@ -106,7 +108,8 @@
     "cancel": "Cancel",
     "progress": "{done} of {total} converted",
     "settings": "Settings",
-    "progressLabel": "Conversion progress"
+    "progressLabel": "Conversion progress",
+    "soonOption": "{format} (coming soon)"
   },
   "status": {
     "queued": "Waiting…",
@@ -134,7 +137,9 @@
       "cloudTooLarge": "This file is too large for cloud conversion (max {max}). Try resizing it first.",
       "offline": "You're offline — will retry when you're back.",
       "expired": "The converted file was already deleted from our server. Convert it again.",
-      "timeout": "The conversion took too long. Try a smaller file."
+      "timeout": "The conversion took too long. Try a smaller file.",
+      "soon": "Converting {from} to {to} is coming soon.",
+      "heicSoon": "HEIC converts on your device in Safari. Other browsers are coming soon."
     }
   },
   "settings": {
@@ -210,7 +215,11 @@
     "writes": "ImgAlchemy writes it",
     "convertFrom": "Convert {format} to another format",
     "convertTo": "Convert other formats to {format}",
-    "guideLink": "About {format}"
+    "guideLink": "About {format}",
+    "whereSafariLocal": "On your device in Safari; other browsers coming soon",
+    "soonTitle": "Coming soon",
+    "soonText": "Converting {from} to {to} needs our secure server, which isn’t open yet. In the meantime, these conversions work right in your browser:",
+    "hubSoonText": "Converting to {to} needs our secure server, which isn’t open yet. In the meantime, these formats are written right in your browser:"
   },
   "legal": {
     "pending": "to be completed",

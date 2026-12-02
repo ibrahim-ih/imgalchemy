@@ -2,6 +2,8 @@ import { readFile } from 'node:fs/promises';
 
 import { type Page, expect, test } from '@playwright/test';
 
+import { CLOUD } from './flags.ts';
+
 const fixture = async (name: string, mimeType: string) => ({
   name,
   mimeType,
@@ -78,7 +80,13 @@ test('HEIC asks for the secure server when the browser has no HEIC decoder', asy
 }) => {
   test.skip(browserName === 'webkit', 'Safari decodes HEIC itself');
   await page.getByTestId('file-input').setInputFiles(await fixture('sunset.heic', 'image/heic'));
-  await expect(page.getByText('Needs our secure server: waiting for your OK')).toBeVisible();
+  await expect(
+    page.getByText(
+      CLOUD
+        ? 'Needs our secure server: waiting for your OK'
+        : 'HEIC converts on your device in Safari. Other browsers are coming soon.',
+    ),
+  ).toBeVisible();
   // The card falls back to the format chip when the thumbnail can't be shown.
   await expect(page.getByRole('img', { name: 'sunset.heic' })).toHaveCount(0);
 });

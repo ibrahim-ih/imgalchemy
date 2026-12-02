@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+import { CLOUD } from './flags.ts';
+
 const LOCALES = ['', '/fr', '/es', '/de', '/pt', '/ar'];
 
 test('the legal pages exist in every language (spec §4, §11)', async ({ request }) => {
@@ -25,10 +27,19 @@ test('the footer links to them, and the privacy policy covers what spec §11 ask
     .click();
   await expect(page).toHaveURL(/\/fr\/privacy$/);
   await expect(page).toHaveTitle('Politique de confidentialité | ImgAlchemy');
-  await expect(page.getByText(/supprimé au plus tard au bout de 60 minutes/)).toBeVisible();
   await expect(page.getByText(/un seul cookie, NEXT_LOCALE/)).toBeVisible();
   await expect(page.getByRole('cell', { name: 'Cloudflare, Inc.' })).toBeVisible();
-  await expect(page.getByText(/20 conversions serveur par jour/)).toBeVisible();
+  if (CLOUD) {
+    await expect(page.getByText(/supprimé au plus tard au bout de 60 minutes/)).toBeVisible();
+    await expect(page.getByText(/20 conversions serveur par jour/)).toBeVisible();
+  } else {
+    // v1: nothing is uploaded, and the policy says so.
+    await expect(page.getByText(/ne nous est jamais envoyé/)).toBeVisible();
+    await expect(page.getByText(/60 minutes/)).toHaveCount(0);
+    await expect(
+      page.getByRole('cell', { name: 'Hébergement du serveur de conversion' }),
+    ).toHaveCount(0);
+  }
 });
 
 test('the legal notice is in French on every language version', async ({ page }) => {

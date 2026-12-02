@@ -122,6 +122,35 @@ const en: LegalContent = {
       },
     ],
   },
+  local: {
+    privacy: {
+      0: [
+        'Every conversion runs entirely in your browser: the file is read and converted on your device and never sent to us. There is no upload, so there is nothing for us to store, look at or delete.',
+        'Location, camera details and other metadata are removed from the converted file.',
+        'Some formats need more than a browser can do (camera RAW, PSD, PDF, HEIC outside Safari, JPEG XL output). They are announced as coming soon, and nothing is sent anywhere in the meantime.',
+      ],
+      1: [
+        'ImgAlchemy has no server that receives your files. Like any website, the pages are delivered by our host and its network, which process technical data such as your IP address only to serve the pages and protect them against attacks.',
+      ],
+      2: [
+        'ImgAlchemy uses one cookie, NEXT_LOCALE, and only if you choose a language with the language button. It remembers that choice for one year. It is strictly functional, which is why there is no cookie banner. There are no advertising or tracking cookies.',
+        'Your browser also keeps, on your device only, your conversion settings, the last format you chose and your light or dark theme. You can clear them at any time from your browser settings.',
+      ],
+      5: [
+        'Under the GDPR, statistics and error reports are based on our legitimate interest in running a reliable service. Your images are never processed by us.',
+        'Since we keep no account and no personal profile, we hold nothing that identifies you. You still have the right to access, correct or erase your data, and to object to its processing: write to {email}. You can also lodge a complaint with your data protection authority (in France, the CNIL).',
+      ],
+    },
+    terms: {
+      0: [
+        'ImgAlchemy converts images between formats, in your browser. It is offered free of charge, without registration, advertising or paid options, and without limits.',
+        'Some formats that need a server (camera RAW, PSD, PDF, JPEG XL output…) are coming soon.',
+      ],
+      1: [
+        'You keep every right over the files you convert, and we claim none. You are responsible for having the right to use them. Your files stay on your device: we never receive them.',
+      ],
+    },
+  },
 };
 
 export default en;

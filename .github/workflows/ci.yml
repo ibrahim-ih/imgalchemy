@@ -90,6 +90,45 @@ jobs:
           path: apps/web/test-results/
           retention-days: 7
 
+  # The cloud path stays tested while v1 ships with it off (lib/flags.ts): the e2e suite again,
+  # on a build with NEXT_PUBLIC_CLOUD_ENABLED=true. In parallel with `ci`.
+  e2e-cloud:
+    name: e2e (cloud on)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_CLOUD_ENABLED: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build (cloud path on)
+        run: pnpm build
+
+      - name: Install Playwright browser
+        run: pnpm --filter @imgalchemy/web exec playwright install --with-deps chromium
+
+      - name: E2E tests
+        run: pnpm test:e2e
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report-cloud
+          path: apps/web/test-results/
+          retention-days: 7
+
   # Lighthouse on a production-like build (spec §12.2): SEO must score 100. In parallel with `ci`,
   # because it needs its own build (the `ci` build is noindex, like staging).
   lighthouse:

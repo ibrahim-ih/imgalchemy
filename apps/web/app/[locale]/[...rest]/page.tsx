@@ -8,6 +8,7 @@ import { Converter } from '@/components/Converter.tsx';
 import { JsonLd } from '@/components/JsonLd.tsx';
 import { TrackPairView } from '@/components/Telemetry.tsx';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs.tsx';
+import { ComingSoon } from '@/components/seo/ComingSoon.tsx';
 import { Faq } from '@/components/seo/Faq.tsx';
 import { LinkGrid, Section, pillClass } from '@/components/seo/Prose.tsx';
 import { getLocaleConfig, isLocale } from '@/i18n/config.ts';
@@ -15,7 +16,15 @@ import { Link } from '@/i18n/navigation.ts';
 import { alternatesFor } from '@/lib/alternates.ts';
 import { formatDate, localesWith, seoContent } from '@/lib/seo/content.ts';
 import { breadcrumbs, faqPage, howTo, webApplication } from '@/lib/seo/jsonld.ts';
-import { PAIR_SLUGS, type Pair, type PairWhere, findPair, relatedPairs } from '@/lib/seo/pairs.ts';
+import { CLOUD_ENABLED } from '@/lib/flags.ts';
+import {
+  PAIR_SLUGS,
+  type Pair,
+  type PairWhere,
+  findPair,
+  isLive,
+  relatedPairs,
+} from '@/lib/seo/pairs.ts';
 
 /**
  * Pair pages `/[from]-to-[to]` (spec §12.1), static for every language that has their content.
@@ -51,12 +60,18 @@ export async function generateMetadata({
   }
   const { locale, pair, content } = page;
   const path = `/${pair.slug}`;
-  const locales = await localesWith((c) => c.pairs[pair.slug]);
+  const live = isLive(pair);
+  // v1: a pair only our server converts is noindex and has no language alternates.
+  const locales = live ? await localesWith((c) => c.pairs[pair.slug]) : [locale];
   const image = { url: `/og/${pair.slug}`, width: 1200, height: 630, alt: content.title };
   return {
     title: content.title,
     description: content.description,
-    alternates: alternatesFor(locale, path, locales),
+    // A noindex page has no language alternates: canonical only.
+    alternates: live
+      ? alternatesFor(locale, path, locales)
+      : { canonical: alternatesFor(locale, path, locales)?.canonical ?? path },
+    ...(live ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       title: content.title,
       description: content.description,
@@ -105,13 +120,15 @@ export default async function PairPage({ params }: PageProps<'/[locale]/[...rest
 
   const steps = [
     t('seo.step1', names),
-    pair.where === 'device' ? t('seo.step2Device', names) : t('seo.step2Cloud', names),
+    pair.where === 'device' || !CLOUD_ENABLED
+      ? t('seo.step2Device', names)
+      : t('seo.step2Cloud', names),
     t('seo.step3', names),
   ];
   const where = {
     device: t('seo.whereDevice'),
     cloud: t('seo.whereCloud'),
-    safari: t('seo.whereSafari'),
+    safari: CLOUD_ENABLED ? t('seo.whereSafari') : t('seo.whereSafariLocal'),
   }[pair.where];
   const crumbs = [
     { name: t('seo.home'), path: '/' },
@@ -127,6 +144,42 @@ export default async function PairPage({ params }: PageProps<'/[locale]/[...rest
     [t('seo.support'), (id) => formatOf(id)?.support ?? '—'],
     [t('seo.size'), (id) => formatOf(id)?.size ?? '—'],
   ];
+
+  const table = (
+    <Section id="compare" title={t('seo.compare', names)}>
+      <CompareTable
+        label={t('seo.compare', names)}
+        pair={pair}
+        rows={rows}
+        feature={t('seo.feature')}
+      />
+    </Section>
+  );
+
+  // v1 (cloud off): the page stays reachable but promises nothing, and isn't indexed.
+  if (!isLive(pair)) {
+    const alternatives = relatedPairs(pair).filter((p) => all.pairs[p.slug]);
+    return (
+      <article className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-4 py-6 sm:py-10">
+        <JsonLd data={[breadcrumbs(locale, crumbs)]} />
+        <div className="flex flex-col gap-4">
+          <Breadcrumbs label={t('seo.home')} items={crumbs} />
+          <h1 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+            {t('seo.h1', names)}
+          </h1>
+        </div>
+        <ComingSoon
+          title={t('seo.soonTitle')}
+          text={t('seo.soonText', names)}
+          links={alternatives.map((p) => ({
+            href: `/${p.slug}`,
+            label: t('seo.pairLink', { from: p.fromLabel, to: p.toLabel }),
+          }))}
+        />
+        {table}
+      </article>
+    );
+  }
 
   return (
     <article className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-4 py-6 sm:py-10">
@@ -166,41 +219,7 @@ export default async function PairPage({ params }: PageProps<'/[locale]/[...rest
         ))}
       </Section>
 
-      <Section id="compare" title={t('seo.compare', names)}>
-        <div
-          role="region"
-          aria-label={t('seo.compare', names)}
-          tabIndex={0}
-          className="overflow-x-auto rounded-(--radius-card) border border-zinc-200 dark:border-zinc-800"
-        >
-          <table className="w-full text-sm">
-            <thead className="bg-zinc-50 dark:bg-zinc-900">
-              <tr>
-                <th scope="col" className="px-4 py-3 text-start font-medium">
-                  {t('seo.feature')}
-                </th>
-                <th scope="col" className="px-4 py-3 text-start font-medium">
-                  {pair.fromLabel}
-                </th>
-                <th scope="col" className="px-4 py-3 text-start font-medium">
-                  {pair.toLabel}
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
-              {rows.map(([label, value]) => (
-                <tr key={label}>
-                  <th scope="row" className="px-4 py-3 text-start font-medium">
-                    {label}
-                  </th>
-                  <td className="px-4 py-3">{value(pair.from)}</td>
-                  <td className="px-4 py-3">{value(pair.to)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Section>
+      {table}
 
       <Faq title={t('seo.faq')} items={content.faq} />
 
@@ -231,5 +250,53 @@ function PairLinks({ pairs, label }: { pairs: readonly Pair[]; label: (p: Pair) 
         </li>
       ))}
     </LinkGrid>
+  );
+}
+
+function CompareTable({
+  label,
+  feature,
+  pair,
+  rows,
+}: {
+  label: string;
+  feature: string;
+  pair: Pair;
+  rows: Array<[string, (id: FormatId) => string]>;
+}) {
+  return (
+    <div
+      role="region"
+      aria-label={label}
+      tabIndex={0}
+      className="overflow-x-auto rounded-(--radius-card) border border-zinc-200 dark:border-zinc-800"
+    >
+      <table className="w-full text-sm">
+        <thead className="bg-zinc-50 dark:bg-zinc-900">
+          <tr>
+            <th scope="col" className="px-4 py-3 text-start font-medium">
+              {feature}
+            </th>
+            <th scope="col" className="px-4 py-3 text-start font-medium">
+              {pair.fromLabel}
+            </th>
+            <th scope="col" className="px-4 py-3 text-start font-medium">
+              {pair.toLabel}
+            </th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
+          {rows.map(([label, value]) => (
+            <tr key={label}>
+              <th scope="row" className="px-4 py-3 text-start font-medium">
+                {label}
+              </th>
+              <td className="px-4 py-3">{value(pair.from)}</td>
+              <td className="px-4 py-3">{value(pair.to)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }

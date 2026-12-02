@@ -4,7 +4,7 @@ import { localizedPath } from '../alternates.ts';
 import { publicEnv } from '../env.ts';
 import { LEGAL } from '../legal.ts';
 import { seoContent } from './content.ts';
-import { GUIDE_FORMATS, HUB_FORMATS, PAIRS } from './pairs.ts';
+import { GUIDE_FORMATS, LIVE_HUBS, LIVE_PAIRS } from './pairs.ts';
 
 export interface SitemapPage {
   /** Path without the locale prefix: "/", "/heic-to-jpg"… */
@@ -30,8 +30,9 @@ export async function sitemapPages(): Promise<SitemapPage[]> {
   const pages: SitemapPage[] = [
     { path: '/', locales: [...LOCALE_CODES], lastModified: SITE_UPDATED },
     { path: '/formats', locales: [...LOCALE_CODES], lastModified: SITE_UPDATED },
-    ...PAIRS.map((p) => ({ path: `/${p.slug}`, ...where((c) => c.pairs[p.slug]) })),
-    ...HUB_FORMATS.map((f) => ({ path: `/convert/${f}`, ...where((c) => c.hubs[f]) })),
+    // v1: pages of conversions that need the server are noindex and stay out (lib/flags.ts).
+    ...LIVE_PAIRS.map((p) => ({ path: `/${p.slug}`, ...where((c) => c.pairs[p.slug]) })),
+    ...LIVE_HUBS.map((f) => ({ path: `/convert/${f}`, ...where((c) => c.hubs[f]) })),
     ...GUIDE_FORMATS.map((f) => ({ path: `/formats/${f}`, ...where((c) => c.formats[f]) })),
     ...['/privacy', '/terms', '/legal'].map((path) => ({
       path,

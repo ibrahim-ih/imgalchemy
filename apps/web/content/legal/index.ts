@@ -1,4 +1,5 @@
 import type { Locale } from '@/i18n/config.ts';
+import { CLOUD_ENABLED } from '@/lib/flags.ts';
 import { LEGAL, PENDING } from '@/lib/legal.ts';
 
 import ar from './ar.ts';
@@ -7,13 +8,26 @@ import en from './en.ts';
 import es from './es.ts';
 import fr from './fr.ts';
 import pt from './pt.ts';
-import type { LegalContent } from './types.ts';
+import type { Block, LegalContent, LegalDoc } from './types.ts';
 
 /** Legal pages per language. Server components only: none of it ships as JavaScript. */
 const CONTENT: Record<Locale, LegalContent> = { en, fr, es, de, pt, ar };
 
-export function legalContent(locale: Locale): LegalContent {
-  return CONTENT[locale];
+/** The legal texts as published: with the cloud off, the device-only versions of the sections. */
+export function legalContent(
+  locale: Locale,
+  cloud = CLOUD_ENABLED,
+): Pick<LegalContent, 'privacy' | 'terms'> {
+  const content = CONTENT[locale];
+  if (cloud) return content;
+  const patch = (doc: LegalDoc, bodies: Record<number, Block[]>): LegalDoc => ({
+    ...doc,
+    sections: doc.sections.map((section, i) => ({ ...section, body: bodies[i] ?? section.body })),
+  });
+  return {
+    privacy: patch(content.privacy, content.local.privacy),
+    terms: patch(content.terms, content.local.terms),
+  };
 }
 
 /**

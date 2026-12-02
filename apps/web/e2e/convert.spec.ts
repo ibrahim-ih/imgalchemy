@@ -1,5 +1,7 @@
 import { type Page, expect, test } from '@playwright/test';
 
+import { CLOUD } from './flags.ts';
+
 /**
  * PNGs with noisy content (so encoders have real work), encoded by the browser itself and kept
  * in the page as `File`s (window.__pngs).
@@ -234,13 +236,30 @@ test('the settings panel works with the keyboard', async ({ page }) => {
   await expect(button).toHaveAttribute('aria-expanded', 'false');
 });
 
+const PSD_FILE = {
+  name: 'layers.psd',
+  mimeType: 'image/vnd.adobe.photoshop',
+  buffer: Buffer.from([0x38, 0x42, 0x50, 0x53, 0, 1, 0, 0, 0, 0, 0, 0]),
+};
+
 test('asks before sending formats without a local codec to the secure server', async ({ page }) => {
-  await page.getByTestId('file-input').setInputFiles({
-    name: 'layers.psd',
-    mimeType: 'image/vnd.adobe.photoshop',
-    buffer: Buffer.from([0x38, 0x42, 0x50, 0x53, 0, 1, 0, 0, 0, 0, 0, 0]),
-  });
+  test.skip(!CLOUD, 'cloud path off');
+  await page.getByTestId('file-input').setInputFiles(PSD_FILE);
   await expect(page.getByText('Needs our secure server: waiting for your OK')).toBeVisible();
+});
+
+test('v1: formats that need the server are coming soon, and nothing is sent', async ({ page }) => {
+  test.skip(CLOUD, 'v1 only');
+  const toApi: string[] = [];
+  page.on('request', (r) => {
+    if (r.url().includes(':4000')) toApi.push(r.url());
+  });
+  await page.getByTestId('file-input').setInputFiles(PSD_FILE);
+  await expect(page.getByText('Converting PSD to WebP is coming soon.')).toBeVisible();
+  await expect(page.getByRole('region', { name: /secure server/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /^Convert/ })).toHaveCount(0);
+  await expect(page.getByRole('option', { name: 'JPEG XL (coming soon)' })).toBeDisabled();
+  expect(toApi).toEqual([]);
 });
 
 test('reports a damaged file', async ({ page }) => {
