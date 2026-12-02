@@ -72,7 +72,7 @@ await writeFile(
 // Root files (robots.txt, sitemap.xml…) are excluded; the RSC payloads (*.txt) next to the English
 // pages are too many for the 100-rule limit, and the Function lets any file through untouched.
 const files = (await readdir(out)).filter((f) =>
-  /\.(xml|svg|ico|png|json)$|^(robots|llms)\.txt$/.test(f),
+  /\.(xml|svg|ico|png|json|webmanifest)$|^(robots|llms)\.txt$/.test(f),
 );
 await writeFile(
   path.join(out, '_routes.json'),
@@ -83,6 +83,7 @@ await writeFile(
       exclude: [
         '/_next/*',
         '/og/*',
+        '/icons/*',
         ...LOCALE_CODES.filter((l) => l !== DEFAULT_LOCALE).flatMap((l) => [`/${l}`, `/${l}/*`]),
         ...files.map((f) => `/${f}`),
       ],
