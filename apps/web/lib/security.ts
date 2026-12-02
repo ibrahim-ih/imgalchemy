@@ -109,8 +109,11 @@ export function pageHeaders(
       vars.NEXT_PUBLIC_CLOUD_ENABLED === 'true'
         ? originOf(vars.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/v1')
         : null,
-      // Spec §15 and §19.4: analytics and error reports, when configured.
-      originOf(vars.NEXT_PUBLIC_ANALYTICS_HOST),
+      // Spec §15: the analytics API, only when analytics are fully configured (lib/analytics.ts).
+      vars.NEXT_PUBLIC_ANALYTICS_PROVIDER && vars.NEXT_PUBLIC_ANALYTICS_SITE
+        ? originOf(vars.NEXT_PUBLIC_ANALYTICS_HOST)
+        : null,
+      // Spec §19.4: error reports, when configured.
       // A DSN's origin is its ingest host (the key before @ is not part of it).
       originOf(vars.NEXT_PUBLIC_SENTRY_DSN),
     ].filter((origin): origin is string => origin !== null),
