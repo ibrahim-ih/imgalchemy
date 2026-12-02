@@ -1,0 +1,52 @@
+# Changelog
+
+All notable changes to ImgAlchemy are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [1.0.0] - 2026-12-02
+
+First public release, at https://imgalchemy.com.
+
+### Converter
+
+- Convert images in the browser, on your device: files are never uploaded.
+- Drop, pick, paste or add a whole folder; hundreds of files at once, converted in parallel
+  without freezing the page, with automatic conversion as soon as a format is chosen.
+- Read JPG, PNG, WebP, AVIF, GIF (first frame), BMP, TIFF (first page), ICO, SVG, JPEG XL and
+  HEIC (in Safari); write WebP, JPG, PNG, AVIF, GIF, ICO and BMP.
+- Settings per output format (quality, lossless, effort, colors, background, icon sizes…), with a
+  summary of what will be applied.
+- Download one file or everything as a ZIP, with a renaming pattern and no duplicate names.
+- Location, camera details and other metadata are removed from converted files.
+- Formats that need a server (camera RAW, PSD, PDF, HEIC outside Safari, JPEG XL output) are
+  shown as coming soon.
+
+### Languages and accessibility
+
+- English, French, Spanish, German, Portuguese and Arabic (right to left), with the browser
+  language chosen automatically on a first visit and a language menu everywhere.
+- Light and dark themes; keyboard navigation and WCAG 2.2 AA checks on every page type.
+
+### Guides and search
+
+- 20 conversion pages (such as HEIC to JPG), 6 "convert to" pages and 15 format guides, written
+  in the 6 languages, with answers, steps, comparisons and FAQs.
+- Sitemap, structured data, Open Graph images and `llms.txt`.
+
+### Privacy and security
+
+- Privacy policy, terms of use and legal notice in the 6 languages.
+- One functional cookie (the language chosen with the menu), no tracking cookie, no cookie
+  banner.
+- Optional audience measurement without cookies or personal data (Umami), and optional error
+  reports, both off unless configured.
+- Strict security headers (content security policy, HSTS) and a security policy for reporting
+  vulnerabilities.
+
+### Under the hood
+
+- Static site on Cloudflare Pages; the conversion API (Fastify, sharp, libvips, LibRaw, PDFium,
+  ImageMagick) is ready in this repository for v2, behind `NEXT_PUBLIC_CLOUD_ENABLED`.
+
+[1.0.0]: https://github.com/ibrahim-ih/imgalchemy/releases/tag/v1.0.0
