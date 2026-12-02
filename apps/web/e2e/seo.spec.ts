@@ -254,3 +254,19 @@ test('the flask logo is served as favicon, touch icon and app icons', async ({ r
   await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', /apple-icon/);
   await expect(page.locator('link[rel="manifest"]')).toHaveCount(1);
 });
+
+test('pages load without errors and the server HTML is the same on every build machine', async ({
+  page,
+  request,
+}) => {
+  // The paste hint is Ctrl+V in the HTML, ⌘V only after hydration on Apple devices.
+  expect(await (await request.get('/')).text()).toContain('paste an image with Ctrl+V');
+  for (const path of ['/', '/heic-to-jpg', '/fr', '/ar/heic-to-jpg', '/privacy', '/fr/legal']) {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(path);
+    await page.waitForLoadState('networkidle');
+    expect(errors, path).toEqual([]);
+    page.removeAllListeners('pageerror');
+  }
+});
