@@ -17,7 +17,13 @@ const nextConfig: NextConfig = {
     const headers = securityHeaders({
       env,
       dev: process.env.NODE_ENV === 'development',
-      connect: [api].filter((origin): origin is string => origin !== null),
+      connect: [
+        api,
+        // Spec §15 and §19.4: analytics and error reports, when configured.
+        originOf(process.env.NEXT_PUBLIC_ANALYTICS_HOST),
+        // A DSN's origin is its ingest host (the key before @ is not part of it).
+        originOf(process.env.NEXT_PUBLIC_SENTRY_DSN),
+      ].filter((origin): origin is string => origin !== null),
     });
     // Spec §12.2: staging and previews are never indexed (robots.txt and meta robots too).
     if (env !== 'production') headers.push({ key: 'X-Robots-Tag', value: 'noindex, nofollow' });

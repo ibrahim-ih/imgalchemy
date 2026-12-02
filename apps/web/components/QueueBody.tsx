@@ -5,6 +5,7 @@ import { Download, LoaderCircle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
+import { track } from '@/lib/analytics.ts';
 import { zipName } from '@/lib/naming.ts';
 import { type QueueItem, downloadNames, hasUnsavedWork, useQueue } from '@/lib/store.ts';
 
@@ -87,6 +88,7 @@ function DownloadAll({ items, names }: ListProps) {
       });
       const { makeZipBlob, saveBlob } = await import('@/lib/zip.ts');
       saveBlob(await makeZipBlob(entries), zipName());
+      track({ name: 'zip_download', props: { count: entries.length } });
       markDownloaded(entries.map((e) => e.id));
       setState('idle');
     } catch {

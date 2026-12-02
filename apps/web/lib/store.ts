@@ -103,7 +103,7 @@ export interface RejectedFile {
   reason: 'unsupported' | 'empty' | 'unreadable';
 }
 
-interface QueueState {
+export interface QueueState {
   items: QueueItem[];
   rejected: RejectedFile[];
   /** The format the user picked; null = smart default (see `targetFor`). */
