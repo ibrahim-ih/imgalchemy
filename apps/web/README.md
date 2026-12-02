@@ -64,3 +64,10 @@ Use logical utilities (`ms-*`, `pe-*`, `start-*`, `text-start`…). ESLint rejec
 - `lib/queueEvents.ts` turns queue changes into the spec §15 events (`file_added`, `convert_started`, `convert_done`, `convert_error`, `cloud_notice`); `zip_download`, `language_changed` and `pair_page_view` are sent where they happen. Properties are formats, counts, timings and codes, never file names.
 - `lib/monitoring.ts`: Sentry for browser errors when `NEXT_PUBLIC_SENTRY_DSN` is set. Only a small listener ships with the page; `@sentry/browser` is imported on the first error. No breadcrumbs, no PII, file names scrubbed.
 - `components/Telemetry.tsx` wires both in the layout.
+
+## Cloud flag (v1 = device only)
+
+- `NEXT_PUBLIC_CLOUD_ENABLED` (`lib/flags.ts`, default `false`). Off, the conversions that need the API (RAW, PSD, PDF, JPEG XL output, HEIC outside Safari) end as "coming soon" on their card, server-only targets are listed disabled, no consent notice is shown, the API is never called and the CSP doesn't allow it.
+- SEO with the flag off: pairs and hubs only the server handles (`isLive`, `isLiveHub` in `lib/seo/pairs.ts`) render a noindex "coming soon" page, without hreflang, and stay out of the sitemap, `llms.txt` and internal links. HEIC pages stay live with the `local` wording of `content/seo/<locale>/local.ts`.
+- The legal pages use `local` section rewrites (`content/legal/<locale>.ts`) when the flag is off.
+- Tests: unit tests cover both modes; the e2e suite reads the same variable (`e2e/flags.ts`), and CI runs it with the flag off (`ci`) and on (`e2e-cloud`).

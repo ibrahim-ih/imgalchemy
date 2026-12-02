@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { type DragEvent, useEffect, useRef, useState } from 'react';
 
 import { filesFromClipboard, filesFromDataTransfer } from '@/lib/collectFiles.ts';
+import { CLOUD_ENABLED } from '@/lib/flags.ts';
 import { useQueue } from '@/lib/store.ts';
 
 const FORMATS = inputFormats();
@@ -23,9 +24,11 @@ function isTyping(target: EventTarget | null): boolean {
 /** Drop, click, paste or folder: every way in leads to the same queue (section 5.1). */
 /**
  * `where`: what the privacy line promises. A page whose conversion uses our server must never
- * say files stay on the device (spec §21).
+ * say files stay on the device (spec §21). With the cloud off (v1), nothing is ever uploaded, so
+ * every page promises it.
  */
-export function DropZone({ where = 'device' }: { where?: 'device' | 'cloud' | 'safari' }) {
+export function DropZone({ where: asked = 'device' }: { where?: 'device' | 'cloud' | 'safari' }) {
+  const where = CLOUD_ENABLED ? asked : 'device';
   const t = useTranslations();
   const addFiles = useQueue((s) => s.addFiles);
   const fileInput = useRef<HTMLInputElement>(null);

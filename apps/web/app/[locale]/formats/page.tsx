@@ -6,6 +6,7 @@ import type { CSSProperties } from 'react';
 import type { Locale } from '@/i18n/config.ts';
 import { Link } from '@/i18n/navigation.ts';
 import { alternatesFor } from '@/lib/alternates.ts';
+import { CLOUD_ENABLED } from '@/lib/flags.ts';
 import { seoContent } from '@/lib/seo/content.ts';
 
 export async function generateMetadata({
@@ -15,7 +16,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale });
   return {
     title: t('formats.title'),
-    description: t('formats.intro'),
+    description: CLOUD_ENABLED ? t('formats.intro') : t('formats.introLocal'),
     alternates: alternatesFor(locale as Locale, '/formats'),
   };
 }
@@ -30,13 +31,20 @@ export default async function FormatsPage({ params }: PageProps<'/[locale]/forma
   const { locale } = await params;
   setRequestLocale(locale as Locale);
   const t = await getTranslations();
-  const label = { local: t('formats.local'), cloud: t('formats.cloud'), none: t('formats.none') };
+  const label = {
+    local: t('formats.local'),
+    // v1: formats only our server handles are announced, not offered (lib/flags.ts).
+    cloud: CLOUD_ENABLED ? t('formats.cloud') : t('formats.soon'),
+    none: t('formats.none'),
+  };
   const guides = (await seoContent(locale as Locale)).formats;
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-10">
       <h1 className="text-3xl font-bold tracking-tight">{t('formats.title')}</h1>
-      <p className="mt-2 max-w-2xl text-zinc-600 dark:text-zinc-400">{t('formats.intro')}</p>
+      <p className="mt-2 max-w-2xl text-zinc-600 dark:text-zinc-400">
+        {CLOUD_ENABLED ? t('formats.intro') : t('formats.introLocal')}
+      </p>
       <div
         // Scrollable on small screens: focusable so keyboard users can scroll it (WCAG 2.1.1).
         role="region"

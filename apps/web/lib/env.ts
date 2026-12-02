@@ -9,6 +9,8 @@ const PublicEnvSchema = z.object({
   NEXT_PUBLIC_ENV: z.enum(['development', 'staging', 'production']).default('development'),
   /** Conversion API, for the formats the browser can't convert (spec §9). */
   NEXT_PUBLIC_API_URL: z.url().default('http://localhost:4000/v1'),
+  /** The cloud path (lib/flags.ts): off in v1, conversions on the device only. */
+  NEXT_PUBLIC_CLOUD_ENABLED: z.enum(['true', 'false']).default('false'),
   /**
    * Cookieless analytics (spec §15), off when the provider is empty. HOST is the service origin
    * (https://cloud.umami.is, https://plausible.io or a self-hosted one); SITE is the Umami
@@ -28,6 +30,7 @@ const parsed = PublicEnvSchema.safeParse({
   NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || undefined,
   NEXT_PUBLIC_ENV: process.env.NEXT_PUBLIC_ENV || undefined,
   NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL || undefined,
+  NEXT_PUBLIC_CLOUD_ENABLED: process.env.NEXT_PUBLIC_CLOUD_ENABLED || undefined,
   NEXT_PUBLIC_ANALYTICS_PROVIDER: process.env.NEXT_PUBLIC_ANALYTICS_PROVIDER || undefined,
   NEXT_PUBLIC_ANALYTICS_HOST: process.env.NEXT_PUBLIC_ANALYTICS_HOST || undefined,
   NEXT_PUBLIC_ANALYTICS_SITE: process.env.NEXT_PUBLIC_ANALYTICS_SITE || undefined,

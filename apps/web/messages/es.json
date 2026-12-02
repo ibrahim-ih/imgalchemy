@@ -51,7 +51,9 @@
     "write": "Escritura",
     "local": "En tu dispositivo",
     "cloud": "Nube segura",
-    "none": "—"
+    "none": "—",
+    "soon": "Próximamente",
+    "introLocal": "Todos los formatos que ImgAlchemy sabe leer y escribir. Las conversiones se hacen en tu dispositivo; los pocos formatos que necesitan más llegarán pronto."
   },
   "notFound": {
     "title": "Página no encontrada",
@@ -106,7 +108,8 @@
     "cancel": "Cancelar",
     "progress": "{done} de {total} convertidos",
     "settings": "Ajustes",
-    "progressLabel": "Progreso de la conversión"
+    "progressLabel": "Progreso de la conversión",
+    "soonOption": "{format} (próximamente)"
   },
   "status": {
     "queued": "En espera…",
@@ -134,7 +137,9 @@
       "cloudTooLarge": "Este archivo es demasiado grande para la conversión en la nube (máx. {max}). Prueba a reducirlo primero.",
       "offline": "Estás sin conexión: se volverá a intentar cuando vuelvas.",
       "expired": "El archivo convertido ya se eliminó de nuestro servidor. Conviértelo de nuevo.",
-      "timeout": "La conversión tardó demasiado. Prueba con un archivo más pequeño."
+      "timeout": "La conversión tardó demasiado. Prueba con un archivo más pequeño.",
+      "soon": "La conversión de {from} a {to} llegará pronto.",
+      "heicSoon": "HEIC se convierte en tu dispositivo con Safari. Los demás navegadores llegarán pronto."
     }
   },
   "settings": {
@@ -210,7 +215,11 @@
     "writes": "ImgAlchemy lo escribe",
     "convertFrom": "Convertir {format} a otro formato",
     "convertTo": "Convertir otros formatos a {format}",
-    "guideLink": "Sobre {format}"
+    "guideLink": "Sobre {format}",
+    "whereSafariLocal": "En tu dispositivo con Safari; los demás navegadores, próximamente",
+    "soonTitle": "Próximamente",
+    "soonText": "Convertir {from} a {to} necesita nuestro servidor seguro, que aún no está abierto. Mientras tanto, estas conversiones funcionan directamente en tu navegador:",
+    "hubSoonText": "Convertir a {to} necesita nuestro servidor seguro, que aún no está abierto. Mientras tanto, estos formatos se crean directamente en tu navegador:"
   },
   "legal": {
     "pending": "por completar",

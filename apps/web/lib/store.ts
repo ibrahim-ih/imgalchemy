@@ -6,6 +6,7 @@ import type * as Cloud from './cloud/client.ts';
 import type * as Engine from './engine/convert.ts';
 import type * as Pool from './engine/pool.ts';
 import { planConversion } from './engine/router.ts';
+import { CLOUD_ENABLED } from './flags.ts';
 import { inspectFile } from './inspect.ts';
 import { cleanPattern, renderName, uniqueNames } from './naming.ts';
 import {
@@ -35,7 +36,14 @@ export type ConversionProblem =
   | 'offline'
   /** The result was deleted from the server before it could be downloaded. */
   | 'expired'
-  | 'timeout';
+  | 'timeout'
+  /** Needs our server, which isn't open yet (v1, lib/flags.ts). */
+  | 'soon'
+  /** HEIC without a decoder in this browser: Safari converts it, the others come with v2. */
+  | 'heicSoon';
+
+/** Problems no retry can fix in this version: the conversion itself isn't available yet. */
+export const COMING_SOON: readonly ConversionProblem[] = ['soon', 'heicSoon'];
 
 export type Conversion =
   | { status: 'idle' }
@@ -71,6 +79,8 @@ export type Conversion =
   | {
       status: 'error';
       problem: ConversionProblem;
+      /** Target of a `soon` conversion, for "PSD to PNG is coming soon". */
+      to?: FormatId;
       /** Limit in bytes for `cloudTooLarge`. */
       limit?: number;
     };
@@ -420,6 +430,18 @@ export const useQueue = create<QueueState>()((set, get) => {
     to: FormatId,
     options: ReturnType<typeof optionsFor>,
   ) => {
+    // v1: the server isn't open, nothing is ever uploaded (lib/flags.ts).
+    if (!CLOUD_ENABLED) {
+      setItem(item.id, {
+        where: null,
+        conversion: {
+          status: 'error',
+          problem: item.format === 'heic' ? 'heicSoon' : 'soon',
+          to,
+        },
+      });
+      return;
+    }
     const consent = get().cloudConsent;
     if (consent !== 'granted') {
       setItem(item.id, {
@@ -664,7 +686,12 @@ export const useQueue = create<QueueState>()((set, get) => {
         items: s.items.map((i) => (ids.includes(i.id) ? { ...i, downloaded: true } : i)),
       })),
 
-    convertAll: () => enqueue((i) => ['idle', 'error', 'cancelled'].includes(i.conversion.status)),
+    convertAll: () =>
+      enqueue(
+        (i) =>
+          ['idle', 'cancelled'].includes(i.conversion.status) ||
+          (i.conversion.status === 'error' && !COMING_SOON.includes(i.conversion.problem)),
+      ),
 
     convertNew: () => enqueue((i) => i.conversion.status === 'idle'),
 
