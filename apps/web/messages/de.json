@@ -29,7 +29,11 @@
   },
   "footer": {
     "tagline": "ImgAlchemy · Jedes Bild in jedes Format. Privat, sofort, kostenlos.",
-    "github": "Quellcode auf GitHub"
+    "github": "Quellcode auf GitHub",
+    "privacy": "Datenschutz",
+    "terms": "Nutzungsbedingungen",
+    "legal": "Impressum",
+    "legalNav": "Rechtliches"
   },
   "home": {
     "hero": {
@@ -207,5 +211,23 @@
     "convertFrom": "{format} in ein anderes Format umwandeln",
     "convertTo": "Andere Formate in {format} umwandeln",
     "guideLink": "Über {format}"
+  },
+  "legal": {
+    "pending": "noch offen",
+    "processor": "Anbieter",
+    "role": "Aufgabe",
+    "country": "Land",
+    "roles": {
+      "webHost": "Hosting der Website",
+      "apiHost": "Hosting des Konvertierungsservers",
+      "cdn": "Netzwerk, Sicherheit und Auslieferung (CDN)",
+      "analytics": "Reichweitenmessung, ohne Cookies",
+      "errors": "Fehlerberichte"
+    },
+    "notice": {
+      "title": "Impressum",
+      "description": "Herausgeber, Hosting und Kontakt von ImgAlchemy, wie es das französische Recht verlangt.",
+      "intro": "Das französische Recht schreibt diese Angaben vor. Sie sind auf Französisch verfasst, in der Sprache des Gesetzes, dem sie folgen."
+    }
   }
 }

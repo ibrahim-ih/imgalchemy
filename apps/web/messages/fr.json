@@ -29,7 +29,11 @@
   },
   "footer": {
     "tagline": "ImgAlchemy · Convertissez n'importe quelle image dans n'importe quel format. Privé, instantané, gratuit.",
-    "github": "Code source sur GitHub"
+    "github": "Code source sur GitHub",
+    "privacy": "Confidentialité",
+    "terms": "Conditions d’utilisation",
+    "legal": "Mentions légales",
+    "legalNav": "Informations légales"
   },
   "home": {
     "hero": {
@@ -207,5 +211,23 @@
     "convertFrom": "Convertir le {format} vers un autre format",
     "convertTo": "Convertir d’autres formats en {format}",
     "guideLink": "À propos du {format}"
+  },
+  "legal": {
+    "pending": "à compléter",
+    "processor": "Prestataire",
+    "role": "Rôle",
+    "country": "Pays",
+    "roles": {
+      "webHost": "Hébergement du site",
+      "apiHost": "Hébergement du serveur de conversion",
+      "cdn": "Réseau, sécurité et diffusion (CDN)",
+      "analytics": "Mesure d’audience, sans cookies",
+      "errors": "Rapports d’erreurs"
+    },
+    "notice": {
+      "title": "Mentions légales",
+      "description": "Éditeur, hébergeur et contact d’ImgAlchemy, conformément à la loi française.",
+      "intro": "Ces mentions sont exigées par la loi française."
+    }
   }
 }

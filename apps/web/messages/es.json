@@ -29,7 +29,11 @@
   },
   "footer": {
     "tagline": "ImgAlchemy · Convierte cualquier imagen a cualquier formato. Privado, instantáneo y gratis.",
-    "github": "Código fuente en GitHub"
+    "github": "Código fuente en GitHub",
+    "privacy": "Privacidad",
+    "terms": "Condiciones de uso",
+    "legal": "Aviso legal",
+    "legalNav": "Información legal"
   },
   "home": {
     "hero": {
@@ -207,5 +211,23 @@
     "convertFrom": "Convertir {format} a otro formato",
     "convertTo": "Convertir otros formatos a {format}",
     "guideLink": "Sobre {format}"
+  },
+  "legal": {
+    "pending": "por completar",
+    "processor": "Proveedor",
+    "role": "Función",
+    "country": "País",
+    "roles": {
+      "webHost": "Alojamiento del sitio",
+      "apiHost": "Alojamiento del servidor de conversión",
+      "cdn": "Red, seguridad y distribución (CDN)",
+      "analytics": "Medición de audiencia, sin cookies",
+      "errors": "Informes de errores"
+    },
+    "notice": {
+      "title": "Aviso legal",
+      "description": "Editor, alojamiento y contacto de ImgAlchemy, según exige la ley francesa.",
+      "intro": "La ley francesa exige este aviso. Está redactado en francés, el idioma de la ley que aplica."
+    }
   }
 }
