@@ -5,7 +5,7 @@ Next.js app (App Router), every page under `app/[locale]`. From the repo root: `
 ## Languages (spec §14)
 
 - `i18n/config.ts`: the 6 locales (code, native name, direction, `Intl` locale). Adding one = an entry here + `messages/<code>.json`.
-- `proxy.ts` (Next.js 16's new name for `middleware.ts`) chooses the language on unprefixed URLs: crawlers are never redirected, then the `NEXT_LOCALE` cookie, then `Accept-Language` on a first visit (one 307 redirect, `Vary: Accept-Language, Cookie`, `Cache-Control: private, no-store`). Prefixed URLs are never redirected. The rules are in `i18n/detect.ts` with unit tests.
+- The site is a static export (Cloudflare Pages, see `docs/deploy.md`). The language of an unprefixed URL is chosen by a Pages Function (`functions/_middleware.ts` → `i18n/redirect.ts`): crawlers are never redirected, then the `NEXT_LOCALE` cookie, then `Accept-Language` on a first visit (one 307 redirect, `Vary: Accept-Language, Cookie`, `Cache-Control: private, no-store`). Prefixed URLs are never redirected. The rules are in `i18n/detect.ts` with unit tests. `next dev` serves English unprefixed through a rewrite, without the redirect.
 - After an automatic redirect, the URL carries `#lang-auto` so `LanguageSuggestion` shows once. A fragment keeps static pages cacheable and needs no extra cookie.
 - `LanguageSwitcher` renders plain links (crawlable, works without JavaScript); with JavaScript it also saves the choice in `NEXT_LOCALE`.
 - Missing translations fall back to English at runtime (`i18n/messages.ts`); `pnpm i18n:check` catches them in CI.
@@ -21,7 +21,7 @@ Use logical utilities (`ms-*`, `pe-*`, `start-*`, `text-start`…). ESLint rejec
 ## Tests
 
 - Unit (Vitest): `i18n/*.test.ts`, `lib/*.test.ts`, run by `pnpm test` at the root.
-- E2E (Playwright, `e2e/`): `pnpm build && pnpm test:e2e`. Covers language detection, crawlers, the language button, RTL overflow, the theme and axe accessibility checks (WCAG 2.2 AA) in light and dark mode, on desktop and mobile.
+- E2E (Playwright, `e2e/`): `pnpm build && pnpm test:e2e`, against `out/` served like Cloudflare Pages (`scripts/pages-serve.ts`, also `pnpm start`). Covers language detection, crawlers, the language button, RTL overflow, the theme and axe accessibility checks (WCAG 2.2 AA) in light and dark mode, on desktop and mobile.
 - Lighthouse (SEO 100, accessibility and best practices ≥ 95 on the main page types): `NEXT_PUBLIC_ENV=production pnpm build && pnpm lighthouse` (a staging build is noindex, so it cannot score 100). Reports go to `.lighthouseci/`; CI runs it in the `lighthouse` job.
 
 ## Converter state

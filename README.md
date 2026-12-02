@@ -24,14 +24,16 @@ pnpm dev            # web → http://localhost:3000 · api → http://localhost:
 
 ### Scripts
 
-| Script                         | What it does                                                        |
-| ------------------------------ | ------------------------------------------------------------------- |
-| `pnpm dev`                     | Runs the web app (:3000) and the API (:4000) in watch mode          |
-| `pnpm build`                   | Builds every package (Next.js build, API bundle in `apps/api/dist`) |
-| `pnpm lint`                    | ESLint on the whole repo (fails on warnings)                        |
-| `pnpm format` / `format:check` | Prettier write / check                                              |
-| `pnpm typecheck`               | `tsc --noEmit` in every package                                     |
-| `pnpm test`                    | Vitest unit and API integration tests                               |
+| Script                         | What it does                                                                        |
+| ------------------------------ | ----------------------------------------------------------------------------------- |
+| `pnpm dev`                     | Runs the web app (:3000) and the API (:4000) in watch mode                          |
+| `pnpm build`                   | Builds every package (static site in `apps/web/out`, API bundle in `apps/api/dist`) |
+| `pnpm lint`                    | ESLint on the whole repo (fails on warnings)                                        |
+| `pnpm format` / `format:check` | Prettier write / check                                                              |
+| `pnpm typecheck`               | `tsc --noEmit` in every package                                                     |
+| `pnpm test`                    | Vitest unit and API integration tests                                               |
+
+Deployment (Cloudflare Pages, static export): [`docs/deploy.md`](docs/deploy.md).
 
 ### Project structure
 
