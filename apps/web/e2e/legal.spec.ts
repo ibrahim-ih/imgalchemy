@@ -54,7 +54,14 @@ test('the legal notice is in French on every language version', async ({ page })
     notice.getByRole('link', { name: 'contact@imgalchemy.com' }).first(),
   ).toHaveAttribute('href', 'mailto:contact@imgalchemy.com');
   await expect(notice.getByText(/Cloudflare, Inc\., 101 Townsend St/)).toBeVisible();
-  await expect(page.getByText(/à compléter/)).toHaveCount(0);
+  const placeholders = page.getByText(/à compléter/);
+  if (CLOUD) {
+    // Only the v2 conversion server is still undecided (lib/legal.ts), and only its line says so.
+    await expect(placeholders).toHaveCount(1);
+    await expect(placeholders).toHaveText(/^Le serveur de conversion est hébergé par/);
+  } else {
+    await expect(placeholders).toHaveCount(0);
+  }
   await expect(notice.getByRole('heading', { name: 'Hébergement' })).toBeVisible();
   await expect(notice.getByRole('link', { name: 'politique de confidentialité' })).toHaveAttribute(
     'href',
