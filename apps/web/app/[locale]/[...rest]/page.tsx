@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { Converter } from '@/components/Converter.tsx';
 import { JsonLd } from '@/components/JsonLd.tsx';
+import { TrackPairView } from '@/components/Telemetry.tsx';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs.tsx';
 import { Faq } from '@/components/seo/Faq.tsx';
 import { LinkGrid, Section, pillClass } from '@/components/seo/Prose.tsx';
@@ -147,6 +148,7 @@ export default async function PairPage({ params }: PageProps<'/[locale]/[...rest
       </div>
 
       <Converter target={pair.to} where={pair.where} />
+      <TrackPairView pair={pair.slug} />
 
       <Section id="how-to" title={t('seo.howTo', names)}>
         <ol className="flex list-decimal flex-col gap-2 ps-5">

@@ -6,6 +6,7 @@ import { useEffect, useRef } from 'react';
 
 import { LOCALES, type Locale } from '@/i18n/config.ts';
 import { Link, usePathname } from '@/i18n/navigation.ts';
+import { track } from '@/lib/analytics.ts';
 import { saveLocaleChoice } from '@/lib/localeCookie.ts';
 
 /**
@@ -64,7 +65,15 @@ export function LanguageSwitcher({ placement = 'down' }: { placement?: 'down' | 
               hrefLang={l.code}
               dir={l.dir}
               aria-current={l.code === current ? 'true' : undefined}
-              onClick={() => saveLocaleChoice(l.code)}
+              onClick={() => {
+                saveLocaleChoice(l.code);
+                if (l.code !== current) {
+                  track({
+                    name: 'language_changed',
+                    props: { from: current, to: l.code, method: 'button' },
+                  });
+                }
+              }}
               className="flex min-h-11 items-center justify-between gap-2 px-4 text-sm text-zinc-700 hover:bg-zinc-100 focus-visible:bg-zinc-100 focus-visible:outline-none dark:text-zinc-200 dark:hover:bg-zinc-800 dark:focus-visible:bg-zinc-800"
             >
               <span>{l.nativeName}</span>

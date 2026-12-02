@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 
 import { AUTO_SWITCH_HASH, DEFAULT_LOCALE } from '@/i18n/config.ts';
 import { Link, usePathname } from '@/i18n/navigation.ts';
+import { track } from '@/lib/analytics.ts';
 import { saveLocaleChoice } from '@/lib/localeCookie.ts';
 
 export interface LanguageSuggestionText {
@@ -26,6 +27,11 @@ export function LanguageSuggestion({ text }: { text: LanguageSuggestionText }) {
   useEffect(() => {
     if (window.location.hash !== AUTO_SWITCH_HASH) return;
     history.replaceState(null, '', window.location.pathname + window.location.search);
+    // The proxy switched an unprefixed (English) URL to the visitor's language.
+    track({
+      name: 'language_changed',
+      props: { from: DEFAULT_LOCALE, to: document.documentElement.lang, method: 'auto' },
+    });
     // Reading the URL fragment is only possible after hydration.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setVisible(true);
