@@ -122,6 +122,35 @@ const fr: LegalContent = {
       },
     ],
   },
+  local: {
+    privacy: {
+      0: [
+        'Toutes les conversions se font entièrement dans votre navigateur : le fichier est lu et converti sur votre appareil, et ne nous est jamais envoyé. Il n’y a aucun envoi, donc rien à stocker, à regarder ni à supprimer de notre côté.',
+        'La localisation, les informations de l’appareil photo et les autres métadonnées sont retirées du fichier converti.',
+        'Certains formats demandent plus que ce qu’un navigateur sait faire (RAW d’appareil photo, PSD, PDF, HEIC hors Safari, sortie JPEG XL). Ils sont annoncés comme bientôt disponibles, et rien n’est envoyé nulle part en attendant.',
+      ],
+      1: [
+        'ImgAlchemy n’a pas de serveur qui reçoit vos fichiers. Comme pour tout site web, les pages sont distribuées par notre hébergeur et son réseau, qui traitent des données techniques comme votre adresse IP uniquement pour afficher les pages et les protéger contre les attaques.',
+      ],
+      2: [
+        'ImgAlchemy utilise un seul cookie, NEXT_LOCALE, et uniquement si vous choisissez une langue avec le bouton prévu à cet effet. Il mémorise ce choix pendant un an. Il est strictement fonctionnel, c’est pourquoi il n’y a pas de bandeau cookies. Aucun cookie publicitaire ou de pistage n’est utilisé.',
+        'Votre navigateur conserve aussi, sur votre appareil uniquement, vos réglages de conversion, le dernier format choisi et votre thème clair ou sombre. Vous pouvez les effacer à tout moment depuis les réglages de votre navigateur.',
+      ],
+      5: [
+        'Au sens du RGPD, les statistiques et les rapports d’erreurs reposent sur notre intérêt légitime à fournir un service fiable. Vos images ne sont jamais traitées par nous.',
+        'Comme nous ne gardons ni compte ni profil, nous ne détenons aucune donnée qui vous identifie. Vous disposez néanmoins d’un droit d’accès, de rectification, d’effacement et d’opposition : écrivez à {email}. Vous pouvez aussi adresser une réclamation à la CNIL.',
+      ],
+    },
+    terms: {
+      0: [
+        'ImgAlchemy convertit des images d’un format à un autre, dans votre navigateur. Il est proposé gratuitement, sans inscription, sans publicité, sans option payante et sans limite.',
+        'Certains formats qui demandent un serveur (RAW d’appareil photo, PSD, PDF, sortie JPEG XL…) arrivent bientôt.',
+      ],
+      1: [
+        'Vous conservez tous vos droits sur les fichiers que vous convertissez ; nous n’en revendiquons aucun. Il vous appartient d’avoir le droit de les utiliser. Vos fichiers restent sur votre appareil : nous ne les recevons jamais.',
+      ],
+    },
+  },
 };
 
 export default fr;

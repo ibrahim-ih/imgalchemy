@@ -23,4 +23,12 @@ export interface LegalDoc {
 export interface LegalContent {
   privacy: LegalDoc;
   terms: LegalDoc;
+  /**
+   * v1 (cloud off, lib/flags.ts): section bodies rewritten for a service that never receives
+   * files, by section index.
+   */
+  local: {
+    privacy: Record<number, Block[]>;
+    terms: Record<number, Block[]>;
+  };
 }

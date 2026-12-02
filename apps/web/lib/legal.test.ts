@@ -14,8 +14,9 @@ const text = (doc: LegalDoc) =>
   ].join('\n');
 
 describe.each(LOCALE_CODES)('legal pages in %s', (locale) => {
-  const { privacy, terms } = legalContent(locale);
-  const en = legalContent('en');
+  // The full texts (cloud on); the v1 versions are checked below.
+  const { privacy, terms } = legalContent(locale, true);
+  const en = legalContent('en', true);
 
   it('follow the English structure', () => {
     for (const [doc, ref] of [
@@ -38,6 +39,20 @@ describe.each(LOCALE_CODES)('legal pages in %s', (locale) => {
     const t = text(terms);
     for (const token of ['{maxMb}', '{quota}', '{ttl}', '{email}', 'MIT'])
       expect(t).toContain(token);
+  });
+
+  it('describe a device-only service when the cloud is off (v1)', () => {
+    const local = legalContent(locale, false);
+    const p = text(local.privacy);
+    for (const token of ['{ttl}', '{quota}', '{maxMb}']) {
+      expect(p).not.toContain(token);
+      expect(text(local.terms)).not.toContain(token);
+    }
+    expect(p).toContain('NEXT_LOCALE');
+    expect(p).toContain('{email}');
+    expect(local.privacy.sections.map((s) => s.heading)).toEqual(
+      privacy.sections.map((s) => s.heading),
+    );
   });
 
   it('only use known tokens', () => {
