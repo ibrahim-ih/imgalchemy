@@ -12,7 +12,7 @@ export const PENDING = 'PENDING';
 export interface Processor {
   name: string;
   /** What it does for us, as a key of `legal.roles` in the messages. */
-  role: 'webHost' | 'apiHost' | 'cdn' | 'analytics' | 'errors';
+  role: 'webHost' | 'apiHost' | 'cdn' | 'analytics' | 'visits' | 'errors';
   country: string;
   url: string;
 }
@@ -39,14 +39,20 @@ export const LEGAL = {
       country: 'USA / EU',
       url: 'https://www.cloudflare.com/privacypolicy/',
     },
-    // Listed only when analytics are configured (NEXT_PUBLIC_ANALYTICS_*, lib/analytics.ts).
+    // Listed only when configured (NEXT_PUBLIC_GA_ID, lib/analytics.ts).
     {
-      name: 'Umami Software, Inc. (Umami Cloud)',
+      name: 'Google Ireland Limited (Google Analytics)',
       role: 'analytics',
-      country: 'USA',
-      url: 'https://umami.is/privacy',
+      country: 'EU / USA',
+      url: 'https://policies.google.com/privacy',
     },
-    // The conversion server comes with the cloud path (v2); hidden while it is off.
+    // Listed only when configured (NEXT_PUBLIC_CF_ANALYTICS_TOKEN, lib/analytics.ts).
+    {
+      name: 'Cloudflare, Inc. (Web Analytics)',
+      role: 'visits',
+      country: 'USA / EU',
+      url: 'https://www.cloudflare.com/privacypolicy/',
+    },
     { name: PENDING, role: 'apiHost', country: PENDING, url: '' },
     {
       name: 'Cloudflare, Inc.',
@@ -60,7 +66,7 @@ export const LEGAL = {
   maxFileMb: 50,
   freeDailyConversions: 20,
   /** Last change to the legal pages, ISO date. */
-  updated: '2026-12-02',
+  updated: '2026-12-04',
 } as const;
 
 /** Paths of the values still PENDING ("publisher.name", "host.phone"…), for the production guard. */

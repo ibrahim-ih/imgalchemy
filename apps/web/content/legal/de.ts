@@ -4,7 +4,7 @@ const de: LegalContent = {
   privacy: {
     title: 'Datenschutzerklärung',
     description:
-      'Was mit deinen Bildern passiert: Umwandlung auf deinem Gerät, sicherer Server, Löschung nach spätestens 1 Stunde, ein Funktions-Cookie, kein Tracking.',
+      'Was mit deinen Bildern passiert: Umwandlung auf deinem Gerät, sicherer Server, Löschung nach spätestens 1 Stunde, Analyse-Cookies nur mit Zustimmung.',
     intro:
       'ImgAlchemy hat keine Konten, fragt nach keiner E-Mail-Adresse und verkauft nichts. Hier steht genau, was mit deinen Bildern geschieht und welche wenigen Daten der Dienst zum Funktionieren braucht. ImgAlchemy ist ein privates, nicht kommerzielles Open-Source-Projekt; der Code ist öffentlich unter {repo}.',
     sections: [
@@ -34,14 +34,14 @@ const de: LegalContent = {
       {
         heading: 'Cookies und Speicher in deinem Browser',
         body: [
-          'ImgAlchemy verwendet ein einziges Cookie, NEXT_LOCALE, und auch nur, wenn du über die Sprachauswahl eine Sprache wählst. Es merkt sich diese Wahl ein Jahr lang. Es ist technisch notwendig, deshalb gibt es kein Cookie-Banner. Werbe- oder Tracking-Cookies gibt es nicht.',
+          'ImgAlchemy setzt ein Funktions-Cookie, NEXT_LOCALE, nur wenn du über die Sprachauswahl eine Sprache wählst; es merkt sich diese Wahl ein Jahr lang. Cookies von Google Analytics (_ga und _ga_…) werden nur gesetzt, wenn du sie im Hinweis bei deinem ersten Besuch akzeptierst, und gelten höchstens 13 Monate. Ablehnen ist genauso einfach wie Akzeptieren und ändert nichts am Konverter. Deine Antwort wird sechs Monate lang in deinem Browser gespeichert, und du kannst sie jederzeit über „Cookie-Einstellungen“ unten auf jeder Seite ändern. Es gibt keine Werbe-Cookies.',
           'Dein Browser speichert außerdem, nur auf deinem Gerät, deine Umwandlungseinstellungen, das zuletzt gewählte Format, dein helles oder dunkles Design und für die laufende Sitzung deine Zustimmung zur Nutzung des sicheren Servers. Du kannst diese Daten jederzeit in den Browsereinstellungen löschen.',
         ],
       },
       {
         heading: 'Reichweitenmessung und Fehlerberichte',
         body: [
-          'Wir zählen gegebenenfalls Seitenaufrufe und die Nutzung von Funktionen (zum Beispiel „eine Umwandlung von PNG in WebP wurde durchgeführt“) mit einem Analysedienst, der keine Cookies setzt, keine IP-Adressen speichert und uns nur zusammengefasste Zahlen liefert. Dateinamen und alles, was dich identifizieren könnte, werden nie übertragen.',
+          'Wir zählen Besuche mit Cloudflare Web Analytics, ohne Cookies, ohne Speicherung von IP-Adressen und nur mit zusammengefassten Zahlen. Wenn du zustimmst, misst Google Analytics außerdem, wie die Website genutzt wird: besuchte Seiten, Herkunft der Besucher und einige Ereignisse: hinzugefügte Dateien und Umwandlungen (mit den Formaten, der Dauer und der eingesparten Größe), Fehler (mit ihrem Code), Downloads und Sprachwechsel. Google-Signale und personalisierte Werbung sind deaktiviert, die Daten werden 14 Monate aufbewahrt, und Google kann sie im Rahmen des EU-US Data Privacy Framework in den USA verarbeiten. Deine Bilder, ihre Namen und alles, was dich identifizieren könnte, werden nie übertragen.',
           'Tritt auf der Website oder dem Server ein Fehler auf, kann ein technischer Bericht (der Fehler, die Seite, die Browserversion) an unseren Dienst zur Fehlerüberwachung gesendet werden, damit wir ihn beheben können. Diese Berichte enthalten keine Dateien, keine Dateinamen und keine IP-Adressen.',
         ],
       },
@@ -55,7 +55,7 @@ const de: LegalContent = {
       {
         heading: 'Rechtsgrundlage und deine Rechte',
         body: [
-          'Nach der DSGVO beruht die Umwandlung auf unserem Server auf deiner Anfrage (du startest sie und stimmst ihr zu); Missbrauchsschutz, Statistiken und Fehlerberichte beruhen auf unserem berechtigten Interesse an einem zuverlässigen Dienst.',
+          'Nach der DSGVO beruht die Umwandlung auf unserem Server auf deiner Anfrage (du startest sie und stimmst ihr zu), Google Analytics auf deiner Einwilligung, die du jederzeit widerrufen kannst; Missbrauchsschutz, Besuchszählung und Fehlerberichte beruhen auf unserem berechtigten Interesse an einem zuverlässigen Dienst.',
           'Da wir weder Konten noch Profile speichern, haben wir in der Regel keine Daten, die dich identifizieren. Du hast dennoch das Recht auf Auskunft, Berichtigung, Löschung und Widerspruch: Schreib an {email}. Außerdem kannst du dich bei einer Datenschutzaufsichtsbehörde beschweren (in Frankreich bei der CNIL).',
         ],
       },
@@ -133,11 +133,11 @@ const de: LegalContent = {
         'ImgAlchemy hat keinen Server, der deine Dateien empfängt. Wie bei jeder Website werden die Seiten von unserem Hoster und seinem Netzwerk ausgeliefert, die technische Daten wie deine IP-Adresse nur verarbeiten, um die Seiten bereitzustellen und vor Angriffen zu schützen.',
       ],
       2: [
-        'ImgAlchemy verwendet ein einziges Cookie, NEXT_LOCALE, und auch nur, wenn du über die Sprachauswahl eine Sprache wählst. Es merkt sich diese Wahl ein Jahr lang. Es ist technisch notwendig, deshalb gibt es kein Cookie-Banner. Werbe- oder Tracking-Cookies gibt es nicht.',
+        'ImgAlchemy setzt ein Funktions-Cookie, NEXT_LOCALE, nur wenn du über die Sprachauswahl eine Sprache wählst; es merkt sich diese Wahl ein Jahr lang. Cookies von Google Analytics (_ga und _ga_…) werden nur gesetzt, wenn du sie im Hinweis bei deinem ersten Besuch akzeptierst, und gelten höchstens 13 Monate. Ablehnen ist genauso einfach wie Akzeptieren und ändert nichts am Konverter. Deine Antwort wird sechs Monate lang in deinem Browser gespeichert, und du kannst sie jederzeit über „Cookie-Einstellungen“ unten auf jeder Seite ändern. Es gibt keine Werbe-Cookies.',
         'Dein Browser speichert außerdem, nur auf deinem Gerät, deine Umwandlungseinstellungen, das zuletzt gewählte Format und dein helles oder dunkles Design. Du kannst diese Daten jederzeit in den Browsereinstellungen löschen.',
       ],
       5: [
-        'Nach der DSGVO beruhen Statistiken und Fehlerberichte auf unserem berechtigten Interesse an einem zuverlässigen Dienst. Deine Bilder verarbeiten wir nie.',
+        'Nach der DSGVO beruht Google Analytics auf deiner Einwilligung, die du jederzeit über „Cookie-Einstellungen“ widerrufen kannst; Besuchszählung und Fehlerberichte beruhen auf unserem berechtigten Interesse an einem zuverlässigen Dienst. Deine Bilder verarbeiten wir nie.',
         'Da wir weder Konten noch Profile speichern, haben wir keine Daten, die dich identifizieren. Du hast dennoch das Recht auf Auskunft, Berichtigung, Löschung und Widerspruch: Schreib an {email}. Außerdem kannst du dich bei einer Datenschutzaufsichtsbehörde beschweren (in Frankreich bei der CNIL).',
       ],
     },

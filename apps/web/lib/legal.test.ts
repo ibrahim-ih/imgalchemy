@@ -84,7 +84,7 @@ describe('legal facts', () => {
 
   it('know the publisher contact and host (open-source project, Cloudflare)', () => {
     // Only the v2 conversion server is still undecided.
-    expect(pendingFields()).toEqual(['processors[2].name', 'processors[2].country']);
+    expect(pendingFields()).toEqual(['processors[3].name', 'processors[3].country']);
     expect(LEGAL.email).toBe('contact@imgalchemy.com');
     expect(LEGAL.host.name).toBe('Cloudflare, Inc.');
   });

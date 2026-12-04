@@ -33,7 +33,8 @@
     "privacy": "Privacidad",
     "terms": "Condiciones de uso",
     "legal": "Aviso legal",
-    "legalNav": "Información legal"
+    "legalNav": "Información legal",
+    "cookies": "Configuración de cookies"
   },
   "home": {
     "hero": {
@@ -230,13 +231,21 @@
       "webHost": "Alojamiento del sitio",
       "apiHost": "Alojamiento del servidor de conversión",
       "cdn": "Red, seguridad y distribución (CDN)",
-      "analytics": "Medición de audiencia, sin cookies",
-      "errors": "Informes de errores"
+      "analytics": "Medición de audiencia (cookies, con tu consentimiento)",
+      "errors": "Informes de errores",
+      "visits": "Recuento de visitas, sin cookies"
     },
     "notice": {
       "title": "Aviso legal",
       "description": "Editor, alojamiento y contacto de ImgAlchemy, según exige la ley francesa.",
       "intro": "La ley francesa exige este aviso. Está redactado en francés, el idioma de la ley que aplica."
     }
+  },
+  "consent": {
+    "message": "ImgAlchemy usa cookies de Google Analytics, solo si aceptas, para saber qué páginas y formatos son útiles. Tus imágenes y nombres de archivo nunca se envían.",
+    "accept": "Aceptar",
+    "refuse": "Rechazar",
+    "more": "Política de privacidad",
+    "label": "Consentimiento de cookies"
   }
 }

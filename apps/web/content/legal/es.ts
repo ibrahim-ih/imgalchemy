@@ -4,7 +4,7 @@ const es: LegalContent = {
   privacy: {
     title: 'Política de privacidad',
     description:
-      'Qué pasa con tus imágenes en ImgAlchemy: conversión en tu dispositivo, servidor seguro, borrado en 1 hora, una cookie funcional y ningún rastreo.',
+      'Qué pasa con tus imágenes en ImgAlchemy: conversión en tu dispositivo, servidor seguro, borrado en 1 hora y cookies de medición solo si aceptas.',
     intro:
       'ImgAlchemy no tiene cuentas, no pide ningún correo electrónico y no vende nada. Esta página explica exactamente qué ocurre con tus imágenes y con los pocos datos que el servicio necesita para funcionar. ImgAlchemy es un proyecto de código abierto personal y sin ánimo de lucro; su código es público en {repo}.',
     sections: [
@@ -34,14 +34,14 @@ const es: LegalContent = {
       {
         heading: 'Cookies y almacenamiento en tu navegador',
         body: [
-          'ImgAlchemy usa una sola cookie, NEXT_LOCALE, y solo si eliges un idioma con el botón de idioma. Recuerda esa elección durante un año. Es estrictamente funcional, por eso no hay banner de cookies. No hay cookies publicitarias ni de seguimiento.',
+          'ImgAlchemy usa una cookie funcional, NEXT_LOCALE, solo si eliges un idioma con el botón de idioma; recuerda esa elección durante un año. Las cookies de Google Analytics (_ga y _ga_…) solo se guardan si las aceptas en el aviso que aparece en tu primera visita, y duran 13 meses como máximo. Rechazar es tan fácil como aceptar y no cambia nada en el conversor. Tu respuesta se guarda en tu navegador durante seis meses, y puedes cambiarla en cualquier momento con «Configuración de cookies», al pie de cada página. No hay cookies publicitarias.',
           'Tu navegador también guarda, solo en tu dispositivo, tus ajustes de conversión, el último formato elegido, tu tema claro u oscuro y, durante la sesión, tu permiso para usar el servidor seguro. Puedes borrarlos cuando quieras desde los ajustes del navegador.',
         ],
       },
       {
         heading: 'Medición de audiencia e informes de errores',
         body: [
-          'Podemos contar las visitas y el uso de las funciones (por ejemplo, «se hizo una conversión de PNG a WebP») con un servicio de analítica que no usa cookies, no guarda direcciones IP y solo nos da cifras agregadas. Nunca se envían nombres de archivo ni nada que pueda identificarte.',
+          'Contamos las visitas con Cloudflare Web Analytics, que no usa cookies, no guarda direcciones IP y solo nos da cifras agregadas. Si aceptas, Google Analytics también mide cómo se usa el sitio: páginas visitadas, de dónde vienen los visitantes y algunos eventos: archivos añadidos y conversiones (con los formatos, la duración y el peso ahorrado), errores (con su código), descargas y cambios de idioma. Las señales de Google y la personalización de anuncios están desactivadas, los datos se conservan 14 meses, y Google puede tratarlos en Estados Unidos en el marco del Data Privacy Framework UE–EE. UU. Tus imágenes, sus nombres y cualquier dato que pueda identificarte nunca se envían.',
           'Si el sitio o el servidor sufren un error, se puede enviar un informe técnico (el error, la página, la versión del navegador) a nuestro servicio de seguimiento de errores para poder corregirlo. Estos informes no contienen archivos, nombres de archivo ni direcciones IP.',
         ],
       },
@@ -55,7 +55,7 @@ const es: LegalContent = {
       {
         heading: 'Base jurídica y tus derechos',
         body: [
-          'Según el RGPD, la conversión en nuestro servidor se basa en tu solicitud (la inicias y la aceptas), y la protección frente a abusos, las estadísticas y los informes de errores en nuestro interés legítimo en ofrecer un servicio fiable.',
+          'Según el RGPD, la conversión en nuestro servidor se basa en tu solicitud (la inicias y la aceptas), Google Analytics en tu consentimiento, que puedes retirar en cualquier momento, y la protección frente a abusos, el recuento de visitas y los informes de errores en nuestro interés legítimo en ofrecer un servicio fiable.',
           'Como no guardamos cuentas ni perfiles, normalmente no tenemos ningún dato que te identifique. Aun así, tienes derecho a acceder a tus datos, rectificarlos, suprimirlos y oponerte a su tratamiento: escríbenos a {email}. También puedes presentar una reclamación ante tu autoridad de protección de datos (en España, la AEPD; en Francia, la CNIL).',
         ],
       },
@@ -133,11 +133,11 @@ const es: LegalContent = {
         'ImgAlchemy no tiene ningún servidor que reciba tus archivos. Como cualquier sitio web, las páginas las entrega nuestro proveedor de alojamiento y su red, que tratan datos técnicos como tu dirección IP solo para servir las páginas y protegerlas frente a ataques.',
       ],
       2: [
-        'ImgAlchemy usa una sola cookie, NEXT_LOCALE, y solo si eliges un idioma con el botón de idioma. Recuerda esa elección durante un año. Es estrictamente funcional, por eso no hay banner de cookies. No hay cookies publicitarias ni de seguimiento.',
+        'ImgAlchemy usa una cookie funcional, NEXT_LOCALE, solo si eliges un idioma con el botón de idioma; recuerda esa elección durante un año. Las cookies de Google Analytics (_ga y _ga_…) solo se guardan si las aceptas en el aviso que aparece en tu primera visita, y duran 13 meses como máximo. Rechazar es tan fácil como aceptar y no cambia nada en el conversor. Tu respuesta se guarda en tu navegador durante seis meses, y puedes cambiarla en cualquier momento con «Configuración de cookies», al pie de cada página. No hay cookies publicitarias.',
         'Tu navegador también guarda, solo en tu dispositivo, tus ajustes de conversión, el último formato elegido y tu tema claro u oscuro. Puedes borrarlos cuando quieras desde los ajustes del navegador.',
       ],
       5: [
-        'Según el RGPD, las estadísticas y los informes de errores se basan en nuestro interés legítimo en ofrecer un servicio fiable. Nunca tratamos tus imágenes.',
+        'Según el RGPD, Google Analytics se basa en tu consentimiento, que puedes retirar en cualquier momento con «Configuración de cookies»; el recuento de visitas y los informes de errores se basan en nuestro interés legítimo en ofrecer un servicio fiable. Nunca tratamos tus imágenes.',
         'Como no guardamos cuentas ni perfiles, no tenemos ningún dato que te identifique. Aun así, tienes derecho a acceder a tus datos, rectificarlos, suprimirlos y oponerte a su tratamiento: escríbenos a {email}. También puedes presentar una reclamación ante tu autoridad de protección de datos (en España, la AEPD; en Francia, la CNIL).',
       ],
     },
