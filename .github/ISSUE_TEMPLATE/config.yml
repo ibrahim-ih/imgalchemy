@@ -1,1 +1,8 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/ibrahim-ih/imgalchemy/security/advisories/new
+    about: Please report security problems privately, never in a public issue.
+  - name: Contact
+    url: https://imgalchemy.com/contact
+    about: Questions, privacy requests, press or anything that is not a bug or a feature.

@@ -1,18 +1,67 @@
+<div align="center">
+
+<img src="apps/web/app/icon.svg" alt="" width="72" height="72">
+
 # ImgAlchemy
 
 _Turn any image into any format. Private, instant, free._
 
-**https://imgalchemy.com**
+**[imgalchemy.com](https://imgalchemy.com)**
+
+[![CI](https://github.com/ibrahim-ih/imgalchemy/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/ibrahim-ih/imgalchemy/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/ibrahim-ih/imgalchemy)](https://github.com/ibrahim-ih/imgalchemy/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/converter-dark.png">
+  <img src="docs/screenshots/converter-light.png" alt="ImgAlchemy converting a PNG, a TIFF, a JPEG and another PNG to WebP in the browser, each 71 to 82% smaller" width="800">
+</picture>
+
+</div>
 
 ImgAlchemy converts images between formats right in your browser: HEIC, WebP, AVIF, PNG, JPG,
-GIF, TIFF, BMP, SVG, ICO, JPEG XL (reading) and more. Version 1 works entirely on your device:
-files are never uploaded, there is no account, no ads and no cookie banner. It is available in
-English, French, Spanish, German, Portuguese and Arabic.
+GIF, TIFF, BMP, SVG, ICO, JPEG XL and more. Files are converted on your device and never
+uploaded. There is no account and no ads, and it is available in English, French, Spanish,
+German, Portuguese and Arabic.
 
-Formats that need a server (camera RAW, PSD, PDF, HEIC outside Safari, JPEG XL output) are
-announced as coming soon. The conversion API that handles them is in this repository
-(`apps/api`) and is switched off in v1 (`NEXT_PUBLIC_CLOUD_ENABLED=false`); it will be enabled in
-v2.
+## Features
+
+- **Private by design**: conversions run in Web Workers with WebAssembly codecs. Your images
+  never leave your device.
+- **Batch conversion**: drop, pick, paste or add a whole folder. Hundreds of files are converted
+  in parallel without freezing the page, as soon as a format is chosen.
+- **Settings per format**: quality, lossless, effort, colors, background, icon sizes… with a
+  summary of what will be applied and the size saved on each file.
+- **Downloads**: one file at a time or everything as a ZIP, with a renaming pattern.
+- **Clean files**: location, camera details and other metadata are removed.
+- **Six languages**, right-to-left Arabic included, light and dark themes, keyboard navigation
+  and WCAG 2.2 AA checks.
+- **Guides**: conversion pages (such as [HEIC to JPG](https://imgalchemy.com/heic-to-jpg)) and
+  [format guides](https://imgalchemy.com/formats) in the six languages.
+
+## Formats
+
+| On your device | Formats                                                                                              |
+| -------------- | ---------------------------------------------------------------------------------------------------- |
+| Read           | JPG, PNG, WebP, AVIF, GIF (first frame), BMP, TIFF (first page), ICO, SVG, JPEG XL, HEIC (in Safari) |
+| Write          | WebP, JPG, PNG, AVIF, GIF, ICO, BMP                                                                  |
+
+Formats that need a server (camera RAW, PSD, PDF, HEIC outside Safari, JPEG XL output) are shown
+as coming soon. The conversion API that handles them is in this repository (`apps/api`) and is
+switched off for now (`NEXT_PUBLIC_CLOUD_ENABLED=false`).
+
+## Privacy
+
+Images are processed in the browser only. Audience measurement uses Cloudflare Web Analytics
+(no cookies) and, only if you accept it in the consent banner, Google Analytics 4. Details in the
+[privacy policy](https://imgalchemy.com/privacy).
+
+## Contact and support
+
+- Found a bug or want a format? [Open an issue](https://github.com/ibrahim-ih/imgalchemy/issues/new/choose).
+- Security problem? Report it privately, as described in [SECURITY.md](./SECURITY.md).
+- Anything else: [contact@imgalchemy.com](mailto:contact@imgalchemy.com) or the
+  [contact page](https://imgalchemy.com/contact).
 
 What changed in each version: [CHANGELOG.md](./CHANGELOG.md).
 
@@ -20,10 +69,12 @@ What changed in each version: [CHANGELOG.md](./CHANGELOG.md).
 
 ### Stack
 
-- **Web**: Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS 4
-- **API**: Node.js 24 LTS, Fastify 5, zod 4
+- **Web**: Next.js 16 (App Router, Turbopack, static export), React 19, Tailwind CSS 4, next-intl,
+  jSquash and other WebAssembly codecs
+- **API**: Node.js 24 LTS, Fastify 5, zod 4, sharp
 - **Shared**: `packages/formats` (format registry), `packages/types` (API types), `packages/config` (TS, ESLint, Prettier)
-- **Tooling**: TypeScript 6 (strict), pnpm 12 workspaces, ESLint 9, Prettier, Vitest, Husky + commitlint
+- **Tooling**: TypeScript 6 (strict), pnpm 12 workspaces, ESLint 9, Prettier, Vitest, Playwright, Husky + commitlint
+- **Hosting**: Cloudflare Pages
 
 ### Quick start
 
@@ -44,6 +95,8 @@ pnpm dev            # web → http://localhost:3000 · api → http://localhost:
 | `pnpm format` / `format:check` | Prettier write / check                                                              |
 | `pnpm typecheck`               | `tsc --noEmit` in every package                                                     |
 | `pnpm test`                    | Vitest unit and API integration tests                                               |
+| `pnpm test:e2e`                | Playwright end-to-end tests (desktop and mobile Chrome), after a build              |
+| `pnpm i18n:check`              | Same keys and arguments in the six languages, no unused key                         |
 
 Deployment (Cloudflare Pages, static export): [`docs/deploy.md`](docs/deploy.md).
 
@@ -57,15 +110,14 @@ packages/
   formats/    format registry, route() (local vs cloud) and detect() (magic bytes)
   types/      shared API types and error codes
   config/     tsconfig, ESLint and Prettier presets
+docker/       API image (built and smoke-tested in CI)
+docs/         deployment guide and screenshots
 ```
 
-### Conventions
+### Contributing
 
-- **Git Flow**: `develop` is the default branch; work happens on `feature/<issue>-<slug>` branches merged into `develop` by pull request; releases go through `release/<version>` into `main`, tagged `v<version>`.
-- **Commits and PR titles** follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat(web): …`), checked by commitlint in a Git hook and in CI.
-- **RTL-safe styles**: ESLint rejects physical Tailwind utilities (`ml-*`, `pr-*`, `left-*`…) in the web app; use logical ones (`ms-*`, `pe-*`, `start-*`).
-- **Languages**: en (default, no URL prefix), fr, es, de, pt, ar (RTL), configured in `apps/web/i18n/config.ts`. UI strings live in `apps/web/messages/*.json`; `en.json` is the source of truth. Use `t('full.key')` from `useTranslations()` / `getTranslations()` without a namespace so `i18n:check` can find unused keys.
-- **Install scripts**: pnpm only runs the build scripts of packages listed under `allowBuilds` in `pnpm-workspace.yaml`.
+Contributions are welcome: read [CONTRIBUTING.md](./CONTRIBUTING.md) (Git Flow, Conventional
+Commits, translations, checks) and the [code of conduct](./CODE_OF_CONDUCT.md).
 
 ## License
 
