@@ -7,13 +7,14 @@ import { Converter } from '@/components/Converter.tsx';
 import { JsonLd } from '@/components/JsonLd.tsx';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs.tsx';
 import { ComingSoon } from '@/components/seo/ComingSoon.tsx';
+import { Faq } from '@/components/seo/Faq.tsx';
 import { LinkGrid, Section, pillClass } from '@/components/seo/Prose.tsx';
 import { getLocaleConfig, isLocale } from '@/i18n/config.ts';
 import { Link } from '@/i18n/navigation.ts';
 import { alternatesFor } from '@/lib/alternates.ts';
 import { LOCAL_ENCODABLE } from '@/lib/engine/capabilities.ts';
 import { formatDate, localesWith, seoContent } from '@/lib/seo/content.ts';
-import { breadcrumbs, webApplication } from '@/lib/seo/jsonld.ts';
+import { breadcrumbs, faqPage, webApplication } from '@/lib/seo/jsonld.ts';
 import { CLOUD_ENABLED } from '@/lib/flags.ts';
 import { HUB_FORMATS, LIVE_HUBS, LIVE_PAIRS, isLiveHub, whereFor } from '@/lib/seo/pairs.ts';
 
@@ -89,6 +90,7 @@ export default async function HubPage({ params }: PageProps<'/[locale]/convert/[
           ...(isLiveHub(format)
             ? [webApplication(locale, path, t('seo.hubH1', { to: label }), content.description)]
             : []),
+          ...(isLiveHub(format) && content.faq ? [faqPage(content.faq, locale)] : []),
           breadcrumbs(locale, crumbs),
         ]}
       />
@@ -137,6 +139,7 @@ export default async function HubPage({ params }: PageProps<'/[locale]/convert/[
               </p>
             )}
           </Section>
+          {content.faq && <Faq title={t('seo.faq')} items={content.faq} />}
         </>
       )}
       <p className="text-sm text-zinc-600 dark:text-zinc-400">
