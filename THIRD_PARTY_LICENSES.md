@@ -8,17 +8,23 @@ Before adding a codec, add it here and check its license (see the project spec, 
 
 ## Image codecs (loaded on demand, in a Web Worker)
 
-| Package                                                   | Version | License      | Used for                                       | Upstream codec                           |
-| --------------------------------------------------------- | ------- | ------------ | ---------------------------------------------- | ---------------------------------------- |
-| [@jsquash/jpeg](https://github.com/jamsinclair/jSquash)   | 1.6.0   | Apache-2.0   | JPEG decode/encode (MozJPEG)                   | MozJPEG / libjpeg-turbo (BSD-style, IJG) |
-| [@jsquash/png](https://github.com/jamsinclair/jSquash)    | 3.1.1   | Apache-2.0   | PNG decode/encode                              | see `codec/LICENSE.codec.md`             |
-| [@jsquash/oxipng](https://github.com/jamsinclair/jSquash) | 2.3.0   | Apache-2.0   | PNG optimization                               | OxiPNG (MIT)                             |
-| [@jsquash/webp](https://github.com/jamsinclair/jSquash)   | 1.5.0   | Apache-2.0   | WebP decode/encode                             | libwebp (BSD-3-Clause)                   |
-| [@jsquash/avif](https://github.com/jamsinclair/jSquash)   | 2.1.1   | Apache-2.0   | AVIF decode/encode (single-threaded build)     | libavif (BSD-2-Clause)                   |
-| [@jsquash/jxl](https://github.com/jamsinclair/jSquash)    | 1.3.0   | Apache-2.0   | JPEG XL **decode only**                        | libjxl (BSD-3-Clause)                    |
-| [utif2](https://github.com/photopea/UTIF.js)              | 4.1.0   | MIT          | TIFF decode                                    | —                                        |
-| [pako](https://github.com/nodeca/pako)                    | 1.0.11  | MIT AND Zlib | deflate data inside TIFF (dependency of utif2) | zlib port                                |
-| [gifenc](https://github.com/mattdesl/gifenc)              | 1.0.3   | MIT          | static GIF encode                              | —                                        |
+| Package                                                        | Version | License      | Used for                                       | Upstream codec                           |
+| -------------------------------------------------------------- | ------- | ------------ | ---------------------------------------------- | ---------------------------------------- |
+| [@jsquash/jpeg](https://github.com/jamsinclair/jSquash)        | 1.6.0   | Apache-2.0   | JPEG decode/encode (MozJPEG)                   | MozJPEG / libjpeg-turbo (BSD-style, IJG) |
+| [@jsquash/png](https://github.com/jamsinclair/jSquash)         | 3.1.1   | Apache-2.0   | PNG decode/encode                              | see `codec/LICENSE.codec.md`             |
+| [@jsquash/oxipng](https://github.com/jamsinclair/jSquash)      | 2.3.0   | Apache-2.0   | PNG optimization                               | OxiPNG (MIT)                             |
+| [@jsquash/webp](https://github.com/jamsinclair/jSquash)        | 1.5.0   | Apache-2.0   | WebP decode/encode                             | libwebp (BSD-3-Clause)                   |
+| [@jsquash/avif](https://github.com/jamsinclair/jSquash)        | 2.1.1   | Apache-2.0   | AVIF decode/encode (single-threaded build)     | libavif (BSD-2-Clause)                   |
+| [@jsquash/jxl](https://github.com/jamsinclair/jSquash)         | 1.3.0   | Apache-2.0   | JPEG XL **decode only**                        | libjxl (BSD-3-Clause)                    |
+| [utif2](https://github.com/photopea/UTIF.js)                   | 4.1.0   | MIT          | TIFF decode                                    | —                                        |
+| [pako](https://github.com/nodeca/pako)                         | 1.0.11  | MIT AND Zlib | deflate data inside TIFF (dependency of utif2) | zlib port                                |
+| [gifenc](https://github.com/mattdesl/gifenc)                   | 1.0.3   | MIT          | static GIF encode                              | —                                        |
+| [libheif-js](https://github.com/catdad-experiments/libheif-js) | 1.23.5  | LGPL-3.0     | HEIC/HEIF decode (browsers other than Safari)  | libheif + libde265 (LGPL-3.0)            |
+
+libheif-js is LGPL-3.0. It is used unmodified, as its own lazily loaded chunk (fetched only when a
+HEIC file is converted), so it can be replaced by another build of the same library. Its source is
+at https://github.com/catdad-experiments/libheif-js, libheif at https://github.com/strukturag/libheif
+and libde265 at https://github.com/strukturag/libde265. It only decodes HEVC; nothing encodes it.
 
 ## Other browser libraries
 
@@ -72,9 +78,8 @@ Decisions for step 10 (no GPL code in the image):
 
 ## Not used, on purpose
 
-| Library                        | Why                                                                                                                |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| libheif-js                     | LGPL-3.0 and HEVC patent questions. HEIC is decoded by the browser itself (Safari); other browsers use the server. |
-| gifsicle-wasm-browser          | Bundles gifsicle (GPL-2.0). Static GIF output uses gifenc; animated GIF is for the server, later.                  |
-| JPEG XL encoder                | About 500 KB gzipped of WebAssembly: JPEG XL output is handled by the server.                                      |
-| x265, poppler, libimagequant 4 | GPL (see the Docker image decisions above).                                                                        |
+| Library                        | Why                                                                                               |
+| ------------------------------ | ------------------------------------------------------------------------------------------------- |
+| gifsicle-wasm-browser          | Bundles gifsicle (GPL-2.0). Static GIF output uses gifenc; animated GIF is for the server, later. |
+| JPEG XL encoder                | About 500 KB gzipped of WebAssembly: JPEG XL output is handled by the server.                     |
+| x265, poppler, libimagequant 4 | GPL (see the Docker image decisions above).                                                       |

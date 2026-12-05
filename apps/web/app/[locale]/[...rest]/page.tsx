@@ -128,7 +128,6 @@ export default async function PairPage({ params }: PageProps<'/[locale]/[...rest
   const where = {
     device: t('seo.whereDevice'),
     cloud: t('seo.whereCloud'),
-    safari: CLOUD_ENABLED ? t('seo.whereSafari') : t('seo.whereSafariLocal'),
   }[pair.where];
   const crumbs = [
     { name: t('seo.home'), path: '/' },

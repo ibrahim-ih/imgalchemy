@@ -6,18 +6,18 @@ export const pairs: SeoContent['pairs'] = {
   'heic-to-jpg': {
     title: 'Convertir HEIC a JPG — gratis y privado',
     description:
-      'Convierte fotos HEIC del iPhone a JPG gratis. En Safari se hace en tu dispositivo; en otros navegadores, nuestro servidor las borra en menos de 1 hora.',
+      'Convierte gratis fotos HEIC del iPhone a JPG en el navegador, en Windows, Mac, Android o iPhone. Sin registro y sin subir nada.',
     answer:
-      'Para convertir HEIC a JPG, suelta tus fotos del iPhone en ImgAlchemy y descarga los JPG, gratis y sin registro. En Safari las fotos nunca salen de tu dispositivo; los demás navegadores usan nuestro servidor seguro, que las borra en menos de una hora.',
+      'Para convertir HEIC a JPG, suelta tus fotos del iPhone en ImgAlchemy y descarga los JPG. Es gratis, sin registro y funciona en cualquier navegador sin enviar tus fotos a ningún sitio.',
     explainer: [
       'El iPhone y el iPad guardan las fotos en HEIC desde iOS 11, en 2017. La imagen se comprime con el códec de vídeo HEVC (H.265), así que una foto suele ocupar la mitad que un JPEG de calidad parecida. El problema es la compatibilidad: Windows necesita una extensión para abrirla, muchas webs la rechazan al subirla y algunas aplicaciones antiguas solo muestran un error.',
       'El JPG apuesta por lo contrario. Nació en 1992, comprime peor y se abre en cualquier sitio: móviles, ordenadores, navegadores, máquinas de revelado y servicios de fotos.',
-      'Por eso pasar de HEIC a JPG es la opción segura cuando mandas fotos a alguien, las subes a un formulario o a una web de compraventa, o las guardas en un archivo que tiene que durar años. ImgAlchemy respeta la orientación de tus fotos, elimina por defecto la ubicación y los datos de la cámara y te deja elegir la calidad del JPG (82 por defecto, un buen equilibrio entre peso y detalle). Safari en Mac y iPhone sabe leer HEIC, así que allí la conversión se hace en tu dispositivo; en otros navegadores te pedimos permiso antes de enviar los archivos a nuestro servidor.',
+      'Por eso pasar de HEIC a JPG es la opción segura cuando mandas fotos a alguien, las subes a un formulario o a una web de compraventa, o las guardas en un archivo que tiene que durar años. ImgAlchemy respeta la orientación de tus fotos, elimina por defecto la ubicación y los datos de la cámara y te deja elegir la calidad del JPG (82 por defecto, un buen equilibrio entre peso y detalle). Safari lee HEIC por sí mismo; en Chrome, Edge y Firefox, ImgAlchemy carga su propio decodificador HEIC la primera vez que sueltas una foto, así que la conversión siempre se hace en tu dispositivo.',
     ],
     faq: [
       {
         q: '¿Cómo convierto HEIC a JPG en Windows?',
-        a: 'Abre esta página en cualquier navegador, suelta los archivos HEIC y descarga los JPG. No hace falta la extensión HEIF de Windows: la conversión se hace por ti, en el navegador o en nuestro servidor seguro.',
+        a: 'Abre esta página en Chrome, Edge o Firefox, suelta los archivos HEIC y descarga los JPG. No necesitas las extensiones HEIF o HEVC de Windows: la decodificación se hace en el propio navegador.',
       },
       {
         q: '¿Se pierde calidad al pasar de HEIC a JPG?',
@@ -25,7 +25,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: '¿Es seguro convertir fotos HEIC online?',
-        a: 'En Safari las fotos se quedan en tu dispositivo. En otros navegadores solo llegan a nuestro servidor si das tu permiso, se convierten al momento y se borran en menos de una hora. La ubicación se elimina por defecto.',
+        a: 'Sí. Las fotos se convierten dentro de tu navegador y nunca salen de tu dispositivo: no se sube nada y la ubicación se elimina de los JPG por defecto.',
       },
       {
         q: '¿Puedo convertir muchas fotos HEIC a la vez?',
@@ -41,9 +41,9 @@ export const pairs: SeoContent['pairs'] = {
   'heic-to-png': {
     title: 'Convertir HEIC a PNG — gratis y privado',
     description:
-      'Pasa tus fotos HEIC del iPhone a PNG sin pérdida, gratis y sin registro. En tu dispositivo con Safari; en otros navegadores, borradas en menos de 1 hora.',
+      'Convierte fotos HEIC del iPhone a PNG sin pérdida en cualquier navegador, gratis y sin registro. Todo se hace en tu dispositivo.',
     answer:
-      'Para convertir HEIC a PNG, suelta las fotos en ImgAlchemy, deja PNG como formato de salida y descarga los archivos. Es gratis: Safari convierte en tu dispositivo y los demás navegadores solo usan nuestro servidor seguro si das tu permiso.',
+      'Para convertir HEIC a PNG, suelta las fotos en ImgAlchemy, deja PNG seleccionado y descarga los archivos. Es gratis y la conversión se hace en tu dispositivo en cualquier navegador.',
     explainer: [
       'Las fotos HEIC salen del iPhone y del iPad. Comprimidas con HEVC, pesan poco pero cuesta abrirlas fuera del mundo Apple. El PNG, en cambio, es un formato sin pérdida: una vez que la foto está en PNG, puedes editarla y guardarla las veces que quieras sin añadir ningún artefacto de compresión.',
       'Por eso es el destino adecuado cuando la foto es un punto de partida y no el resultado final: una captura del móvil que vas a anotar, una imagen que retocarás en un editor, un recurso para una maqueta o un recorte que más adelante necesitará transparencia. El precio es el tamaño. Un PNG de una foto suele pesar varias veces más que la misma foto en JPG, porque la compresión sin pérdida no puede descartar el grano fino que tiene cualquier foto real.',
@@ -60,7 +60,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: '¿Puedo convertir HEIC a PNG sin subir las fotos?',
-        a: 'Sí con Safari en Mac, iPhone y iPad, que decodifica HEIC por sí mismo. Los demás navegadores no lo leen, así que las fotos pasan por nuestro servidor seguro tras tu permiso y se borran en menos de una hora.',
+        a: 'Sí. Safari decodifica HEIC por sí mismo y los demás navegadores usan el decodificador integrado de ImgAlchemy, así que las fotos se convierten en tu dispositivo y nunca se sube nada.',
       },
       {
         q: '¿El PNG mantiene la transparencia?',

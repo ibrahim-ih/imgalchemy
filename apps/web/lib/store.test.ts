@@ -55,7 +55,6 @@ vi.mock('./cloud/client.ts', () => {
 
 vi.mock('./engine/pool.ts', () => ({ poolSize: () => 2 }));
 vi.mock('./engine/convert.ts', () => ({
-  probeBrowserDecoders: () => Promise.resolve(),
   convertLocally: (
     _file: Blob,
     _from: FormatId,
@@ -318,12 +317,15 @@ describe('conversion runner', () => {
     expect(useQueue.getState().items[0]?.conversion).toMatchObject({ status: 'done', pages: 3 });
   });
 
-  it('sends HEIC to the cloud path when this browser cannot read it', async () => {
+  it('converts HEIC on the device, in every browser', async () => {
     const HEIC = Uint8Array.from([0, 0, 0, 0x18, ...[...'ftypheic'].map((c) => c.charCodeAt(0))]);
     await useQueue.getState().addFiles([new File([HEIC], 'IMG_0001.HEIC')]);
     useQueue.getState().convertNew();
+    await vi.waitFor(() => expect(calls).toHaveLength(1));
+    calls[0]?.finish();
     await idle();
-    expect(useQueue.getState().items[0]?.conversion).toEqual({ status: 'awaitingConsent' });
+    expect(useQueue.getState().items[0]?.conversion).toMatchObject({ status: 'done' });
+    expect(cloud.upload).not.toHaveBeenCalled();
   });
 });
 
@@ -338,15 +340,11 @@ describe('v1, cloud off', () => {
   });
 
   it('marks server-only conversions as coming soon, never asks, never uploads', async () => {
-    const HEIC = Uint8Array.from([0, 0, 0, 0x18, ...[...'ftypheic'].map((c) => c.charCodeAt(0))]);
-    await useQueue
-      .getState()
-      .addFiles([new File([PSD], 'layers.psd'), new File([HEIC], 'IMG_0001.HEIC')]);
+    await useQueue.getState().addFiles([new File([PSD], 'layers.psd')]);
     useQueue.getState().convertNew();
     await idle();
-    const [psd, heic] = useQueue.getState().items;
+    const [psd] = useQueue.getState().items;
     expect(psd?.conversion).toEqual({ status: 'error', problem: 'soon', to: 'webp' });
-    expect(heic?.conversion).toMatchObject({ status: 'error', problem: 'heicSoon' });
     expect(useQueue.getState().cloudConsent).toBe('ask');
     expect(cloud.upload).not.toHaveBeenCalled();
     expect(calls).toHaveLength(0);

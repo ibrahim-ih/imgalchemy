@@ -347,7 +347,5 @@ function problemMessage(
       return t('status.problem.timeout');
     case 'soon':
       return t('status.problem.soon', { from: format, to });
-    case 'heicSoon':
-      return t('status.problem.heicSoon');
   }
 }

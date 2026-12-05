@@ -53,7 +53,7 @@ describe('pairs', () => {
 
   it('knows where each pair is converted (badge and HowTo step)', () => {
     expect(whereFor('png', 'webp')).toBe('device');
-    expect(whereFor('heic', 'jpg')).toBe('safari');
+    expect(whereFor('heic', 'jpg')).toBe('device');
     expect(whereFor('raw', 'jpg')).toBe('cloud');
     expect(whereFor('psd', 'png')).toBe('cloud');
     expect(whereFor('jpg', 'jxl')).toBe('cloud');
@@ -169,7 +169,7 @@ const SERVER_WORD: Record<(typeof LOCALE_CODES)[number], RegExp> = {
 describe.each(LOCALE_CODES)('v1 without the cloud, in %s', (locale) => {
   it('keeps the HEIC pages and the live hubs free of any server promise', () => {
     const v1 = forMode(rawSeoContent(locale), false);
-    for (const pair of PAIRS.filter((p) => p.where === 'safari')) {
+    for (const pair of PAIRS.filter((p) => p.from === 'heic')) {
       const page = v1.pairs[pair.slug];
       const text = [
         page?.description,

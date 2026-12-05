@@ -38,12 +38,10 @@ export type ConversionProblem =
   | 'expired'
   | 'timeout'
   /** Needs our server, which isn't open yet (v1, lib/flags.ts). */
-  | 'soon'
-  /** HEIC without a decoder in this browser: Safari converts it, the others come with v2. */
-  | 'heicSoon';
+  | 'soon';
 
 /** Problems no retry can fix in this version: the conversion itself isn't available yet. */
-export const COMING_SOON: readonly ConversionProblem[] = ['soon', 'heicSoon'];
+export const COMING_SOON: readonly ConversionProblem[] = ['soon'];
 
 export type Conversion =
   | { status: 'idle' }
@@ -407,7 +405,7 @@ export const useQueue = create<QueueState>()((set, get) => {
       if (controller.signal.aborted) return;
       const code = error instanceof Error && 'code' in error ? String(error.code) : '';
       if (running.get(item.id) === controller) running.delete(item.id);
-      // e.g. a HEIC that Safari's decoder refuses: our server can still read it.
+      // e.g. a file the local decoders refuse: our server can still read it.
       if (code === 'NEEDS_SERVER') {
         await viaCloud(item, to, options);
         return;
@@ -434,11 +432,7 @@ export const useQueue = create<QueueState>()((set, get) => {
     if (!CLOUD_ENABLED) {
       setItem(item.id, {
         where: null,
-        conversion: {
-          status: 'error',
-          problem: item.format === 'heic' ? 'heicSoon' : 'soon',
-          to,
-        },
+        conversion: { status: 'error', problem: 'soon', to },
       });
       return;
     }
@@ -547,8 +541,6 @@ export const useQueue = create<QueueState>()((set, get) => {
         return;
       }
       const [engineModule, { poolSize }] = modules;
-      // Which inputs this browser reads by itself (HEIC on Safari), before planning any file.
-      await engineModule.probeBrowserDecoders();
       const claimed = new Set<string>();
       const next = () =>
         get().items.find((i) => i.conversion.status === 'queued' && !claimed.has(i.id));

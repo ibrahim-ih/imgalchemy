@@ -12,7 +12,7 @@ const fr: LegalContent = {
         heading: 'Vos images',
         body: [
           'La plupart des conversions se font entièrement dans votre navigateur : le fichier est lu et converti sur votre appareil, et ne nous est jamais envoyé. Pour chaque fichier, le convertisseur indique s’il reste sur votre appareil ou s’il a besoin de notre serveur sécurisé.',
-          'Certains formats ne peuvent pas être convertis dans un navigateur (RAW d’appareil photo, PSD, PDF, HEIC hors Safari, sortie JPEG XL…). Dans ce cas, nous vous demandons votre accord avant tout envoi. Si vous acceptez, le fichier part par une connexion chiffrée vers notre serveur, il est converti aussitôt, puis :',
+          'Certains formats ne peuvent pas être convertis dans un navigateur (RAW d’appareil photo, PSD, PDF, sortie JPEG XL…). Dans ce cas, nous vous demandons votre accord avant tout envoi. Si vous acceptez, le fichier part par une connexion chiffrée vers notre serveur, il est converti aussitôt, puis :',
           {
             list: [
               'le fichier d’origine est supprimé dès la fin de la conversion ;',
@@ -127,7 +127,7 @@ const fr: LegalContent = {
       0: [
         'Toutes les conversions se font entièrement dans votre navigateur : le fichier est lu et converti sur votre appareil, et ne nous est jamais envoyé. Il n’y a aucun envoi, donc rien à stocker, à regarder ni à supprimer de notre côté.',
         'La localisation, les informations de l’appareil photo et les autres métadonnées sont retirées du fichier converti.',
-        'Certains formats demandent plus que ce qu’un navigateur sait faire (RAW d’appareil photo, PSD, PDF, HEIC hors Safari, sortie JPEG XL). Ils sont annoncés comme bientôt disponibles, et rien n’est envoyé nulle part en attendant.',
+        'Certains formats demandent plus que ce qu’un navigateur sait faire (RAW d’appareil photo, PSD, PDF, sortie JPEG XL). Ils sont annoncés comme bientôt disponibles, et rien n’est envoyé nulle part en attendant.',
       ],
       1: [
         'ImgAlchemy n’a pas de serveur qui reçoit vos fichiers. Comme pour tout site web, les pages sont distribuées par notre hébergeur et son réseau, qui traitent des données techniques comme votre adresse IP uniquement pour afficher les pages et les protéger contre les attaques.',
