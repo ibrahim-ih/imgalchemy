@@ -12,7 +12,7 @@ export function Converter({
 }: {
   target?: FormatId;
   /** Privacy promise of the page's conversion (pair pages); the home page converts locally first. */
-  where?: 'device' | 'cloud' | 'safari';
+  where?: 'device' | 'cloud';
 }) {
   return (
     <div className="flex w-full flex-col items-center gap-5">

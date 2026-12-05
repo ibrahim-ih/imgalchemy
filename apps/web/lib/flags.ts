@@ -4,7 +4,7 @@
  */
 
 /**
- * The cloud path (secure server for RAW, PSD, PDF, JPEG XL output, HEIC outside Safari).
+ * The cloud path (secure server for RAW, PSD, PDF, JPEG XL output).
  * Off in v1: those conversions show "Coming soon" and nothing is ever uploaded. On in v2.
  */
 export const CLOUD_ENABLED = process.env.NEXT_PUBLIC_CLOUD_ENABLED === 'true';

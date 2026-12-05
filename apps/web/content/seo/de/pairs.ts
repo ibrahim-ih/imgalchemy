@@ -6,18 +6,18 @@ export const pairs: SeoContent['pairs'] = {
   'heic-to-jpg': {
     title: 'HEIC in JPG umwandeln – kostenlos & privat',
     description:
-      'iPhone-Fotos kostenlos von HEIC in JPG umwandeln. In Safari passiert alles auf deinem Gerät, sonst löscht unser Server die Dateien nach 1 Stunde.',
+      'iPhone-HEIC-Fotos kostenlos im Browser in JPG umwandeln, unter Windows, Mac, Android oder iPhone. Ohne Anmeldung, ohne Upload.',
     answer:
-      'Um HEIC in JPG umzuwandeln, zieh deine iPhone-Fotos auf ImgAlchemy und lade die JPGs herunter – kostenlos und ohne Anmeldung. In Safari verlassen die Fotos nie dein Gerät, andere Browser nutzen unseren sicheren Server, der sie innerhalb einer Stunde löscht.',
+      'Um HEIC in JPG umzuwandeln, zieh deine iPhone-Fotos auf ImgAlchemy und lade die JPGs herunter. Das ist kostenlos, ohne Anmeldung und funktioniert in jedem Browser, ohne dass deine Fotos irgendwohin geschickt werden.',
     explainer: [
       'Seit iOS 11 (2017) speichern iPhone und iPad Fotos im HEIC-Format. Das Bild wird mit dem Videocodec HEVC (H.265) komprimiert und braucht dadurch meist nur halb so viel Platz wie ein JPEG ähnlicher Qualität. Der Haken ist die Kompatibilität: Windows braucht eine Erweiterung, um HEIC zu öffnen, viele Websites lehnen es beim Hochladen ab, und ältere Programme zeigen schlicht eine Fehlermeldung.',
       'JPG setzt auf das Gegenteil. Es stammt von 1992, komprimiert weniger effizient und lässt sich dafür überall öffnen: auf jedem Handy, Computer und Browser, an jedem Fotoautomaten und bei jedem Fotodienst.',
-      'HEIC in JPG umzuwandeln ist deshalb die sichere Wahl, wenn du Fotos verschickst, in ein Formular oder auf einen Marktplatz hochlädst oder in einem Archiv aufbewahrst, das lange halten soll. ImgAlchemy behält die Ausrichtung deiner Fotos bei, entfernt standardmäßig Standort- und Kameradaten und lässt dich die JPG-Qualität wählen (standardmäßig 82, ein guter Kompromiss aus Dateigröße und Details). Safari auf Mac und iPhone kann HEIC selbst lesen, dort läuft die Umwandlung also auf deinem Gerät. In anderen Browsern fragen wir dich, bevor Dateien an unseren Server gehen.',
+      'HEIC in JPG umzuwandeln ist deshalb die sichere Wahl, wenn du Fotos verschickst, in ein Formular oder auf einen Marktplatz hochlädst oder in einem Archiv aufbewahrst, das lange halten soll. ImgAlchemy behält die Ausrichtung deiner Fotos bei, entfernt standardmäßig Standort- und Kameradaten und lässt dich die JPG-Qualität wählen (standardmäßig 82, ein guter Kompromiss aus Dateigröße und Details). Safari liest HEIC selbst; in Chrome, Edge und Firefox lädt ImgAlchemy beim ersten Foto einen eigenen HEIC-Decoder, sodass die Umwandlung immer auf deinem Gerät läuft.',
     ],
     faq: [
       {
         q: 'Wie wandle ich HEIC unter Windows in JPG um?',
-        a: 'Öffne diese Seite in einem beliebigen Browser, zieh die HEIC-Dateien hinein und lade die JPGs herunter. Die HEIF-Erweiterung von Windows brauchst du dafür nicht, denn die Umwandlung übernimmt der Browser oder unser sicherer Server.',
+        a: 'Öffne diese Seite in Chrome, Edge oder Firefox, zieh die HEIC-Dateien hinein und lade die JPGs herunter. Die HEIF- oder HEVC-Erweiterungen von Windows brauchst du nicht: Das Dekodieren passiert im Browser selbst.',
       },
       {
         q: 'Verliert man beim Umwandeln von HEIC in JPG Qualität?',
@@ -25,7 +25,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Ist es sicher, HEIC-Fotos online umzuwandeln?',
-        a: 'In Safari bleiben die Fotos auf deinem Gerät. In anderen Browsern gehen sie nur mit deiner Zustimmung an unseren Server, werden sofort umgewandelt und innerhalb einer Stunde gelöscht. Standortdaten werden standardmäßig entfernt.',
+        a: 'Ja. Die Fotos werden in deinem Browser umgewandelt und verlassen nie dein Gerät: Es wird nichts hochgeladen, und Standortdaten werden standardmäßig aus den JPGs entfernt.',
       },
       {
         q: 'Kann ich viele HEIC-Fotos auf einmal umwandeln?',
@@ -41,9 +41,9 @@ export const pairs: SeoContent['pairs'] = {
   'heic-to-png': {
     title: 'HEIC in PNG umwandeln – kostenlos & privat',
     description:
-      'iPhone-Fotos von HEIC in verlustfreies PNG umwandeln, kostenlos und ohne Anmeldung. In Safari auf deinem Gerät, sonst nach spätestens 1 Stunde gelöscht.',
+      'iPhone-HEIC-Fotos in jedem Browser verlustfrei in PNG umwandeln, kostenlos und ohne Anmeldung. Alles passiert auf deinem Gerät.',
     answer:
-      'Um HEIC in PNG umzuwandeln, zieh die Fotos auf ImgAlchemy, lass PNG als Zielformat ausgewählt und lade die Dateien herunter. Das ist kostenlos: Safari wandelt auf deinem Gerät um, andere Browser nutzen unseren sicheren Server nur mit deiner Zustimmung.',
+      'Um HEIC in PNG umzuwandeln, zieh die Fotos auf ImgAlchemy, lass PNG ausgewählt und lade die Dateien herunter. Das ist kostenlos, und die Umwandlung läuft in jedem Browser auf deinem Gerät.',
     explainer: [
       'HEIC-Fotos stammen von iPhone und iPad. Durch die HEVC-Kompression sind sie klein, lassen sich außerhalb der Apple-Welt aber schlecht öffnen. PNG dagegen ist verlustfrei: Liegt dein Foto erst einmal als PNG vor, kannst du es beliebig oft bearbeiten und speichern, ohne dass neue Kompressionsartefakte entstehen.',
       'Damit ist PNG das bessere Ziel, wenn das Foto ein Ausgangspunkt ist und kein Endergebnis: ein Screenshot vom Handy, den du beschriften willst, ein Bild für die Retusche, ein Motiv für ein Layout oder ein Freisteller, der später Transparenz braucht. Der Preis ist die Dateigröße. Ein Foto als PNG ist oft um ein Vielfaches größer als dasselbe Foto als JPG, weil verlustfreie Kompression das feine Rauschen echter Fotos nicht weglassen darf.',
@@ -60,7 +60,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Kann ich HEIC in PNG umwandeln, ohne etwas hochzuladen?',
-        a: 'Ja, in Safari auf Mac, iPhone und iPad, denn Safari dekodiert HEIC selbst. Andere Browser können HEIC nicht lesen; dort gehen die Fotos nach deiner Zustimmung an unseren sicheren Server und werden innerhalb einer Stunde gelöscht.',
+        a: 'Ja. Safari dekodiert HEIC selbst, und andere Browser nutzen den eingebauten Decoder von ImgAlchemy: Die Fotos werden auf deinem Gerät umgewandelt, und nichts wird hochgeladen.',
       },
       {
         q: 'Bleibt im PNG die Transparenz erhalten?',

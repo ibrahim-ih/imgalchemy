@@ -140,8 +140,7 @@
       "offline": "Du bist offline – neuer Versuch, sobald du wieder online bist.",
       "expired": "Die umgewandelte Datei wurde bereits von unserem Server gelöscht. Wandle sie erneut um.",
       "timeout": "Die Umwandlung hat zu lange gedauert. Versuche es mit einer kleineren Datei.",
-      "soon": "Die Umwandlung von {from} in {to} kommt bald.",
-      "heicSoon": "HEIC wird in Safari auf deinem Gerät umgewandelt. Andere Browser folgen bald."
+      "soon": "Die Umwandlung von {from} in {to} kommt bald."
     }
   },
   "settings": {
@@ -184,7 +183,6 @@
     "h1": "{from} in {to} umwandeln",
     "whereDevice": "Deine Dateien verlassen nie dein Gerät",
     "whereCloud": "Sicher hochgeladen, innerhalb von 1 Stunde gelöscht",
-    "whereSafari": "In Safari auf deinem Gerät; andere Browser nutzen unseren sicheren Server, der die Dateien innerhalb von 1 Stunde löscht",
     "howTo": "So wandelst du {from} in {to} um",
     "step1": "Zieh deine {from}-Dateien auf den Konverter oben oder wähl sie auf deinem Gerät aus.",
     "step2Device": "{to} ist schon ausgewählt. Passe Qualität oder andere Optionen bei Bedarf in den Einstellungen an.",
@@ -218,7 +216,6 @@
     "convertFrom": "{format} in ein anderes Format umwandeln",
     "convertTo": "Andere Formate in {format} umwandeln",
     "guideLink": "Über {format}",
-    "whereSafariLocal": "In Safari auf deinem Gerät; andere Browser folgen bald",
     "soonTitle": "Demnächst verfügbar",
     "soonText": "Für {from} in {to} braucht es unseren sicheren Server, der noch nicht geöffnet ist. Bis dahin funktionieren diese Umwandlungen direkt in deinem Browser:",
     "hubSoonText": "Für die Umwandlung in {to} braucht es unseren sicheren Server, der noch nicht geöffnet ist. Bis dahin entstehen diese Formate direkt in deinem Browser:"

@@ -12,7 +12,7 @@ const es: LegalContent = {
         heading: 'Tus imágenes',
         body: [
           'La mayoría de las conversiones se hacen por completo en tu navegador: el archivo se lee y se convierte en tu dispositivo y nunca nos llega. Para cada archivo, el conversor indica si se queda en tu dispositivo o si necesita nuestro servidor seguro.',
-          'Algunos formatos no se pueden convertir en un navegador (RAW de cámara, PSD, PDF, HEIC fuera de Safari, salida JPEG XL…). En esos casos te pedimos permiso antes de enviar nada. Si aceptas, el archivo viaja por una conexión cifrada hasta nuestro servidor, se convierte al momento y además:',
+          'Algunos formatos no se pueden convertir en un navegador (RAW de cámara, PSD, PDF, salida JPEG XL…). En esos casos te pedimos permiso antes de enviar nada. Si aceptas, el archivo viaja por una conexión cifrada hasta nuestro servidor, se convierte al momento y además:',
           {
             list: [
               'el archivo original se borra en cuanto termina la conversión;',
@@ -127,7 +127,7 @@ const es: LegalContent = {
       0: [
         'Todas las conversiones se hacen por completo en tu navegador: el archivo se lee y se convierte en tu dispositivo y nunca nos llega. No se sube nada, así que no hay nada que guardar, mirar ni borrar por nuestra parte.',
         'La ubicación, los datos de la cámara y el resto de metadatos se eliminan del archivo convertido.',
-        'Algunos formatos necesitan más de lo que puede hacer un navegador (RAW de cámara, PSD, PDF, HEIC fuera de Safari, salida JPEG XL). Se anuncian como disponibles próximamente y, mientras tanto, no se envía nada a ningún sitio.',
+        'Algunos formatos necesitan más de lo que puede hacer un navegador (RAW de cámara, PSD, PDF, salida JPEG XL). Se anuncian como disponibles próximamente y, mientras tanto, no se envía nada a ningún sitio.',
       ],
       1: [
         'ImgAlchemy no tiene ningún servidor que reciba tus archivos. Como cualquier sitio web, las páginas las entrega nuestro proveedor de alojamiento y su red, que tratan datos técnicos como tu dirección IP solo para servir las páginas y protegerlas frente a ataques.',
