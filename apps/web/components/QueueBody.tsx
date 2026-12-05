@@ -1,7 +1,7 @@
 'use client';
 
 import { useWindowVirtualizer } from '@tanstack/react-virtual';
-import { Download, LoaderCircle } from 'lucide-react';
+import { Download, FileText, LoaderCircle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
@@ -38,11 +38,12 @@ export function QueueBody() {
 
   return (
     <section aria-labelledby="queue-title" className="w-full">
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <h2 id="queue-title" className="text-base font-semibold">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h2 id="queue-title" className="text-base font-semibold whitespace-nowrap">
           {t('queue.title', { count: items.length })}
         </h2>
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center justify-end gap-1">
+          {names.size >= 2 && allPdf(items) && <DownloadOnePdf items={items} names={names} />}
           {names.size >= 2 && <DownloadAll items={items} names={names} />}
           <button
             type="button"
@@ -108,7 +109,7 @@ function DownloadAll({ items, names }: ListProps) {
         type="button"
         onClick={() => void download()}
         disabled={state === 'zipping'}
-        className="flex min-h-11 items-center gap-2 rounded-lg bg-accent px-3 text-sm font-semibold text-white hover:bg-violet-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-wait disabled:opacity-70"
+        className="flex min-h-11 items-center gap-2 rounded-lg bg-accent px-3 text-sm font-semibold whitespace-nowrap text-white hover:bg-violet-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-wait disabled:opacity-70"
       >
         {state === 'zipping' ? (
           <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
@@ -116,6 +117,78 @@ function DownloadAll({ items, names }: ListProps) {
           <Download className="size-4" aria-hidden="true" />
         )}
         {t('queue.downloadAll')}
+      </button>
+    </>
+  );
+}
+
+/** True when every converted file is a PDF: they can then be joined into one document. */
+const allPdf = (items: readonly QueueItem[]) => {
+  const done = items.filter((item) => item.conversion.status === 'done');
+  return (
+    done.length >= 2 &&
+    done.every(
+      (item) =>
+        item.conversion.status === 'done' && item.conversion.blob.type === 'application/pdf',
+    )
+  );
+};
+
+/** "Download as one PDF": the converted PDFs joined in list order, without encoding again. */
+function DownloadOnePdf({ items, names }: ListProps) {
+  const t = useTranslations();
+  const markDownloaded = useQueue((s) => s.markDownloaded);
+  const [state, setState] = useState<'idle' | 'merging' | 'error'>('idle');
+
+  const download = async () => {
+    setState('merging');
+    try {
+      const entries = items.flatMap((item) =>
+        item.conversion.status === 'done' && names.has(item.id)
+          ? [{ id: item.id, blob: item.conversion.blob }]
+          : [],
+      );
+      const files = await Promise.all(
+        entries.map(async (e) => new Uint8Array(await e.blob.arrayBuffer())),
+      );
+      const [{ mergePdfs }, { saveBlob }] = await Promise.all([
+        import('@/lib/engine/local/pdf.ts'),
+        import('@/lib/zip.ts'),
+      ]);
+      const merged = mergePdfs(files);
+      if (!merged) throw new Error('not our PDF');
+      saveBlob(
+        new Blob([merged as BlobPart], { type: 'application/pdf' }),
+        zipName(new Date(), 'pdf'),
+      );
+      track({ name: 'pdf_merge_download', props: { count: entries.length } });
+      markDownloaded(entries.map((e) => e.id));
+      setState('idle');
+    } catch {
+      setState('error');
+    }
+  };
+
+  return (
+    <>
+      <p
+        role="status"
+        className={state === 'error' ? 'text-sm text-red-800 dark:text-red-300' : 'sr-only'}
+      >
+        {state === 'merging' ? t('queue.merging') : state === 'error' ? t('queue.mergeError') : ''}
+      </p>
+      <button
+        type="button"
+        onClick={() => void download()}
+        disabled={state === 'merging'}
+        className="flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold whitespace-nowrap text-violet-800 ring-1 ring-violet-300 ring-inset hover:bg-violet-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-wait disabled:opacity-70 dark:text-violet-200 dark:ring-violet-700 dark:hover:bg-violet-950"
+      >
+        {state === 'merging' ? (
+          <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
+        ) : (
+          <FileText className="size-4" aria-hidden="true" />
+        )}
+        {t('queue.downloadOnePdf')}
       </button>
     </>
   );

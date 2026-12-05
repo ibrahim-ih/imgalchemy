@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import en from '../messages/en.json' with { type: 'json' };
 import { LOCAL_TARGETS } from './engine/capabilities.ts';
 import {
+  choiceKey,
   choiceLabel,
   isDefault,
   optionsFor,
@@ -31,11 +32,19 @@ describe('visibleOptions', () => {
   });
 
   it('has a translated label for every option the panel can show', () => {
-    const options = en.options as Record<string, string>;
+    const options: Record<string, unknown> = en.options;
     for (const format of LOCAL_TARGETS) {
       for (const option of visibleOptions(format)) {
         const key = option.labelKey.replace(/^options\./, '');
         expect(options[key], `${format}.${option.key}`).toBeTypeOf('string');
+        if (option.type !== 'select') continue;
+        for (const choice of option.choices) {
+          const choiceLabelKey = choiceKey(option, choice);
+          if (!choiceLabelKey) continue;
+          const [, group, name] = choiceLabelKey.split('.');
+          const labels = options[group ?? ''] as Record<string, string> | undefined;
+          expect(labels?.[name ?? ''], choiceLabelKey).toBeTypeOf('string');
+        }
       }
     }
   });

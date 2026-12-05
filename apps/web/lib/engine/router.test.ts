@@ -37,6 +37,12 @@ describe('planConversion', () => {
     }
   });
 
+  it('writes PDF on the device from any image the browser reads', () => {
+    expect(planConversion('jpg', 'pdf', {})).toEqual({ kind: 'local', engine: 'wasm' });
+    expect(planConversion('svg', 'pdf', {})).toEqual({ kind: 'local', engine: 'wasm' });
+    expect(planConversion('pdf', 'jpg', {})).toEqual({ kind: 'cloud' });
+  });
+
   it('sends server-only pairs to the cloud', () => {
     expect(planConversion('psd', 'png', {})).toEqual({ kind: 'cloud' });
   });

@@ -45,7 +45,8 @@ const cases: Array<[FormatId, FormatId, ConvertOptions, Engine | null]> = [
   ['raw', 'jpg', {}, 'server'],
   ['psd', 'png', {}, 'server'],
   ['pdf', 'jpg', {}, 'server'],
-  ['jpg', 'pdf', {}, 'server'],
+  ['jpg', 'pdf', {}, 'wasm'],
+  ['svg', 'pdf', {}, 'wasm'],
   ['tga', 'png', {}, 'server'],
   ['png', 'tga', {}, 'server'],
   // Impossible
@@ -53,7 +54,6 @@ const cases: Array<[FormatId, FormatId, ConvertOptions, Engine | null]> = [
   ['png', 'raw', {}, null],
   ['png', 'psd', {}, null],
   ['svg', 'tiff', {}, null],
-  ['svg', 'pdf', {}, null],
   ['svg', 'avif', { bitDepth: 10 }, null],
 ];
 

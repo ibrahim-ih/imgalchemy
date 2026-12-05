@@ -77,8 +77,8 @@ export function sizeChange(before: number, after: number): number {
   return Math.round(((after - before) / before) * 100);
 }
 
-/** ZIP name with the local date, e.g. "imgalchemy-2026-11-30.zip". */
-export function zipName(date = new Date()): string {
+/** ZIP name with the local date, e.g. "imgalchemy-2026-11-30.zip"; `ext` "pdf" for a merged PDF. */
+export function zipName(date = new Date(), ext: 'zip' | 'pdf' = 'zip'): string {
   const pad = (v: number) => String(v).padStart(2, '0');
-  return `imgalchemy-${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}.zip`;
+  return `imgalchemy-${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}.${ext}`;
 }
