@@ -1,64 +1,43 @@
 import { describe, expect, it } from 'vitest';
 
-import { type AnalyticsConfig, analyticsEnabled, buildRequest } from './analytics.ts';
+import { analyticsEnabled, pageLocation } from './analytics.ts';
+import { CONSENT_MAX_AGE, parseConsent } from './consent.ts';
 import { scrubFileNames } from './monitoring.ts';
 import { queueEvents } from './queueEvents.ts';
 import { originOf } from './security.ts';
 import type { QueueItem, QueueState } from './store.ts';
 
-const page = {
-  href: 'https://imgalchemy.com/fr/heic-to-jpg?utm=x#lang-auto',
-  referrer: 'https://www.google.com/search?q=heic',
-  language: 'fr-FR',
-  title: 'Convertir HEIC en JPG',
-  screen: '1440x900',
-};
+describe('Google Analytics', () => {
+  it('is off without a GA4 measurement ID', () => {
+    expect(analyticsEnabled('')).toBe(false);
+    expect(analyticsEnabled('UA-1234-1')).toBe(false);
+    expect(analyticsEnabled('G-ABC123XYZ')).toBe(true);
+  });
 
-describe('analytics requests (spec §15)', () => {
-  const event = { name: 'file_added', props: { from: 'heic', count: 3 } } as const;
-
-  it('are off until a provider, host and site are set', () => {
-    expect(analyticsEnabled({ provider: '', host: '', site: '' })).toBe(false);
+  it('receives page addresses without fragment and with campaign parameters only', () => {
     expect(
-      buildRequest({ provider: 'umami', host: 'https://cloud.umami.is', site: '' }, page),
-    ).toBe(null);
+      pageLocation('https://imgalchemy.com/fr/heic-to-jpg?ref=x&utm_source=news#lang-auto'),
+    ).toBe('https://imgalchemy.com/fr/heic-to-jpg?utm_source=news');
+    expect(pageLocation('https://imgalchemy.com/?q=secret#x')).toBe('https://imgalchemy.com/');
+  });
+});
+
+describe('consent', () => {
+  const now = Date.UTC(2026, 11, 4);
+  const stored = (choice: string, at: number) => JSON.stringify({ choice, at });
+
+  it('keeps an answer for six months', () => {
+    expect(parseConsent(stored('granted', now - 1000), now)).toBe('granted');
+    expect(parseConsent(stored('denied', now - CONSENT_MAX_AGE + 1000), now)).toBe('denied');
+    expect(parseConsent(stored('granted', now - CONSENT_MAX_AGE), now)).toBe(null);
   });
 
-  it('use the Umami API without query strings or fragments', () => {
-    const umami: AnalyticsConfig = {
-      provider: 'umami',
-      host: 'https://cloud.umami.is',
-      site: 'abc',
-    };
-    const request = buildRequest(umami, page, event);
-    expect(request?.url).toBe('https://cloud.umami.is/api/send');
-    const body = JSON.parse(String(request?.init.body)) as { payload: Record<string, unknown> };
-    expect(body.payload).toMatchObject({
-      website: 'abc',
-      hostname: 'imgalchemy.com',
-      url: '/fr/heic-to-jpg',
-      referrer: 'https://www.google.com/search',
-      name: 'file_added',
-      data: { from: 'heic', count: 3 },
-    });
-    expect(request?.init.credentials).toBeUndefined();
-  });
-
-  it('use the Plausible API with a preflight-free body', () => {
-    const plausible: AnalyticsConfig = {
-      provider: 'plausible',
-      host: 'https://plausible.io',
-      site: 'imgalchemy.com',
-    };
-    const pageview = buildRequest(plausible, page);
-    expect(pageview?.url).toBe('https://plausible.io/api/event');
-    expect(pageview?.init.headers).toEqual({ 'content-type': 'text/plain' });
-    expect(JSON.parse(String(pageview?.init.body))).toEqual({
-      name: 'pageview',
-      url: 'https://imgalchemy.com/fr/heic-to-jpg',
-      domain: 'imgalchemy.com',
-      referrer: 'https://www.google.com/search',
-    });
+  it('never reads a yes from missing or malformed data', () => {
+    expect(parseConsent(null, now)).toBe(null);
+    expect(parseConsent('yes', now)).toBe(null);
+    expect(parseConsent(stored('maybe', now), now)).toBe(null);
+    expect(parseConsent(JSON.stringify({ choice: 'granted' }), now)).toBe(null);
+    expect(parseConsent(stored('granted', now + 60_000), now)).toBe(null);
   });
 });
 

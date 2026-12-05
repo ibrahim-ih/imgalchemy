@@ -4,6 +4,18 @@ All notable changes to ImgAlchemy are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-05
+
+### Analytics and privacy
+
+- Google Analytics 4 replaces Umami. It loads only after consent: a banner in the six languages,
+  with Refuse as visible as Accept, an answer kept six months and "Cookie settings" in the
+  footer. Refusing or withdrawing removes the `_ga` cookies. Google signals and ad
+  personalization are off.
+- Cookieless visit counts with Cloudflare Web Analytics.
+- Events for conversions, errors, downloads (single image and ZIP) and language changes.
+- Content security policy and privacy policy updated in the six languages.
+
 ## [1.0.0] - 2026-12-02
 
 First public release, at https://imgalchemy.com.
@@ -49,4 +61,5 @@ First public release, at https://imgalchemy.com.
 - Static site on Cloudflare Pages; the conversion API (Fastify, sharp, libvips, LibRaw, PDFium,
   ImageMagick) is ready in this repository for v2, behind `NEXT_PUBLIC_CLOUD_ENABLED`.
 
+[1.1.0]: https://github.com/ibrahim-ih/imgalchemy/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/ibrahim-ih/imgalchemy/releases/tag/v1.0.0

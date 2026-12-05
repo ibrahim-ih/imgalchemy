@@ -18,6 +18,7 @@ import {
 import { useLocale, useTranslations } from 'next-intl';
 import { memo } from 'react';
 
+import { track } from '@/lib/analytics.ts';
 import { formatBytes, formatDimensions } from '@/lib/format.ts';
 import { sizeChange } from '@/lib/naming.ts';
 import { type Conversion, type ConversionProblem, type QueueItem, useQueue } from '@/lib/store.ts';
@@ -149,7 +150,12 @@ export const FileCard = memo(function FileCard({
         <a
           href={item.conversion.url}
           download={downloadName}
-          onClick={() => markDownloaded([item.id])}
+          onClick={() => {
+            markDownloaded([item.id]);
+            if (item.conversion.status === 'done') {
+              track({ name: 'image_download', props: { format: item.conversion.format } });
+            }
+          }}
           aria-label={t('card.download', { name: downloadName })}
           className="flex min-h-11 shrink-0 items-center gap-2 rounded-lg bg-accent px-3 text-sm font-semibold text-white hover:bg-violet-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >

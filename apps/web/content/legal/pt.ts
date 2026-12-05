@@ -4,7 +4,7 @@ const pt: LegalContent = {
   privacy: {
     title: 'Política de privacidade',
     description:
-      'O que acontece com suas imagens: conversão no seu dispositivo, servidor seguro, exclusão em até 1 hora, um cookie funcional e nenhum rastreamento.',
+      'O que acontece com suas imagens: conversão no seu dispositivo, servidor seguro, exclusão em até 1 hora e cookies de medição só se você aceitar.',
     intro:
       'O ImgAlchemy não tem contas, não pede nenhum e-mail e não vende nada. Esta página explica exatamente o que acontece com suas imagens e com os poucos dados de que o serviço precisa para funcionar. O ImgAlchemy é um projeto de código aberto pessoal, sem fins comerciais; o código é público em {repo}.',
     sections: [
@@ -34,14 +34,14 @@ const pt: LegalContent = {
       {
         heading: 'Cookies e armazenamento no seu navegador',
         body: [
-          'O ImgAlchemy usa um único cookie, NEXT_LOCALE, e só se você escolher um idioma pelo botão de idioma. Ele guarda essa escolha por um ano. É estritamente funcional, por isso não há banner de cookies. Não há cookies de publicidade nem de rastreamento.',
+          'O ImgAlchemy usa um cookie funcional, NEXT_LOCALE, só se você escolher um idioma com o botão de idioma; ele guarda essa escolha por um ano. Os cookies do Google Analytics (_ga e _ga_…) só são gravados se você os aceitar no aviso exibido na sua primeira visita, e duram no máximo 13 meses. Recusar é tão fácil quanto aceitar e não muda nada no conversor. Sua resposta fica guardada no seu navegador por seis meses, e você pode mudá-la a qualquer momento em “Gerenciar cookies”, no rodapé de cada página. Não há cookies de publicidade.',
           'Seu navegador também guarda, somente no seu dispositivo, suas configurações de conversão, o último formato escolhido, seu tema claro ou escuro e, durante a sessão, sua autorização para usar o servidor seguro. Você pode apagar esses dados a qualquer momento nas configurações do navegador.',
         ],
       },
       {
         heading: 'Medição de audiência e relatórios de erros',
         body: [
-          'Podemos contar visitas e o uso dos recursos (por exemplo, “uma conversão de PNG em WebP foi feita”) com um serviço de análise que não usa cookies, não guarda endereços IP e só nos dá números agregados. Nomes de arquivos e qualquer coisa que possa identificar você nunca são enviados.',
+          'Contamos as visitas com o Cloudflare Web Analytics, que não usa cookies, não guarda endereços IP e só nos dá números agregados. Se você aceitar, o Google Analytics também mede como o site é usado: páginas visitadas, de onde vêm os visitantes e alguns eventos: arquivos adicionados e conversões (com os formatos, a duração e o tamanho economizado), erros (com o código), downloads e trocas de idioma. Os indicadores do Google e a personalização de anúncios estão desativados, os dados são mantidos por 14 meses, e o Google pode tratá-los nos Estados Unidos no âmbito do Data Privacy Framework UE–EUA. Suas imagens, os nomes delas e qualquer coisa que possa identificar você nunca são enviados.',
           'Quando o site ou o servidor apresenta um erro, um relatório técnico (o erro, a página, a versão do navegador) pode ser enviado ao nosso serviço de monitoramento de erros para que possamos corrigi-lo. Esses relatórios não contêm arquivos, nomes de arquivos nem endereços IP.',
         ],
       },
@@ -55,7 +55,7 @@ const pt: LegalContent = {
       {
         heading: 'Base legal e seus direitos',
         body: [
-          'Pelo RGPD (e pela LGPD no Brasil), a conversão no nosso servidor se baseia no seu pedido (você inicia e autoriza), e a proteção contra abusos, as estatísticas e os relatórios de erros no nosso legítimo interesse em oferecer um serviço confiável.',
+          'Pelo RGPD (e pela LGPD no Brasil), a conversão no nosso servidor se baseia no seu pedido (você inicia e autoriza), o Google Analytics no seu consentimento, que você pode retirar a qualquer momento, e a proteção contra abusos, a contagem de visitas e os relatórios de erros no nosso legítimo interesse em oferecer um serviço confiável.',
           'Como não guardamos contas nem perfis, em geral não temos nenhum dado que identifique você. Mesmo assim, você tem direito de acessar, corrigir e excluir seus dados e de se opor ao tratamento: escreva para {email}. Você também pode apresentar uma reclamação à autoridade de proteção de dados (no Brasil, a ANPD; na França, a CNIL).',
         ],
       },
@@ -133,11 +133,11 @@ const pt: LegalContent = {
         'O ImgAlchemy não tem nenhum servidor que receba seus arquivos. Como em qualquer site, as páginas são entregues pela nossa hospedagem e pela rede dela, que tratam dados técnicos como seu endereço IP apenas para exibir as páginas e protegê-las contra ataques.',
       ],
       2: [
-        'O ImgAlchemy usa um único cookie, NEXT_LOCALE, e só se você escolher um idioma pelo botão de idioma. Ele guarda essa escolha por um ano. É estritamente funcional, por isso não há banner de cookies. Não há cookies de publicidade nem de rastreamento.',
+        'O ImgAlchemy usa um cookie funcional, NEXT_LOCALE, só se você escolher um idioma com o botão de idioma; ele guarda essa escolha por um ano. Os cookies do Google Analytics (_ga e _ga_…) só são gravados se você os aceitar no aviso exibido na sua primeira visita, e duram no máximo 13 meses. Recusar é tão fácil quanto aceitar e não muda nada no conversor. Sua resposta fica guardada no seu navegador por seis meses, e você pode mudá-la a qualquer momento em “Gerenciar cookies”, no rodapé de cada página. Não há cookies de publicidade.',
         'Seu navegador também guarda, somente no seu dispositivo, suas configurações de conversão, o último formato escolhido e seu tema claro ou escuro. Você pode apagar esses dados a qualquer momento nas configurações do navegador.',
       ],
       5: [
-        'Pelo RGPD (e pela LGPD no Brasil), as estatísticas e os relatórios de erros se baseiam no nosso legítimo interesse em oferecer um serviço confiável. Nunca tratamos suas imagens.',
+        'Pelo RGPD (e pela LGPD no Brasil), o Google Analytics se baseia no seu consentimento, que você pode retirar a qualquer momento em “Gerenciar cookies”; a contagem de visitas e os relatórios de erros se baseiam no nosso legítimo interesse em oferecer um serviço confiável. Nunca tratamos suas imagens.',
         'Como não guardamos contas nem perfis, não temos nenhum dado que identifique você. Mesmo assim, você tem direito de acessar, corrigir e excluir seus dados e de se opor ao tratamento: escreva para {email}. Você também pode apresentar uma reclamação à autoridade de proteção de dados (no Brasil, a ANPD; na França, a CNIL).',
       ],
     },
