@@ -48,13 +48,25 @@ export interface HubContent {
   title: string;
   description: string;
   answer: string;
+  /** 4–6 questions, shown on live hubs. True whether or not the cloud is on. */
+  faq?: Array<{ q: string; a: string }>;
   updated: string;
+}
+
+/** Home page text under the converter: answer-first paragraph and FAQ (spec §13.3). */
+export interface HomeContent {
+  howTitle: string;
+  /** 1–2 sentences. */
+  answer: string;
+  /** 4–6 questions. */
+  faq: Array<{ q: string; a: string }>;
 }
 
 export interface SeoContent {
   pairs: Partial<Record<PairSlug, PairContent>>;
   formats: Partial<Record<FormatId, FormatContent>>;
   hubs: Partial<Record<FormatId, HubContent>>;
+  home: HomeContent;
   /**
    * v1 (cloud off, lib/flags.ts): the sentences that would promise our server, rewritten for a
    * device-only service. Paragraphs and questions are replaced by index.
