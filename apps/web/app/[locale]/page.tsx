@@ -3,12 +3,13 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { Converter } from '@/components/Converter.tsx';
 import { JsonLd } from '@/components/JsonLd.tsx';
+import { Faq } from '@/components/seo/Faq.tsx';
 import { LinkGrid, Section, pillClass } from '@/components/seo/Prose.tsx';
 import type { Locale } from '@/i18n/config.ts';
 import { Link } from '@/i18n/navigation.ts';
 import { alternatesFor } from '@/lib/alternates.ts';
 import { seoContent } from '@/lib/seo/content.ts';
-import { webApplication } from '@/lib/seo/jsonld.ts';
+import { faqPage, webApplication } from '@/lib/seo/jsonld.ts';
 import { LIVE_PAIRS } from '@/lib/seo/pairs.ts';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]'>): Promise<Metadata> {
@@ -21,13 +22,16 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
   const t = await getTranslations();
-  const { pairs } = await seoContent(locale as Locale);
+  const { pairs, home } = await seoContent(locale as Locale);
   const popular = LIVE_PAIRS.filter((p) => pairs[p.slug]);
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 px-4 py-6 sm:py-10">
       <JsonLd
-        data={webApplication(locale as Locale, '/', 'ImgAlchemy', t('metadata.description'))}
+        data={[
+          webApplication(locale as Locale, '/', 'ImgAlchemy', t('metadata.description')),
+          faqPage(home.faq, locale as Locale),
+        ]}
       />
       <div className="flex flex-col items-center gap-2 text-center">
         <h1 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
@@ -55,6 +59,13 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
           </Section>
         </div>
       )}
+      {/* Answer-first text and FAQ below the tool (spec §13.3), plain HTML for crawlers. */}
+      <div className="mt-6 flex w-full flex-col gap-10">
+        <Section id="how" title={home.howTitle}>
+          <p>{home.answer}</p>
+        </Section>
+        <Faq title={t('seo.faq')} items={home.faq} />
+      </div>
     </div>
   );
 }

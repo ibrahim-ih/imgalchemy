@@ -37,7 +37,7 @@ const heicToJpg = () => {
 
 describe('pairs', () => {
   it('parses the priority pairs, slug aliases included', () => {
-    expect(PAIRS).toHaveLength(29);
+    expect(PAIRS).toHaveLength(36);
     expect(findPair('nef-to-jpg')).toMatchObject({
       from: 'raw',
       to: 'jpg',
@@ -54,7 +54,7 @@ describe('pairs', () => {
 
   it('knows where each pair is converted (badge and HowTo step)', () => {
     expect(whereFor('png', 'webp')).toBe('device');
-    expect(whereFor('heic', 'jpg')).toBe('safari');
+    expect(whereFor('heic', 'jpg')).toBe('device');
     expect(whereFor('raw', 'jpg')).toBe('cloud');
     expect(whereFor('psd', 'png')).toBe('cloud');
     expect(whereFor('jpg', 'jxl')).toBe('cloud');
@@ -170,7 +170,7 @@ const SERVER_WORD: Record<(typeof LOCALE_CODES)[number], RegExp> = {
 describe.each(LOCALE_CODES)('v1 without the cloud, in %s', (locale) => {
   it('keeps the HEIC pages and the live hubs free of any server promise', () => {
     const v1 = forMode(rawSeoContent(locale), false);
-    for (const pair of PAIRS.filter((p) => p.where === 'safari')) {
+    for (const pair of PAIRS.filter((p) => p.from === 'heic')) {
       const page = v1.pairs[pair.slug];
       const text = [
         page?.description,
@@ -199,6 +199,19 @@ describe('v1 page set', () => {
     const slugs = LIVE_PAIRS.map((p) => p.slug);
     expect(slugs).toContain('heic-to-jpg');
     expect(slugs).toContain('jxl-to-jpg');
+    // Added for search demand: all of them convert on the device, so they are indexable in v1.
+    for (const slug of [
+      'svg-to-jpg',
+      'gif-to-png',
+      'ico-to-png',
+      'webp-to-avif',
+      'tiff-to-png',
+      'bmp-to-png',
+      'jpg-to-ico',
+    ]) {
+      expect(slugs).toContain(slug);
+      expect(findPair(slug)?.where).toBe('device');
+    }
     for (const slug of ['raw-to-jpg', 'nef-to-jpg', 'psd-to-png', 'pdf-to-jpg', 'jpg-to-jxl']) {
       expect(slugs).not.toContain(slug);
     }

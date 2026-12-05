@@ -197,11 +197,9 @@ test('a pair page presets the converter and keeps its privacy promise honest', a
     await expect(page.getByRole('heading', { name: 'Coming soon' })).toBeVisible();
     await expect(page.getByTestId('file-input')).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'TIFF to JPG' })).toBeVisible();
-    // HEIC stays live: Safari converts it on the device.
+    // HEIC stays live: every browser converts it on the device.
     await page.goto('/heic-to-jpg');
-    await expect(
-      page.getByText('On your device in Safari; other browsers coming soon'),
-    ).toBeVisible();
+    await expect(page.getByText('Your files never leave your device').first()).toBeVisible();
     await expect(page.getByText(/secure server/)).toHaveCount(0);
   }
 });

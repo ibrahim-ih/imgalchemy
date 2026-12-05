@@ -6,18 +6,18 @@ export const pairs: SeoContent['pairs'] = {
   'heic-to-jpg': {
     title: 'Convertir HEIC a JPG — gratis y privado',
     description:
-      'Convierte fotos HEIC del iPhone a JPG gratis. En Safari se hace en tu dispositivo; en otros navegadores, nuestro servidor las borra en menos de 1 hora.',
+      'Convierte gratis fotos HEIC del iPhone a JPG en el navegador, en Windows, Mac, Android o iPhone. Sin registro y sin subir nada.',
     answer:
-      'Para convertir HEIC a JPG, suelta tus fotos del iPhone en ImgAlchemy y descarga los JPG, gratis y sin registro. En Safari las fotos nunca salen de tu dispositivo; los demás navegadores usan nuestro servidor seguro, que las borra en menos de una hora.',
+      'Para convertir HEIC a JPG, suelta tus fotos del iPhone en ImgAlchemy y descarga los JPG. Es gratis, sin registro y funciona en cualquier navegador sin enviar tus fotos a ningún sitio.',
     explainer: [
       'El iPhone y el iPad guardan las fotos en HEIC desde iOS 11, en 2017. La imagen se comprime con el códec de vídeo HEVC (H.265), así que una foto suele ocupar la mitad que un JPEG de calidad parecida. El problema es la compatibilidad: Windows necesita una extensión para abrirla, muchas webs la rechazan al subirla y algunas aplicaciones antiguas solo muestran un error.',
       'El JPG apuesta por lo contrario. Nació en 1992, comprime peor y se abre en cualquier sitio: móviles, ordenadores, navegadores, máquinas de revelado y servicios de fotos.',
-      'Por eso pasar de HEIC a JPG es la opción segura cuando mandas fotos a alguien, las subes a un formulario o a una web de compraventa, o las guardas en un archivo que tiene que durar años. ImgAlchemy respeta la orientación de tus fotos, elimina por defecto la ubicación y los datos de la cámara y te deja elegir la calidad del JPG (82 por defecto, un buen equilibrio entre peso y detalle). Safari en Mac y iPhone sabe leer HEIC, así que allí la conversión se hace en tu dispositivo; en otros navegadores te pedimos permiso antes de enviar los archivos a nuestro servidor.',
+      'Por eso pasar de HEIC a JPG es la opción segura cuando mandas fotos a alguien, las subes a un formulario o a una web de compraventa, o las guardas en un archivo que tiene que durar años. ImgAlchemy respeta la orientación de tus fotos, elimina por defecto la ubicación y los datos de la cámara y te deja elegir la calidad del JPG (82 por defecto, un buen equilibrio entre peso y detalle). Safari lee HEIC por sí mismo; en Chrome, Edge y Firefox, ImgAlchemy carga su propio decodificador HEIC la primera vez que sueltas una foto, así que la conversión siempre se hace en tu dispositivo.',
     ],
     faq: [
       {
         q: '¿Cómo convierto HEIC a JPG en Windows?',
-        a: 'Abre esta página en cualquier navegador, suelta los archivos HEIC y descarga los JPG. No hace falta la extensión HEIF de Windows: la conversión se hace por ti, en el navegador o en nuestro servidor seguro.',
+        a: 'Abre esta página en Chrome, Edge o Firefox, suelta los archivos HEIC y descarga los JPG. No necesitas las extensiones HEIF o HEVC de Windows: la decodificación se hace en el propio navegador.',
       },
       {
         q: '¿Se pierde calidad al pasar de HEIC a JPG?',
@@ -25,7 +25,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: '¿Es seguro convertir fotos HEIC online?',
-        a: 'En Safari las fotos se quedan en tu dispositivo. En otros navegadores solo llegan a nuestro servidor si das tu permiso, se convierten al momento y se borran en menos de una hora. La ubicación se elimina por defecto.',
+        a: 'Sí. Las fotos se convierten dentro de tu navegador y nunca salen de tu dispositivo: no se sube nada y la ubicación se elimina de los JPG por defecto.',
       },
       {
         q: '¿Puedo convertir muchas fotos HEIC a la vez?',
@@ -41,9 +41,9 @@ export const pairs: SeoContent['pairs'] = {
   'heic-to-png': {
     title: 'Convertir HEIC a PNG — gratis y privado',
     description:
-      'Pasa tus fotos HEIC del iPhone a PNG sin pérdida, gratis y sin registro. En tu dispositivo con Safari; en otros navegadores, borradas en menos de 1 hora.',
+      'Convierte fotos HEIC del iPhone a PNG sin pérdida en cualquier navegador, gratis y sin registro. Todo se hace en tu dispositivo.',
     answer:
-      'Para convertir HEIC a PNG, suelta las fotos en ImgAlchemy, deja PNG como formato de salida y descarga los archivos. Es gratis: Safari convierte en tu dispositivo y los demás navegadores solo usan nuestro servidor seguro si das tu permiso.',
+      'Para convertir HEIC a PNG, suelta las fotos en ImgAlchemy, deja PNG seleccionado y descarga los archivos. Es gratis y la conversión se hace en tu dispositivo en cualquier navegador.',
     explainer: [
       'Las fotos HEIC salen del iPhone y del iPad. Comprimidas con HEVC, pesan poco pero cuesta abrirlas fuera del mundo Apple. El PNG, en cambio, es un formato sin pérdida: una vez que la foto está en PNG, puedes editarla y guardarla las veces que quieras sin añadir ningún artefacto de compresión.',
       'Por eso es el destino adecuado cuando la foto es un punto de partida y no el resultado final: una captura del móvil que vas a anotar, una imagen que retocarás en un editor, un recurso para una maqueta o un recorte que más adelante necesitará transparencia. El precio es el tamaño. Un PNG de una foto suele pesar varias veces más que la misma foto en JPG, porque la compresión sin pérdida no puede descartar el grano fino que tiene cualquier foto real.',
@@ -60,7 +60,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: '¿Puedo convertir HEIC a PNG sin subir las fotos?',
-        a: 'Sí con Safari en Mac, iPhone y iPad, que decodifica HEIC por sí mismo. Los demás navegadores no lo leen, así que las fotos pasan por nuestro servidor seguro tras tu permiso y se borran en menos de una hora.',
+        a: 'Sí. Safari decodifica HEIC por sí mismo y los demás navegadores usan el decodificador integrado de ImgAlchemy, así que las fotos se convierten en tu dispositivo y nunca se sube nada.',
       },
       {
         q: '¿El PNG mantiene la transparencia?',
@@ -854,6 +854,231 @@ export const pairs: SeoContent['pairs'] = {
       },
     ],
     updated: UPDATED,
+  },
+  'svg-to-jpg': {
+    title: 'Convertir SVG a JPG — gratis y privado',
+    description:
+      'Convierte logos y dibujos SVG en imágenes JPG en el navegador, con fondo blanco o del color que quieras. Gratis, sin registro y sin subir nada.',
+    answer:
+      'Para convertir SVG a JPG, suelta los archivos SVG en ImgAlchemy y descarga los JPG. Las zonas transparentes reciben un fondo blanco y nada sale de tu navegador.',
+    explainer: [
+      'El SVG es un formato vectorial: describe formas, líneas y texto en lugar de píxeles, así que un logo o un gráfico se ve nítido a cualquier tamaño. Aun así, muchos sitios lo rechazan. Formularios en línea, tiendas online, imprentas, documentos de oficina y apps de mensajería suelen aceptar solo imágenes normales, y el JPG es la que todos admiten.',
+      'Convertir SVG a JPG dibuja la imagen en píxeles al tamaño indicado en el archivo, o con 1024 píxeles de ancho si el SVG no indica ninguno. El JPG no admite transparencia, así que las zonas transparentes se rellenan con un color de fondo: blanco por defecto o el que elijas en Ajustes. Si necesitas conservar la transparencia, convierte el SVG a PNG.',
+      'El archivo se dibuja como lo haría una etiqueta de imagen: los scripts del SVG nunca se ejecutan y no se descarga nada de internet. Un texto con una fuente web cargada desde fuera se muestra con una fuente del sistema; convertir el texto en contornos en tu programa de diseño antes de exportar evita la sorpresa.',
+      'Un caso típico: el logo de una empresa entregado en SVG que tiene que ir en una presentación, un presupuesto o una firma de correo que solo acepta JPG.',
+    ],
+    faq: [
+      {
+        q: '¿Por qué mi SVG sale con fondo blanco en JPG?',
+        a: 'El JPG no puede guardar transparencia, así que las zonas vacías necesitan un color. Por defecto es blanco; elige otro color de fondo en Ajustes o convierte a PNG para conservar la transparencia.',
+      },
+      {
+        q: '¿Qué resolución tendrá el JPG?',
+        a: 'El ancho y el alto escritos en el SVG. Si el archivo no declara ninguno, se dibuja con 1024 píxeles de ancho manteniendo sus proporciones.',
+      },
+      {
+        q: '¿Es mejor JPG o PNG para un logo SVG?',
+        a: 'El PNG mantiene nítidos los colores planos y admite transparencia, así que suele ser mejor para logos. Elige JPG cuando el sitio donde lo subes solo acepte JPG y sube la calidad para limitar los defectos en los bordes.',
+      },
+      {
+        q: '¿Puedo convertir varios iconos SVG a JPG a la vez?',
+        a: 'Sí. Suéltalos todos, o una carpeta entera, y descarga los JPG uno a uno o juntos en un ZIP.',
+      },
+    ],
+    updated: '2026-12-05',
+  },
+  'gif-to-png': {
+    title: 'Convertir GIF a PNG — gratis y privado',
+    description:
+      'Convierte imágenes GIF a PNG sin pérdida en el navegador, con la transparencia intacta. Gratis, sin registro, sin subir nada y con ZIP por lotes.',
+    answer:
+      'Para convertir GIF a PNG, suelta los archivos GIF en ImgAlchemy y descarga los PNG. La conversión es sin pérdida y funciona en tu dispositivo.',
+    explainer: [
+      'El GIF y el PNG son formatos sin pérdida, pero el PNG se creó en los años noventa precisamente para sustituir al GIF. No tiene el límite de 256 colores, admite bordes suaves semitransparentes y los programas de edición, las suites ofimáticas y las herramientas de diseño lo manejan mucho mejor.',
+      'Convertir un GIF a PNG conserva cada píxel tal cual: no se pierde calidad y las zonas transparentes siguen siéndolo. Es lo adecuado para retocar un gráfico GIF antiguo, insertarlo en un documento o reutilizarlo como pegatina o superposición. Además, el PNG suele pesar algo menos porque su compresión es más eficiente.',
+      'ImgAlchemy convierte el primer fotograma de un GIF. En un GIF animado obtienes una imagen fija de ese fotograma y la tarjeta del archivo te avisa de que era animado; resulta práctico para sacar una miniatura o una imagen de portada de una animación.',
+      'Botones de webs antiguas, cliparts y esquemas guardados en GIF son los candidatos típicos: en PNG se abren en cualquier sitio y se pueden retocar sin perder nada.',
+    ],
+    faq: [
+      {
+        q: '¿Convertir GIF a PNG es sin pérdida?',
+        a: 'Sí. Los dos formatos son sin pérdida, así que cada píxel del fotograma se conserva exactamente.',
+      },
+      {
+        q: '¿Qué pasa con un GIF animado convertido a PNG?',
+        a: 'Obtienes el primer fotograma como PNG fijo, y la tarjeta del archivo indica que el GIF era animado.',
+      },
+      {
+        q: '¿El PNG conserva el fondo transparente de mi GIF?',
+        a: 'Sí. Los píxeles transparentes siguen siéndolo, y el PNG podría incluso guardar bordes semitransparentes más suaves.',
+      },
+      {
+        q: '¿Por qué es mejor el PNG que el GIF para editar?',
+        a: 'El PNG no tiene límite de 256 colores y todos los editores lo admiten, así que puedes retocar, cambiar colores y volver a guardar sin perder calidad.',
+      },
+    ],
+    updated: '2026-12-05',
+  },
+  'ico-to-png': {
+    title: 'Convertir ICO a PNG — gratis y privado',
+    description:
+      'Extrae una imagen PNG de un icono ICO o de un favicon en el navegador, con la transparencia intacta. Gratis, sin registro y sin subir nada.',
+    answer:
+      'Para convertir ICO a PNG, suelta los archivos ICO en ImgAlchemy y descarga los PNG. Se conserva la transparencia y la conversión funciona en tu dispositivo.',
+    explainer: [
+      'El ICO es el formato de iconos de Windows y el del clásico archivo favicon.ico de las webs. Un ICO suele contener el mismo icono en varios tamaños, de 16 a 256 píxeles, para que cada lugar donde aparece elija la versión más nítida. Fuera de los iconos, sin embargo, el formato tiene poco soporte: editores de imagen, programas de presentaciones y herramientas de diseño a menudo lo rechazan.',
+      'Convertir ICO a PNG transforma el icono en una imagen normal que se abre en cualquier sitio, con su fondo transparente intacto. Obtienes uno de los tamaños guardados en el archivo, normalmente el más grande, lo que da la mejor calidad si luego lo redimensionas. El PNG es sin pérdida, así que el resultado es idéntico al icono.',
+      'Sirve para recuperar el logo de una web a partir de su favicon, poner el icono de una aplicación en una documentación o una presentación, o retocar un icono y luego crear un ICO nuevo a partir del PNG editado con el conversor de PNG a ICO.',
+      'Una carpeta entera de iconos se convierte de una vez y se descarga en ZIP, algo práctico cuando pasas un set de iconos antiguo a una herramienta de diseño moderna.',
+    ],
+    faq: [
+      {
+        q: '¿Qué tamaño obtengo al convertir un archivo ICO?',
+        a: 'Uno de los tamaños guardados en el icono, normalmente el más grande. La tarjeta del archivo muestra el ancho y el alto del resultado.',
+      },
+      {
+        q: '¿Puedo sacar en PNG el favicon de una web?',
+        a: 'Sí. Guarda el archivo favicon.ico de la web, suéltalo aquí y obtendrás un PNG con su fondo transparente.',
+      },
+      {
+        q: '¿ICO a PNG mantiene la transparencia?',
+        a: 'Sí. Las zonas transparentes del icono siguen transparentes en el PNG.',
+      },
+      {
+        q: '¿Cómo vuelvo a convertir el PNG en icono?',
+        a: 'Usa el conversor de PNG a ICO: crea un archivo ICO con varios tamaños a partir de tu PNG.',
+      },
+    ],
+    updated: '2026-12-05',
+  },
+  'webp-to-avif': {
+    title: 'Convertir WebP a AVIF — gratis y privado',
+    description:
+      'Convierte imágenes WebP a AVIF, el formato de nueva generación más ligero, en el navegador. Gratis, sin registro y sin subir nada.',
+    answer:
+      'Para convertir WebP a AVIF, suelta las imágenes WebP en ImgAlchemy y descarga los archivos AVIF. Es gratis y la codificación funciona en tu dispositivo.',
+    explainer: [
+      'WebP y AVIF son formatos web modernos, pero AVIF es el más reciente. Basado en el códec de vídeo AV1, suele generar archivos entre un 20 y un 30 % más ligeros que WebP con la misma calidad visual, con degradados más suaves y menos bloques en cielos y sombras. Todos los navegadores actuales lo muestran.',
+      'Pasar de WebP a AVIF tiene sentido en webs que quieren las imágenes más ligeras posibles: fotos de producto, banners e ilustraciones de blog cargan antes, lo que ayuda a las Core Web Vitals. Ten en cuenta que cada conversión con pérdida añade algo de pérdida; si aún tienes el JPG o el PNG original, partir de él da un resultado algo mejor.',
+      'Codificar AVIF cuesta más que WebP: las imágenes grandes tardan unos segundos cada una en el navegador. El ajuste Esfuerzo equilibra velocidad y peso, y el valor por defecto es un buen término medio. La transparencia se conserva.',
+      'Si un AVIF acaba pesando más que su WebP, algo que pasa con imágenes ya muy comprimidas, la tarjeta del archivo te lo indica y puedes quedarte con el WebP.',
+    ],
+    faq: [
+      {
+        q: '¿AVIF pesa menos que WebP?',
+        a: 'Normalmente, entre un 20 y un 30 % menos con la misma calidad visual, sobre todo en fotos. Los WebP muy pequeños o ya muy comprimidos a veces no ganan nada.',
+      },
+      {
+        q: '¿Por qué WebP a AVIF tarda más que otras conversiones?',
+        a: 'La compresión AVIF es más compleja. Una foto grande puede tardar unos segundos; baja el Esfuerzo en Ajustes para ir más rápido.',
+      },
+      {
+        q: '¿Todos los navegadores muestran imágenes AVIF?',
+        a: 'Las versiones actuales de Chrome, Edge, Firefox y Safari, sí. Los navegadores muy antiguos no, por eso algunas webs guardan un WebP o un JPG de reserva.',
+      },
+      {
+        q: '¿AVIF conserva la transparencia de un WebP?',
+        a: 'Sí. AVIF admite transparencia completa, incluidos los bordes semitransparentes.',
+      },
+    ],
+    updated: '2026-12-05',
+  },
+  'tiff-to-png': {
+    title: 'Convertir TIFF a PNG — gratis y privado',
+    description:
+      'Convierte escaneos y gráficos TIFF a PNG sin pérdida en el navegador. Gratis, sin registro, sin subir nada, aviso multipágina y ZIP por lotes.',
+    answer:
+      'Para convertir TIFF a PNG, suelta los archivos TIFF en ImgAlchemy y descarga los PNG. Es sin pérdida, gratis y funciona en tu dispositivo.',
+    explainer: [
+      'El TIFF es el formato de los escáneres, los faxes, las imprentas y la imagen profesional. Es fiable y sin pérdida, pero los navegadores no lo muestran, la mayoría de las webs lo rechazan y muchas apps del móvil no lo abren.',
+      'El PNG mantiene la calidad sin pérdida del TIFF y se puede leer en cualquier sitio. Por eso es la opción adecuada para documentos escaneados con texto, esquemas, planos, capturas de pantalla y todo lo que tenga bordes nítidos, donde se notarían los defectos del JPG. La transparencia que tenga el TIFF también se conserva.',
+      'Un PNG suele pesar menos que un TIFF sin comprimir, pero más que un JPG. Para fotos que solo quieres compartir, TIFF a JPG da archivos más ligeros; para documentos y gráficos que volverás a editar, el PNG es mejor destino.',
+      'ImgAlchemy convierte la primera página de un archivo TIFF. Cuando un TIFF tiene varias páginas, como un escaneo multipágina o un fax, la tarjeta del archivo te lo indica.',
+      'Un caso habitual es una oficina que escaneó su archivo en papel a TIFF hace años: en PNG, las páginas se abren en cualquier ordenador o móvil, se adjuntan a un correo o se muestran en una intranet, con el texto igual de legible.',
+    ],
+    faq: [
+      {
+        q: '¿TIFF a PNG es sin pérdida?',
+        a: 'Sí. El PNG guarda cada píxel sin pérdida, así que la imagen es idéntica al TIFF.',
+      },
+      {
+        q: '¿Convierto mis escaneos a PNG o a JPG?',
+        a: 'A PNG para texto, dibujos y documentos que vayas a editar; a JPG para fotos que solo quieras compartir, porque los archivos pesan mucho menos.',
+      },
+      {
+        q: '¿Y los archivos TIFF con varias páginas?',
+        a: 'Se convierte la primera página, y la tarjeta del archivo te avisa cuando el TIFF tiene más.',
+      },
+      {
+        q: '¿Por qué mi PNG pesa menos que el TIFF?',
+        a: 'Muchos TIFF se guardan sin compresión, mientras que el PNG siempre comprime sin pérdida. La imagen es idéntica; solo cambia la forma de guardarla.',
+      },
+    ],
+    updated: '2026-12-05',
+  },
+  'bmp-to-png': {
+    title: 'Convertir BMP a PNG — gratis y privado',
+    description:
+      'Convierte imágenes BMP pesadas a PNG sin pérdida en el navegador. Gratis, sin límites, sin subir nada y con descarga en ZIP.',
+    answer:
+      'Para convertir BMP a PNG, suelta los archivos BMP en ImgAlchemy y descarga los PNG. No se pierde nada y la conversión funciona en tu dispositivo.',
+    explainer: [
+      'El BMP es el antiguo formato de mapa de bits de Windows. Normalmente guarda cada píxel tal cual, sin compresión, así que los archivos son enormes para lo que muestran. Capturas de sistemas antiguos, dibujos de Paint e imágenes exportadas por programas industriales o científicos suelen estar en BMP.',
+      'El PNG guarda exactamente los mismos píxeles con compresión sin pérdida. La imagen es idéntica, pero el archivo suele ser varias veces más ligero y se abre en cualquier móvil, navegador o web. Para capturas de pantalla, esquemas, pixel art y todo lo que tenga texto, el PNG es mejor que el JPG porque los bordes quedan perfectamente nítidos.',
+      'Si un BMP tiene canal alfa, la transparencia se conserva en el PNG. También puedes convertir cientos de archivos a la vez: suelta una carpeta entera y descárgalo todo en un ZIP.',
+      'Un caso típico es un archivo de capturas antiguas o de formularios escaneados en BMP: en PNG ocupa una fracción del espacio en disco y se comparte sin ningún programa especial.',
+    ],
+    faq: [
+      {
+        q: '¿Convertir BMP a PNG hace perder calidad?',
+        a: 'No. El PNG es sin pérdida: cada píxel del BMP se conserva exactamente.',
+      },
+      {
+        q: '¿Cuánto menos pesa un PNG que un BMP?',
+        a: 'Depende de la imagen, pero las capturas y los dibujos suelen quedar entre cinco y diez veces más ligeros; las fotos, algo menos.',
+      },
+      {
+        q: '¿PNG o JPG para archivos BMP?',
+        a: 'PNG para capturas, dibujos y textos que deben seguir nítidos; JPG para fotos, donde da archivos mucho más ligeros.',
+      },
+      {
+        q: '¿Puedo convertir una carpeta de BMP a PNG?',
+        a: 'Sí. Elige una carpeta o suéltala en la página: se convierten todas las imágenes y puedes descargarlas en un ZIP.',
+      },
+    ],
+    updated: '2026-12-05',
+  },
+  'jpg-to-ico': {
+    title: 'Convertir JPG a ICO — favicons gratis',
+    description:
+      'Convierte un logo o una foto JPG en un icono ICO o favicon con varios tamaños en el navegador: de 16 a 256 px en un archivo. Gratis.',
+    answer:
+      'Para convertir JPG a ICO, suelta un JPG en ImgAlchemy y descarga el archivo ICO, que contiene los tamaños de 16, 32, 48 y 256 píxeles. Es gratis y funciona en tu navegador.',
+    explainer: [
+      'Un archivo ICO es lo que Windows usa para los iconos de aplicaciones y accesos directos, y lo que los navegadores buscan como favicon.ico en la raíz de una web. Un ICO guarda la misma imagen en varios tamaños, así que tanto la pestaña del navegador de 16 píxeles como el acceso directo de 256 píxeles reciben una versión nítida.',
+      'ImgAlchemy crea ese archivo a partir de tu JPG. Cada tamaño se encaja en un cuadrado, con franjas transparentes si la imagen no es cuadrada, y se guarda como PNG dentro del ICO, algo que leen todos los sistemas actuales. Por defecto obtienes 16, 32, 48 y 256 píxeles, y puedes elegir otros tamaños en Ajustes.',
+      'El JPG no tiene transparencia, así que el fondo de tu imagen se ve en el icono. Para un favicon limpio, parte de una imagen sencilla y cuadrada, con una forma marcada y pocos detalles: a 16 píxeles, los textos finos y los elementos pequeños desaparecen. Si tu logo existe en PNG con fondo transparente, el conversor de PNG a ICO dará un resultado más bonito.',
+      'Usos típicos: el favicon de una web pequeña o de un blog, el icono de un acceso directo o un icono de carpeta personalizado en Windows.',
+    ],
+    faq: [
+      {
+        q: '¿Puedo crear un favicon a partir de una foto JPG?',
+        a: 'Sí. Suéltala aquí y obtendrás un favicon.ico con varios tamaños. Recorta antes la foto en cuadrado para un mejor resultado.',
+      },
+      {
+        q: '¿Mi icono hecho desde un JPG tendrá fondo transparente?',
+        a: 'No. El JPG no tiene transparencia, así que el fondo de la imagen se queda en el icono. Parte de un PNG con fondo transparente si lo necesitas.',
+      },
+      {
+        q: '¿Qué tamaños de icono contiene el ICO?',
+        a: 'Por defecto 16, 32, 48 y 256 píxeles, para pestañas, accesos directos y pantallas de alta resolución. Puedes cambiar la lista en Ajustes.',
+      },
+      {
+        q: '¿Cómo añado el favicon.ico a mi web?',
+        a: 'Pon el archivo en la raíz del sitio para que se sirva en /favicon.ico, o enlázalo desde la cabecera de la página con una etiqueta link rel="icon".',
+      },
+    ],
+    updated: '2026-12-05',
   },
   'jpg-to-pdf': {
     title: 'Convertir JPG a PDF — Gratis y sin subir nada',
