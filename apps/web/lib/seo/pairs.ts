@@ -1,6 +1,6 @@
 import { type FormatId, formatFromSlug, getFormat, listFormats, route } from '@imgalchemy/formats';
 
-import { BROWSER_ONLY_INPUTS, LOCAL_DECODABLE, LOCAL_ENCODABLE } from '../engine/capabilities.ts';
+import { LOCAL_DECODABLE, LOCAL_ENCODABLE } from '../engine/capabilities.ts';
 import { CLOUD_ENABLED } from '../flags.ts';
 
 /**
@@ -46,8 +46,8 @@ export const PAIR_SLUGS = [
 
 export type PairSlug = (typeof PAIR_SLUGS)[number];
 
-/** Where a pair is converted: on the device, on our server, or on the device in Safari only. */
-export type PairWhere = 'device' | 'cloud' | 'safari';
+/** Where a pair is converted: on the device or on our server. */
+export type PairWhere = 'device' | 'cloud';
 
 export interface Pair {
   slug: PairSlug;
@@ -66,7 +66,6 @@ const labelOf = (slugPart: string, id: FormatId) =>
 export function whereFor(from: FormatId, to: FormatId): PairWhere {
   const engine = route(from, to);
   if (engine === null || engine === 'server' || !LOCAL_ENCODABLE.has(to)) return 'cloud';
-  if (BROWSER_ONLY_INPUTS.has(from)) return 'safari';
   return LOCAL_DECODABLE.has(from) ? 'device' : 'cloud';
 }
 
@@ -93,7 +92,7 @@ export function findPair(slug: string): Pair | null {
 
 /**
  * A pair is live when this build can convert it: always with the cloud on; without it (v1),
- * only pairs the browser converts. HEIC stays live: Safari converts it on the device.
+ * only pairs the browser converts. HEIC is live: every browser converts it on the device.
  */
 export const isLive = (pair: Pair, cloud = CLOUD_ENABLED) => cloud || pair.where !== 'cloud';
 
