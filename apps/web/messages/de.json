@@ -34,7 +34,8 @@
     "terms": "Nutzungsbedingungen",
     "legal": "Impressum",
     "legalNav": "Rechtliches",
-    "cookies": "Cookie-Einstellungen"
+    "cookies": "Cookie-Einstellungen",
+    "contact": "Kontakt"
   },
   "home": {
     "hero": {
@@ -240,6 +241,33 @@
       "description": "Herausgeber, Hosting und Kontakt von ImgAlchemy, wie es das französische Recht verlangt.",
       "intro": "Das französische Recht schreibt diese Angaben vor. Sie sind auf Französisch verfasst, in der Sprache des Gesetzes, dem sie folgen."
     }
+  },
+  "contact": {
+    "title": "Kontakt",
+    "description": "Melden Sie einen Fehler, schlagen Sie ein Format vor oder schreiben Sie ImgAlchemy. Ein kostenloses Open-Source-Projekt: Jede Nachricht wird gelesen.",
+    "heading": "ImgAlchemy kontaktieren",
+    "intro": "ImgAlchemy ist ein kostenloses Open-Source-Projekt eines einzelnen Entwicklers, ohne Firma und ohne Support-Team dahinter. Jede Nachricht wird gelesen, und am schnellsten wird ein Fehler über ein GitHub-Issue behoben.",
+    "githubNote": "Für Issues brauchen Sie ein kostenloses GitHub-Konto. E-Mail geht auch ohne.",
+    "bug": {
+      "title": "Fehler melden",
+      "text": "Eine Datei, die sich nicht umwandeln lässt, ein falsches Ergebnis, eine Seite, die nicht funktioniert: Nennen Sie Ihren Browser und die verwendeten Formate.",
+      "action": "Fehlerbericht öffnen"
+    },
+    "feature": {
+      "title": "Format oder Funktion vorschlagen",
+      "text": "Fehlt ein Format, eine Option oder eine Sprache? Schreiben Sie uns, wofür Sie es nutzen würden.",
+      "action": "Idee vorschlagen"
+    },
+    "email": {
+      "title": "Schreiben Sie uns",
+      "text": "Fragen, Datenschutzanfragen, Presse oder alles andere:"
+    },
+    "security": {
+      "title": "Sicherheitslücke melden",
+      "text": "Bitte öffnen Sie kein öffentliches Issue: Melden Sie sie vertraulich auf GitHub, wie in unserer Sicherheitsrichtlinie beschrieben.",
+      "action": "Vertraulich melden"
+    },
+    "privacy": "ImgAlchemy wandelt Ihre Dateien in Ihrem Browser um, wir sehen sie also nie. Senden Sie uns keine privaten Bilder: Wenn eine Datei nötig ist, um einen Fehler nachzustellen, teilen Sie eine ohne persönliche Inhalte."
   },
   "consent": {
     "message": "ImgAlchemy verwendet Cookies von Google Analytics, nur wenn du zustimmst, um zu sehen, welche Seiten und Formate nützlich sind. Deine Bilder und Dateinamen werden nie übertragen.",

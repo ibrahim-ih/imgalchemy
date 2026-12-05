@@ -16,6 +16,8 @@ const pages = [
   '/privacy',
   '/ar/terms',
   '/fr/legal',
+  '/contact',
+  '/ar/contact',
 ];
 
 for (const path of pages) {

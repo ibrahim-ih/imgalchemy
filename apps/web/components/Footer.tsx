@@ -37,6 +37,9 @@ export async function Footer() {
             )}
           </ul>
         </nav>
+        <Link href="/contact" className={linkClass}>
+          {t('footer.contact')}
+        </Link>
         <a href={GITHUB_URL} className={linkClass}>
           {t('footer.github')}
         </a>

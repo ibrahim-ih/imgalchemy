@@ -16,6 +16,8 @@ export interface SitemapPage {
 
 /** Date of the app pages (home, formats list): the latest content update. */
 const SITE_UPDATED = '2026-11-30';
+/** Date of the contact page. */
+const CONTACT_UPDATED = '2026-12-05';
 
 /** Every indexable page and the languages it exists in (SEO pages only where written). */
 export async function sitemapPages(): Promise<SitemapPage[]> {
@@ -39,6 +41,7 @@ export async function sitemapPages(): Promise<SitemapPage[]> {
       locales: [...LOCALE_CODES],
       lastModified: LEGAL.updated,
     })),
+    { path: '/contact', locales: [...LOCALE_CODES], lastModified: CONTACT_UPDATED },
   ];
   return pages.filter((p) => p.locales.length > 0);
 }

@@ -34,7 +34,8 @@
     "terms": "Terms",
     "legal": "Legal notice",
     "legalNav": "Legal",
-    "cookies": "Cookie settings"
+    "cookies": "Cookie settings",
+    "contact": "Contact"
   },
   "home": {
     "hero": {
@@ -240,6 +241,33 @@
       "description": "Publisher, host and contact details of ImgAlchemy, as required by French law.",
       "intro": "French law requires this notice. It is written in French, the language of the law it follows."
     }
+  },
+  "contact": {
+    "title": "Contact",
+    "description": "Report a bug, suggest a format or write to ImgAlchemy. A free, open-source project: every message is read.",
+    "heading": "Contact ImgAlchemy",
+    "intro": "ImgAlchemy is a free, open-source project run by one developer, with no company or support team behind it. Every message is read, and the quickest way to get a bug fixed is a GitHub issue.",
+    "githubNote": "Issues need a free GitHub account. Email works without one.",
+    "bug": {
+      "title": "Report a bug",
+      "text": "A file that won’t convert, a wrong result, a page that breaks: say which browser and which formats you used.",
+      "action": "Open a bug report"
+    },
+    "feature": {
+      "title": "Suggest a format or a feature",
+      "text": "Missing a format, an option or a language? Tell us what you would use it for.",
+      "action": "Suggest an idea"
+    },
+    "email": {
+      "title": "Write to us",
+      "text": "Questions, privacy requests, press or anything else:"
+    },
+    "security": {
+      "title": "Report a security issue",
+      "text": "Please don’t open a public issue: report it privately on GitHub, as our security policy explains.",
+      "action": "Report it privately"
+    },
+    "privacy": "ImgAlchemy converts your files in your browser, so we never see them. Don’t send us private images: if a file is needed to reproduce a bug, share one without personal content."
   },
   "consent": {
     "message": "ImgAlchemy uses Google Analytics cookies, only if you accept, to see which pages and formats help. Your images and file names are never sent.",
