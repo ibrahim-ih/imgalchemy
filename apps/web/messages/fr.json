@@ -34,7 +34,8 @@
     "terms": "Conditions d’utilisation",
     "legal": "Mentions légales",
     "legalNav": "Informations légales",
-    "cookies": "Gestion des cookies"
+    "cookies": "Gestion des cookies",
+    "contact": "Contact"
   },
   "home": {
     "hero": {
@@ -240,6 +241,33 @@
       "description": "Éditeur, hébergeur et contact d’ImgAlchemy, conformément à la loi française.",
       "intro": "Ces mentions sont exigées par la loi française."
     }
+  },
+  "contact": {
+    "title": "Contact",
+    "description": "Signalez un bug, proposez un format ou écrivez à ImgAlchemy. Un projet gratuit et open source : chaque message est lu.",
+    "heading": "Contacter ImgAlchemy",
+    "intro": "ImgAlchemy est un projet gratuit et open source mené par un seul développeur, sans entreprise ni service client derrière. Chaque message est lu, et le moyen le plus rapide de faire corriger un bug est un ticket GitHub.",
+    "githubNote": "Les tickets demandent un compte GitHub gratuit. L’e-mail fonctionne sans.",
+    "bug": {
+      "title": "Signaler un bug",
+      "text": "Un fichier qui ne se convertit pas, un résultat faux, une page qui casse : indiquez votre navigateur et les formats utilisés.",
+      "action": "Ouvrir un rapport de bug"
+    },
+    "feature": {
+      "title": "Proposer un format ou une fonctionnalité",
+      "text": "Il manque un format, une option ou une langue ? Dites-nous à quoi cela vous servirait.",
+      "action": "Proposer une idée"
+    },
+    "email": {
+      "title": "Nous écrire",
+      "text": "Questions, demandes liées à vos données, presse ou autre :"
+    },
+    "security": {
+      "title": "Signaler une faille de sécurité",
+      "text": "N’ouvrez pas de ticket public : signalez-la en privé sur GitHub, comme l’explique notre politique de sécurité.",
+      "action": "Signaler en privé"
+    },
+    "privacy": "ImgAlchemy convertit vos fichiers dans votre navigateur : nous ne les voyons jamais. N’envoyez pas d’images privées ; si un fichier est nécessaire pour reproduire un bug, partagez-en un sans contenu personnel."
   },
   "consent": {
     "message": "ImgAlchemy utilise les cookies de Google Analytics, seulement si vous acceptez, pour savoir quelles pages et quels formats sont utiles. Vos images et noms de fichiers ne sont jamais envoyés.",
