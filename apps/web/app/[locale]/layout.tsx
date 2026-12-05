@@ -9,6 +9,7 @@ import { JsonLd } from '@/components/JsonLd.tsx';
 import { LanguageSuggestion } from '@/components/LanguageSuggestion.tsx';
 import { Telemetry } from '@/components/Telemetry.tsx';
 import { DEFAULT_LOCALE, LOCALE_CODES, getLocaleConfig, isLocale } from '@/i18n/config.ts';
+import { CF_BEACON, CF_BEACON_SRC } from '@/lib/analytics.ts';
 import { isIndexable, publicEnv } from '@/lib/env.ts';
 import { inter, jetbrainsMono, notoSansArabic } from '@/lib/fonts.ts';
 import { organization } from '@/lib/seo/jsonld.ts';
@@ -60,6 +61,14 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <JsonLd data={organization(tEn('metadata.description'))} />
+        {CF_BEACON && (
+          // Cloudflare Web Analytics: cookieless visit counts, no consent needed.
+          <script
+            defer
+            src={CF_BEACON_SRC}
+            data-cf-beacon={JSON.stringify({ token: CF_BEACON, spa: true })}
+          />
+        )}
       </head>
       <body className="flex min-h-dvh flex-col bg-white font-sans text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
         <NextIntlClientProvider>
@@ -83,7 +92,15 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
             {children}
           </main>
           <Footer />
-          <Telemetry />
+          <Telemetry
+            consentText={{
+              message: t('consent.message'),
+              accept: t('consent.accept'),
+              refuse: t('consent.refuse'),
+              more: t('consent.more'),
+              label: t('consent.label'),
+            }}
+          />
         </NextIntlClientProvider>
       </body>
     </html>

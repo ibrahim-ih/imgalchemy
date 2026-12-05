@@ -4,7 +4,7 @@ const en: LegalContent = {
   privacy: {
     title: 'Privacy policy',
     description:
-      'How ImgAlchemy handles your images and data: conversion on your device, the secure server, deletion within an hour, one functional cookie, no tracking.',
+      'How ImgAlchemy handles your images and data: conversion on your device, the secure server, deletion within an hour, analytics cookies only if you accept.',
     intro:
       'ImgAlchemy has no accounts, asks for no email address and sells nothing. This page explains exactly what happens to your images and the little data our service needs to run. ImgAlchemy is a personal, non-commercial open-source project; its code is public at {repo}.',
     sections: [
@@ -34,14 +34,14 @@ const en: LegalContent = {
       {
         heading: 'Cookies and storage in your browser',
         body: [
-          'ImgAlchemy uses one cookie, NEXT_LOCALE, and only if you choose a language with the language button. It remembers that choice for one year. It is strictly functional, which is why there is no cookie banner. There are no advertising or tracking cookies.',
+          'ImgAlchemy sets one functional cookie, NEXT_LOCALE, only if you choose a language with the language button; it remembers that choice for one year. Google Analytics cookies (_ga and _ga_…) are set only if you accept them in the banner shown on your first visit, and last 13 months at most. Refusing is as easy as accepting and changes nothing in the converter. Your answer is kept in your browser for six months, and you can change it at any time with “Cookie settings” at the bottom of every page. There are no advertising cookies.',
           'Your browser also keeps, on your device only, your conversion settings, the last format you chose, your light or dark theme, and, for the current session, your agreement to use the secure server. You can clear them at any time from your browser settings.',
         ],
       },
       {
         heading: 'Audience measurement and error reports',
         body: [
-          'We may count page visits and the use of features (for example “a conversion from PNG to WebP was done”) with an analytics service that uses no cookies, does not store IP addresses and gives us only aggregated numbers. File names and anything that could identify you are never sent.',
+          'We count visits with Cloudflare Web Analytics, which uses no cookies, keeps no IP address and gives us only aggregated numbers. If you accept, Google Analytics also measures how the site is used: pages visited, where visitors come from, and a few events: files added and conversions (with the formats, the duration and the size saved), errors (with their code), downloads and language changes. Google signals and ad personalization are off, the data is kept for 14 months, and Google may process it in the United States under the EU–US Data Privacy Framework. Your images, their names and anything that could identify you are never sent.',
           'When the site or the server hits an error, a technical report (the error, the page, the browser version) may be sent to our error monitoring service so we can fix it. These reports contain no files, no file names and no IP address.',
         ],
       },
@@ -55,7 +55,7 @@ const en: LegalContent = {
       {
         heading: 'Legal basis and your rights',
         body: [
-          'Under the GDPR, the conversion on our server is based on your request (you start it and agree to it), and abuse protection, statistics and error reports on our legitimate interest in running a reliable service.',
+          'Under the GDPR, the conversion on our server is based on your request (you start it and agree to it), Google Analytics on your consent, which you can withdraw at any time, and abuse protection, visit counts and error reports on our legitimate interest in running a reliable service.',
           'Since we keep no account and no personal profile, we usually hold nothing that identifies you. You still have the right to access, correct or erase your data, and to object to its processing: write to {email}. You can also lodge a complaint with your data protection authority (in France, the CNIL).',
         ],
       },
@@ -133,11 +133,11 @@ const en: LegalContent = {
         'ImgAlchemy has no server that receives your files. Like any website, the pages are delivered by our host and its network, which process technical data such as your IP address only to serve the pages and protect them against attacks.',
       ],
       2: [
-        'ImgAlchemy uses one cookie, NEXT_LOCALE, and only if you choose a language with the language button. It remembers that choice for one year. It is strictly functional, which is why there is no cookie banner. There are no advertising or tracking cookies.',
+        'ImgAlchemy sets one functional cookie, NEXT_LOCALE, only if you choose a language with the language button; it remembers that choice for one year. Google Analytics cookies (_ga and _ga_…) are set only if you accept them in the banner shown on your first visit, and last 13 months at most. Refusing is as easy as accepting and changes nothing in the converter. Your answer is kept in your browser for six months, and you can change it at any time with “Cookie settings” at the bottom of every page. There are no advertising cookies.',
         'Your browser also keeps, on your device only, your conversion settings, the last format you chose and your light or dark theme. You can clear them at any time from your browser settings.',
       ],
       5: [
-        'Under the GDPR, statistics and error reports are based on our legitimate interest in running a reliable service. Your images are never processed by us.',
+        'Under the GDPR, Google Analytics is based on your consent, which you can withdraw at any time with “Cookie settings”; visit counts and error reports are based on our legitimate interest in running a reliable service. Your images are never processed by us.',
         'Since we keep no account and no personal profile, we hold nothing that identifies you. You still have the right to access, correct or erase your data, and to object to its processing: write to {email}. You can also lodge a complaint with your data protection authority (in France, the CNIL).',
       ],
     },

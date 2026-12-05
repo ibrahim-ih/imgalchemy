@@ -27,7 +27,8 @@ test('the footer links to them, and the privacy policy covers what spec §11 ask
     .click();
   await expect(page).toHaveURL(/\/fr\/privacy$/);
   await expect(page).toHaveTitle('Politique de confidentialité | ImgAlchemy');
-  await expect(page.getByText(/un seul cookie, NEXT_LOCALE/)).toBeVisible();
+  await expect(page.getByText(/un cookie fonctionnel, NEXT_LOCALE/)).toBeVisible();
+  await expect(page.getByText(/ne sont déposés que si vous les acceptez/)).toBeVisible();
   await expect(page.getByRole('cell', { name: 'Cloudflare, Inc.' }).first()).toBeVisible();
   if (CLOUD) {
     await expect(page.getByText(/supprimé au plus tard au bout de 60 minutes/)).toBeVisible();

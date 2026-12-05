@@ -55,13 +55,13 @@ Use logical utilities (`ms-*`, `pe-*`, `start-*`, `text-start`…). ESLint rejec
 ## Security headers (spec §11)
 
 - `lib/security.ts` builds the headers that `next.config.ts` sends with every response: CSP, HSTS (staging and production only), `nosniff`, `Referrer-Policy`, `Permissions-Policy`, framing denied.
-- The CSP only allows scripts from our origin. `'unsafe-inline'` stays in `script-src` because the pages are static and Next.js writes its RSC payload in inline scripts (nonces would force dynamic rendering). `'wasm-unsafe-eval'` is for the codecs. `connect-src` lists the API origin from `NEXT_PUBLIC_API_URL`.
+- The CSP only allows scripts from our origin (plus Google Tag Manager and Cloudflare Insights when analytics are configured). `'unsafe-inline'` stays in `script-src` because the pages are static and Next.js writes its RSC payload in inline scripts (nonces would force dynamic rendering). `'wasm-unsafe-eval'` is for the codecs. `connect-src` lists the API origin from `NEXT_PUBLIC_API_URL`.
 - No `eval` in production code: Zod runs `jitless` (`lib/env.ts`). `e2e/security.spec.ts` fails on any CSP violation while converting on the device and on the server.
 
 ## Analytics and error reports (spec §15, §19.4)
 
-- `lib/analytics.ts`: cookieless measurement with Umami or Plausible, configured by `NEXT_PUBLIC_ANALYTICS_PROVIDER`, `_HOST` and `_SITE` (see `.env.example`), off when empty. Events go to the provider's HTTP API with `fetch` (no third-party script). The provider origin is added to the CSP `connect-src`.
-- `lib/queueEvents.ts` turns queue changes into the spec §15 events (`file_added`, `convert_started`, `convert_done`, `convert_error`, `cloud_notice`); `zip_download`, `language_changed` and `pair_page_view` are sent where they happen. Properties are formats, counts, timings and codes, never file names.
+- `lib/analytics.ts`: Google Analytics 4 when `NEXT_PUBLIC_GA_ID` is set. `gtag.js` is loaded only after the visitor accepts in `components/ConsentBanner.tsx` (answer in `localStorage`, `lib/consent.ts`, asked again after six months or from "Cookie settings" in the footer); refusing removes the `_ga` cookies. Google signals and ad personalization are off; page addresses lose their fragment and keep only `utm_*` parameters. Cloudflare Web Analytics (cookieless) runs when `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` is set. Their origins are added to the CSP only when configured.
+- `lib/queueEvents.ts` turns queue changes into the spec §15 events (`file_added`, `convert_started`, `convert_done`, `convert_error`, `cloud_notice`); `image_download`, `zip_download`, `language_changed` and `pair_page_view` are sent where they happen. Properties are formats, counts, timings and codes, never file names.
 - `lib/monitoring.ts`: Sentry for browser errors when `NEXT_PUBLIC_SENTRY_DSN` is set. Only a small listener ships with the page; `@sentry/browser` is imported on the first error. No breadcrumbs, no PII, file names scrubbed.
 - `components/Telemetry.tsx` wires both in the layout.
 
