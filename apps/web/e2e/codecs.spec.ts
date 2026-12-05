@@ -2,8 +2,6 @@ import { readFile } from 'node:fs/promises';
 
 import { type Page, expect, test } from '@playwright/test';
 
-import { CLOUD } from './flags.ts';
-
 const fixture = async (name: string, mimeType: string) => ({
   name,
   mimeType,
@@ -74,19 +72,12 @@ test('writes static GIFs and keeps the first frame of an animated GIF', async ({
   await expect(page.getByLabel('Dithering')).toHaveCount(0);
 });
 
-test('HEIC asks for the secure server when the browser has no HEIC decoder', async ({
-  page,
-  browserName,
-}) => {
-  test.skip(browserName === 'webkit', 'Safari decodes HEIC itself');
+test('converts HEIC on the device in every browser', async ({ page }) => {
   await page.getByTestId('file-input').setInputFiles(await fixture('sunset.heic', 'image/heic'));
-  await expect(
-    page.getByText(
-      CLOUD
-        ? 'Needs our secure server: waiting for your OK'
-        : 'HEIC converts on your device in Safari. Other browsers are coming soon.',
-    ),
-  ).toBeVisible();
-  // The card falls back to the format chip when the thumbnail can't be shown.
-  await expect(page.getByRole('img', { name: 'sunset.heic' })).toHaveCount(0);
+  // Default target for a HEIC input: JPG.
+  await expect(page.getByText('Converted to JPEG')).toBeVisible();
+  const head = await outputHead(page);
+  expect(head.charCodeAt(0)).toBe(0xff);
+  expect(head.charCodeAt(1)).toBe(0xd8);
+  await expect(page.getByRole('link', { name: 'Download sunset.jpg' })).toBeVisible();
 });

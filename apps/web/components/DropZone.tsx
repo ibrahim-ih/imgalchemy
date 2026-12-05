@@ -30,7 +30,7 @@ const subscribeNever = () => () => {};
  * say files stay on the device (spec §21). With the cloud off (v1), nothing is ever uploaded, so
  * every page promises it.
  */
-export function DropZone({ where: asked = 'device' }: { where?: 'device' | 'cloud' | 'safari' }) {
+export function DropZone({ where: asked = 'device' }: { where?: 'device' | 'cloud' }) {
   const where = CLOUD_ENABLED ? asked : 'device';
   const t = useTranslations();
   const addFiles = useQueue((s) => s.addFiles);
@@ -134,11 +134,7 @@ export function DropZone({ where: asked = 'device' }: { where?: 'device' | 'clou
         ) : (
           <Lock className="size-4" aria-hidden="true" />
         )}
-        {where === 'cloud'
-          ? t('seo.whereCloud')
-          : where === 'safari'
-            ? t('seo.whereSafari')
-            : t('dropzone.privacy')}
+        {where === 'cloud' ? t('seo.whereCloud') : t('dropzone.privacy')}
       </p>
       <p className="max-w-xl text-xs text-zinc-600 dark:text-zinc-400">
         {t('dropzone.accepted', { formats: ACCEPTED_LABELS })}

@@ -20,6 +20,9 @@ const WASM_DECODERS = {
   avif: async (buf: ArrayBuffer) => (await import('@jsquash/avif/decode')).default(buf),
   // Decoder only (~307 KB gz, single-threaded), fetched the first time a .jxl is converted.
   jxl: async (buf: ArrayBuffer) => (await import('@jsquash/jxl/decode')).default(buf),
+  // libheif + libde265 (~1.4 MB wasm), fetched the first time a HEIC file is converted outside
+  // Safari, which decodes HEIC itself.
+  heic: async (buf: ArrayBuffer) => (await import('./heic.ts')).decodeHeic(buf, MAX_PIXELS),
 } satisfies Partial<Record<FormatId, (buf: ArrayBuffer) => Promise<ImageData | null>>>;
 
 /** Above this, decoding could exhaust the device's memory (section 10: 100 MP warning). */
@@ -78,7 +81,10 @@ export async function decode(input: ArrayBuffer, from: FormatId, mime: string): 
     )[from];
     if (!wasm)
       throw new EngineError('CORRUPT_FILE', `The browser could not decode this ${from} file.`);
-    const pixels = await wasm(input).catch(() => null);
+    const pixels = await wasm(input).catch((wasmError: unknown) => {
+      if (wasmError instanceof EngineError && wasmError.code === 'TOO_MANY_PIXELS') throw wasmError;
+      return null;
+    });
     if (!pixels) throw new EngineError('CORRUPT_FILE', `Could not decode this ${from} file.`);
     return { pixels };
   }
