@@ -35,6 +35,13 @@ export const PAIR_SLUGS = [
   'pdf-to-jpg',
   'jxl-to-jpg',
   'jpg-to-jxl',
+  'svg-to-jpg',
+  'gif-to-png',
+  'ico-to-png',
+  'webp-to-avif',
+  'tiff-to-png',
+  'bmp-to-png',
+  'jpg-to-ico',
 ] as const;
 
 export type PairSlug = (typeof PAIR_SLUGS)[number];

@@ -37,7 +37,7 @@ const heicToJpg = () => {
 
 describe('pairs', () => {
   it('parses the priority pairs, slug aliases included', () => {
-    expect(PAIRS).toHaveLength(27);
+    expect(PAIRS).toHaveLength(34);
     expect(findPair('nef-to-jpg')).toMatchObject({
       from: 'raw',
       to: 'jpg',
@@ -198,6 +198,19 @@ describe('v1 page set', () => {
     const slugs = LIVE_PAIRS.map((p) => p.slug);
     expect(slugs).toContain('heic-to-jpg');
     expect(slugs).toContain('jxl-to-jpg');
+    // Added for search demand: all of them convert on the device, so they are indexable in v1.
+    for (const slug of [
+      'svg-to-jpg',
+      'gif-to-png',
+      'ico-to-png',
+      'webp-to-avif',
+      'tiff-to-png',
+      'bmp-to-png',
+      'jpg-to-ico',
+    ]) {
+      expect(slugs).toContain(slug);
+      expect(findPair(slug)?.where).toBe('device');
+    }
     for (const slug of ['raw-to-jpg', 'nef-to-jpg', 'psd-to-png', 'pdf-to-jpg', 'jpg-to-jxl']) {
       expect(slugs).not.toContain(slug);
     }
