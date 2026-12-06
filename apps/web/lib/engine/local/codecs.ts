@@ -23,7 +23,7 @@ const WASM_DECODERS = {
 } satisfies Partial<Record<FormatId, (buf: ArrayBuffer) => Promise<ImageData | null>>>;
 
 /** Above this, decoding could exhaust the device's memory (section 10: 100 MP warning). */
-const MAX_PIXELS = 268_435_456; // 16384²: canvas limit in most browsers
+export const MAX_PIXELS = 268_435_456; // 16384²: canvas limit in most browsers
 
 function canvasFor(width: number, height: number) {
   const canvas = new OffscreenCanvas(width, height);

@@ -42,6 +42,10 @@ export async function sitemapPages(): Promise<SitemapPage[]> {
       lastModified: LEGAL.updated,
     })),
     { path: '/contact', locales: [...LOCALE_CODES], lastModified: CONTACT_UPDATED },
+    ...(['compress', 'resize'] as const).map((tool) => ({
+      path: `/${tool}`,
+      ...where((c) => c.tools[tool]),
+    })),
   ];
   return pages.filter((p) => p.locales.length > 0);
 }

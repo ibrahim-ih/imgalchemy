@@ -12,7 +12,9 @@
       "label": "Hauptmenü",
       "tools": "Werkzeuge",
       "converter": "Bildkonverter",
-      "formats": "Formate"
+      "formats": "Formate",
+      "compress": "Bilder komprimieren",
+      "resize": "Bildgröße ändern"
     }
   },
   "language": {
@@ -142,7 +144,8 @@
       "timeout": "Die Umwandlung hat zu lange gedauert. Versuche es mit einer kleineren Datei.",
       "soon": "Die Umwandlung von {from} in {to} kommt bald.",
       "heicSoon": "HEIC wird in Safari auf deinem Gerät umgewandelt. Andere Browser folgen bald."
-    }
+    },
+    "targetMissed": "Auch bei der niedrigsten Qualität noch über der Zielgröße: Wähl eine größere Zielgröße oder verkleinere das Bild."
   },
   "settings": {
     "title": "{format}-Einstellungen",
@@ -221,7 +224,8 @@
     "whereSafariLocal": "In Safari auf deinem Gerät; andere Browser folgen bald",
     "soonTitle": "Demnächst verfügbar",
     "soonText": "Für {from} in {to} braucht es unseren sicheren Server, der noch nicht geöffnet ist. Bis dahin funktionieren diese Umwandlungen direkt in deinem Browser:",
-    "hubSoonText": "Für die Umwandlung in {to} braucht es unseren sicheren Server, der noch nicht geöffnet ist. Bis dahin entstehen diese Formate direkt in deinem Browser:"
+    "hubSoonText": "Für die Umwandlung in {to} braucht es unseren sicheren Server, der noch nicht geöffnet ist. Bis dahin entstehen diese Formate direkt in deinem Browser:",
+    "howItWorks": "So funktioniert es"
   },
   "legal": {
     "pending": "noch offen",
@@ -275,5 +279,35 @@
     "refuse": "Ablehnen",
     "more": "Datenschutzerklärung",
     "label": "Cookie-Einwilligung"
+  },
+  "tools": {
+    "resize": {
+      "title": "Größe ändern",
+      "presets": "Vorlagen",
+      "preset": {
+        "instagramPost": "Instagram-Post",
+        "instagramStory": "Instagram-Story",
+        "fullHd": "Full HD",
+        "uhd": "4K",
+        "product": "Produktfoto"
+      },
+      "width": "Breite (px)",
+      "height": "Höhe (px)",
+      "auto": "Auto",
+      "fit": "Anpassung",
+      "fits": {
+        "inside": "Einpassen",
+        "cover": "Zuschneiden und füllen",
+        "fill": "Strecken"
+      },
+      "noEnlarge": "Kleinere Bilder nicht vergrößern",
+      "hint": "Lass Breite oder Höhe leer, um die Proportionen zu behalten. Das Ausgabeformat wählst du weiter unten."
+    },
+    "compress": {
+      "title": "Zielgröße pro Bild",
+      "custom": "Andere (KB)",
+      "hint": "Jedes Bild bekommt die beste Qualität, die in diese Größe passt. Funktioniert mit JPG, WebP und AVIF.",
+      "notLossy": "Dieses Format hat keine Qualität zum Senken: Wähl unten JPG, WebP oder AVIF, um eine Größe anzupeilen."
+    }
   }
 }

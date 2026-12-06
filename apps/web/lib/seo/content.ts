@@ -51,10 +51,29 @@ export interface HubContent {
   updated: string;
 }
 
+/** A tool page (`/compress`, `/resize`): same rules as a pair page, plus its own heading. */
+export interface ToolContent {
+  /** ≤ 60 characters with the suffix. */
+  title: string;
+  /** ≤ 155 characters. */
+  description: string;
+  h1: string;
+  /** 1–2 sentences. */
+  answer: string;
+  /** 150–300 words, unique. */
+  explainer: string[];
+  /** 4–6 questions. */
+  faq: Array<{ q: string; a: string }>;
+  updated: string;
+}
+
+export type ToolId = 'compress' | 'resize';
+
 export interface SeoContent {
   pairs: Partial<Record<PairSlug, PairContent>>;
   formats: Partial<Record<FormatId, FormatContent>>;
   hubs: Partial<Record<FormatId, HubContent>>;
+  tools: Record<ToolId, ToolContent>;
   /**
    * v1 (cloud off, lib/flags.ts): the sentences that would promise our server, rewritten for a
    * device-only service. Paragraphs and questions are replaced by index.
