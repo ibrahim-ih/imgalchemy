@@ -128,14 +128,20 @@ test('every pair page answers, with valid structured data', async ({ request }) 
 test('every language has its pages, and unknown pairs are 404', async ({ request }) => {
   for (const url of [
     '/foo-to-bar',
-    '/jpg-to-pdf',
+    '/pdf-to-png',
     '/de/foo-to-bar',
     '/convert/heic',
     '/formats/nope',
   ]) {
     expect((await request.get(url)).status(), url).toBe(404);
   }
-  for (const url of ['/convert/webp', '/convert/jxl', '/formats/heic', '/formats/raw']) {
+  for (const url of [
+    '/convert/webp',
+    '/convert/jxl',
+    '/formats/heic',
+    '/formats/raw',
+    '/jpg-to-pdf',
+  ]) {
     expect((await request.get(url)).status(), url).toBe(200);
   }
   for (const locale of ['fr', 'es', 'de', 'pt', 'ar']) {
@@ -191,11 +197,9 @@ test('a pair page presets the converter and keeps its privacy promise honest', a
     await expect(page.getByRole('heading', { name: 'Coming soon' })).toBeVisible();
     await expect(page.getByTestId('file-input')).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'TIFF to JPG' })).toBeVisible();
-    // HEIC stays live: Safari converts it on the device.
+    // HEIC stays live: every browser converts it on the device.
     await page.goto('/heic-to-jpg');
-    await expect(
-      page.getByText('On your device in Safari; other browsers coming soon'),
-    ).toBeVisible();
+    await expect(page.getByText('Your files never leave your device').first()).toBeVisible();
     await expect(page.getByText(/secure server/)).toHaveCount(0);
   }
 });

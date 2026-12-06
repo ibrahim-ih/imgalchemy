@@ -12,7 +12,7 @@ const pt: LegalContent = {
         heading: 'Suas imagens',
         body: [
           'A maioria das conversões acontece inteiramente no seu navegador: o arquivo é lido e convertido no seu dispositivo e nunca é enviado para nós. Para cada arquivo, o conversor mostra se ele fica no seu dispositivo ou se precisa do nosso servidor seguro.',
-          'Alguns formatos não podem ser convertidos em um navegador (RAW de câmera, PSD, PDF, HEIC fora do Safari, saída em JPEG XL…). Nesses casos, pedimos sua autorização antes de enviar qualquer coisa. Se você aceitar, o arquivo vai por uma conexão criptografada até nosso servidor, é convertido na hora e:',
+          'Alguns formatos não podem ser convertidos em um navegador (RAW de câmera, PSD, PDF, saída em JPEG XL…). Nesses casos, pedimos sua autorização antes de enviar qualquer coisa. Se você aceitar, o arquivo vai por uma conexão criptografada até nosso servidor, é convertido na hora e:',
           {
             list: [
               'o arquivo original é excluído assim que a conversão termina;',
@@ -127,7 +127,7 @@ const pt: LegalContent = {
       0: [
         'Todas as conversões acontecem inteiramente no seu navegador: o arquivo é lido e convertido no seu dispositivo e nunca é enviado para nós. Não há upload, então não há nada para guardarmos, olharmos ou excluirmos.',
         'A localização, os dados da câmera e os demais metadados são removidos do arquivo convertido.',
-        'Alguns formatos precisam de mais do que um navegador consegue fazer (RAW de câmera, PSD, PDF, HEIC fora do Safari, saída em JPEG XL). Eles aparecem como disponíveis em breve e, enquanto isso, nada é enviado para lugar nenhum.',
+        'Alguns formatos precisam de mais do que um navegador consegue fazer (RAW de câmera, PSD, PDF, saída em JPEG XL). Eles aparecem como disponíveis em breve e, enquanto isso, nada é enviado para lugar nenhum.',
       ],
       1: [
         'O ImgAlchemy não tem nenhum servidor que receba seus arquivos. Como em qualquer site, as páginas são entregues pela nossa hospedagem e pela rede dela, que tratam dados técnicos como seu endereço IP apenas para exibir as páginas e protegê-las contra ataques.',

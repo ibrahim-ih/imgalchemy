@@ -12,7 +12,7 @@ const de: LegalContent = {
         heading: 'Deine Bilder',
         body: [
           'Die meisten Umwandlungen laufen vollständig in deinem Browser: Die Datei wird auf deinem Gerät gelesen und umgewandelt und nie an uns gesendet. Der Konverter zeigt bei jeder Datei an, ob sie auf deinem Gerät bleibt oder unseren sicheren Server braucht.',
-          'Manche Formate lassen sich im Browser nicht umwandeln (Kamera-RAW, PSD, PDF, HEIC außerhalb von Safari, JPEG-XL-Ausgabe …). Dafür fragen wir dich, bevor etwas gesendet wird. Stimmst du zu, gelangt die Datei über eine verschlüsselte Verbindung auf unseren Server, wird sofort umgewandelt, und:',
+          'Manche Formate lassen sich im Browser nicht umwandeln (Kamera-RAW, PSD, PDF, JPEG-XL-Ausgabe …). Dafür fragen wir dich, bevor etwas gesendet wird. Stimmst du zu, gelangt die Datei über eine verschlüsselte Verbindung auf unseren Server, wird sofort umgewandelt, und:',
           {
             list: [
               'die Originaldatei wird gelöscht, sobald die Umwandlung abgeschlossen ist;',
@@ -127,7 +127,7 @@ const de: LegalContent = {
       0: [
         'Jede Umwandlung läuft vollständig in deinem Browser: Die Datei wird auf deinem Gerät gelesen und umgewandelt und nie an uns gesendet. Es gibt keinen Upload, also auch nichts, was wir speichern, ansehen oder löschen müssten.',
         'Standort, Kameradaten und andere Metadaten werden aus der umgewandelten Datei entfernt.',
-        'Manche Formate brauchen mehr, als ein Browser kann (Kamera-RAW, PSD, PDF, HEIC außerhalb von Safari, JPEG-XL-Ausgabe). Sie sind als „demnächst“ angekündigt, und bis dahin wird nirgendwohin etwas gesendet.',
+        'Manche Formate brauchen mehr, als ein Browser kann (Kamera-RAW, PSD, PDF, JPEG-XL-Ausgabe). Sie sind als „demnächst“ angekündigt, und bis dahin wird nirgendwohin etwas gesendet.',
       ],
       1: [
         'ImgAlchemy hat keinen Server, der deine Dateien empfängt. Wie bei jeder Website werden die Seiten von unserem Hoster und seinem Netzwerk ausgeliefert, die technische Daten wie deine IP-Adresse nur verarbeiten, um die Seiten bereitzustellen und vor Angriffen zu schützen.',

@@ -6,18 +6,18 @@ export const pairs: SeoContent['pairs'] = {
   'heic-to-jpg': {
     title: 'HEIC in JPG umwandeln – kostenlos & privat',
     description:
-      'iPhone-Fotos kostenlos von HEIC in JPG umwandeln. In Safari passiert alles auf deinem Gerät, sonst löscht unser Server die Dateien nach 1 Stunde.',
+      'iPhone-HEIC-Fotos kostenlos im Browser in JPG umwandeln, unter Windows, Mac, Android oder iPhone. Ohne Anmeldung, ohne Upload.',
     answer:
-      'Um HEIC in JPG umzuwandeln, zieh deine iPhone-Fotos auf ImgAlchemy und lade die JPGs herunter – kostenlos und ohne Anmeldung. In Safari verlassen die Fotos nie dein Gerät, andere Browser nutzen unseren sicheren Server, der sie innerhalb einer Stunde löscht.',
+      'Um HEIC in JPG umzuwandeln, zieh deine iPhone-Fotos auf ImgAlchemy und lade die JPGs herunter. Das ist kostenlos, ohne Anmeldung und funktioniert in jedem Browser, ohne dass deine Fotos irgendwohin geschickt werden.',
     explainer: [
       'Seit iOS 11 (2017) speichern iPhone und iPad Fotos im HEIC-Format. Das Bild wird mit dem Videocodec HEVC (H.265) komprimiert und braucht dadurch meist nur halb so viel Platz wie ein JPEG ähnlicher Qualität. Der Haken ist die Kompatibilität: Windows braucht eine Erweiterung, um HEIC zu öffnen, viele Websites lehnen es beim Hochladen ab, und ältere Programme zeigen schlicht eine Fehlermeldung.',
       'JPG setzt auf das Gegenteil. Es stammt von 1992, komprimiert weniger effizient und lässt sich dafür überall öffnen: auf jedem Handy, Computer und Browser, an jedem Fotoautomaten und bei jedem Fotodienst.',
-      'HEIC in JPG umzuwandeln ist deshalb die sichere Wahl, wenn du Fotos verschickst, in ein Formular oder auf einen Marktplatz hochlädst oder in einem Archiv aufbewahrst, das lange halten soll. ImgAlchemy behält die Ausrichtung deiner Fotos bei, entfernt standardmäßig Standort- und Kameradaten und lässt dich die JPG-Qualität wählen (standardmäßig 82, ein guter Kompromiss aus Dateigröße und Details). Safari auf Mac und iPhone kann HEIC selbst lesen, dort läuft die Umwandlung also auf deinem Gerät. In anderen Browsern fragen wir dich, bevor Dateien an unseren Server gehen.',
+      'HEIC in JPG umzuwandeln ist deshalb die sichere Wahl, wenn du Fotos verschickst, in ein Formular oder auf einen Marktplatz hochlädst oder in einem Archiv aufbewahrst, das lange halten soll. ImgAlchemy behält die Ausrichtung deiner Fotos bei, entfernt standardmäßig Standort- und Kameradaten und lässt dich die JPG-Qualität wählen (standardmäßig 82, ein guter Kompromiss aus Dateigröße und Details). Safari liest HEIC selbst; in Chrome, Edge und Firefox lädt ImgAlchemy beim ersten Foto einen eigenen HEIC-Decoder, sodass die Umwandlung immer auf deinem Gerät läuft.',
     ],
     faq: [
       {
         q: 'Wie wandle ich HEIC unter Windows in JPG um?',
-        a: 'Öffne diese Seite in einem beliebigen Browser, zieh die HEIC-Dateien hinein und lade die JPGs herunter. Die HEIF-Erweiterung von Windows brauchst du dafür nicht, denn die Umwandlung übernimmt der Browser oder unser sicherer Server.',
+        a: 'Öffne diese Seite in Chrome, Edge oder Firefox, zieh die HEIC-Dateien hinein und lade die JPGs herunter. Die HEIF- oder HEVC-Erweiterungen von Windows brauchst du nicht: Das Dekodieren passiert im Browser selbst.',
       },
       {
         q: 'Verliert man beim Umwandeln von HEIC in JPG Qualität?',
@@ -25,7 +25,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Ist es sicher, HEIC-Fotos online umzuwandeln?',
-        a: 'In Safari bleiben die Fotos auf deinem Gerät. In anderen Browsern gehen sie nur mit deiner Zustimmung an unseren Server, werden sofort umgewandelt und innerhalb einer Stunde gelöscht. Standortdaten werden standardmäßig entfernt.',
+        a: 'Ja. Die Fotos werden in deinem Browser umgewandelt und verlassen nie dein Gerät: Es wird nichts hochgeladen, und Standortdaten werden standardmäßig aus den JPGs entfernt.',
       },
       {
         q: 'Kann ich viele HEIC-Fotos auf einmal umwandeln?',
@@ -41,9 +41,9 @@ export const pairs: SeoContent['pairs'] = {
   'heic-to-png': {
     title: 'HEIC in PNG umwandeln – kostenlos & privat',
     description:
-      'iPhone-Fotos von HEIC in verlustfreies PNG umwandeln, kostenlos und ohne Anmeldung. In Safari auf deinem Gerät, sonst nach spätestens 1 Stunde gelöscht.',
+      'iPhone-HEIC-Fotos in jedem Browser verlustfrei in PNG umwandeln, kostenlos und ohne Anmeldung. Alles passiert auf deinem Gerät.',
     answer:
-      'Um HEIC in PNG umzuwandeln, zieh die Fotos auf ImgAlchemy, lass PNG als Zielformat ausgewählt und lade die Dateien herunter. Das ist kostenlos: Safari wandelt auf deinem Gerät um, andere Browser nutzen unseren sicheren Server nur mit deiner Zustimmung.',
+      'Um HEIC in PNG umzuwandeln, zieh die Fotos auf ImgAlchemy, lass PNG ausgewählt und lade die Dateien herunter. Das ist kostenlos, und die Umwandlung läuft in jedem Browser auf deinem Gerät.',
     explainer: [
       'HEIC-Fotos stammen von iPhone und iPad. Durch die HEVC-Kompression sind sie klein, lassen sich außerhalb der Apple-Welt aber schlecht öffnen. PNG dagegen ist verlustfrei: Liegt dein Foto erst einmal als PNG vor, kannst du es beliebig oft bearbeiten und speichern, ohne dass neue Kompressionsartefakte entstehen.',
       'Damit ist PNG das bessere Ziel, wenn das Foto ein Ausgangspunkt ist und kein Endergebnis: ein Screenshot vom Handy, den du beschriften willst, ein Bild für die Retusche, ein Motiv für ein Layout oder ein Freisteller, der später Transparenz braucht. Der Preis ist die Dateigröße. Ein Foto als PNG ist oft um ein Vielfaches größer als dasselbe Foto als JPG, weil verlustfreie Kompression das feine Rauschen echter Fotos nicht weglassen darf.',
@@ -60,7 +60,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Kann ich HEIC in PNG umwandeln, ohne etwas hochzuladen?',
-        a: 'Ja, in Safari auf Mac, iPhone und iPad, denn Safari dekodiert HEIC selbst. Andere Browser können HEIC nicht lesen; dort gehen die Fotos nach deiner Zustimmung an unseren sicheren Server und werden innerhalb einer Stunde gelöscht.',
+        a: 'Ja. Safari dekodiert HEIC selbst, und andere Browser nutzen den eingebauten Decoder von ImgAlchemy: Die Fotos werden auf deinem Gerät umgewandelt, und nichts wird hochgeladen.',
       },
       {
         q: 'Bleibt im PNG die Transparenz erhalten?',
@@ -866,5 +866,292 @@ export const pairs: SeoContent['pairs'] = {
       },
     ],
     updated: UPDATED,
+  },
+  'svg-to-jpg': {
+    title: 'SVG in JPG umwandeln – kostenlos & privat',
+    description:
+      'SVG-Logos und -Zeichnungen im Browser in JPG-Bilder umwandeln, mit weißem oder eigenem Hintergrund. Kostenlos, ohne Anmeldung, ohne Upload.',
+    answer:
+      'Um SVG in JPG umzuwandeln, zieh die SVG-Dateien auf ImgAlchemy und lade die JPGs herunter. Transparente Bereiche bekommen einen weißen Hintergrund, und nichts verlässt deinen Browser.',
+    explainer: [
+      'SVG ist ein Vektorformat: Es beschreibt Formen, Linien und Text statt Pixel, deshalb bleibt ein Logo oder ein Diagramm in jeder Größe scharf. Trotzdem lehnen viele Stellen es ab. Online-Formulare, Marktplätze, Druckdienste, Office-Dokumente und Messenger akzeptieren oft nur normale Bilder, und JPG nehmen sie alle.',
+      'Beim Umwandeln von SVG in JPG wird die Zeichnung in der Größe, die in der Datei steht, in Pixel gerendert, oder mit 1024 Pixel Breite, wenn das SVG keine Größe angibt. JPG kennt keine Transparenz, also werden transparente Bereiche mit einer Hintergrundfarbe gefüllt: standardmäßig Weiß oder die Farbe, die du in den Einstellungen wählst. Wenn die Transparenz bleiben soll, wandle das SVG lieber in PNG um.',
+      'Die Datei wird so gezeichnet wie von einem Bild-Tag: Skripte im SVG laufen nie, und nichts wird aus dem Internet geladen. Text in einer Webschrift, die von außerhalb geladen wird, erscheint in einer Systemschrift; wenn du den Text vor dem Export in deinem Grafikprogramm in Pfade umwandelst, gibt es keine Überraschung.',
+      'Ein typischer Fall: Ein Firmenlogo liegt als SVG vor und muss in eine Präsentation, ein Angebot oder eine E-Mail-Signatur, die nur JPG annimmt. Mit ImgAlchemy hast du in Sekunden ein passendes JPG, ohne extra Software zu installieren.',
+    ],
+    faq: [
+      {
+        q: 'Warum hat mein SVG als JPG einen weißen Hintergrund?',
+        a: 'JPG kann keine Transparenz speichern, leere Bereiche brauchen also eine Farbe. Standard ist Weiß; wähle in den Einstellungen eine andere Hintergrundfarbe oder wandle in PNG um, um die Transparenz zu behalten.',
+      },
+      {
+        q: 'Wie groß wird das JPG aus meinem SVG?',
+        a: 'Die Breite und Höhe, die im SVG stehen. Gibt die Datei keine an, wird sie mit 1024 Pixel Breite und gleichen Proportionen gerendert.',
+      },
+      {
+        q: 'Ist JPG oder PNG besser für ein SVG-Logo?',
+        a: 'PNG hält Farbflächen scharf und unterstützt Transparenz, ist für Logos also meist besser. Nimm JPG, wenn die Zielseite nur JPG akzeptiert, und erhöhe die Qualität, damit an den Kanten weniger Artefakte entstehen.',
+      },
+      {
+        q: 'Kann ich mehrere SVG-Icons auf einmal in JPG umwandeln?',
+        a: 'Ja. Zieh sie alle oder einen ganzen Ordner auf die Seite und lade die JPGs einzeln oder zusammen als ZIP herunter.',
+      },
+    ],
+    updated: '2026-12-05',
+  },
+  'gif-to-png': {
+    title: 'GIF in PNG umwandeln – kostenlos & privat',
+    description:
+      'GIF-Bilder im Browser verlustfrei in PNG umwandeln, Transparenz bleibt erhalten. Kostenlos, ohne Anmeldung, ohne Upload, mit ZIP für viele Dateien.',
+    answer:
+      'Um GIF in PNG umzuwandeln, zieh die GIF-Dateien auf ImgAlchemy und lade die PNGs herunter. Die Umwandlung ist verlustfrei und läuft auf deinem Gerät.',
+    explainer: [
+      'GIF und PNG sind beide verlustfrei, aber PNG wurde in den 1990er-Jahren genau dafür entwickelt, GIF abzulösen. Es ist nicht auf 256 Farben beschränkt, unterstützt weiche, halbtransparente Kanten, und Bildbearbeitung, Office-Programme und Designtools kommen viel besser damit zurecht.',
+      'Beim Umwandeln von GIF in PNG bleibt jedes Pixel genau so, wie es ist: Es geht keine Qualität verloren, und transparente Bereiche bleiben transparent. Das ist der richtige Schritt, wenn du eine alte GIF-Grafik bearbeiten, in ein Dokument einfügen oder als Sticker oder Overlay wiederverwenden willst. Das PNG ist oft sogar etwas kleiner, weil seine Kompression effizienter ist.',
+      'ImgAlchemy wandelt das erste Bild eines GIFs um. Bei einem animierten GIF bekommst du ein Standbild dieses ersten Bildes, und die Dateikarte zeigt dir, dass die Datei animiert war; so holst du dir schnell ein Vorschaubild oder Titelbild aus einer Animation.',
+      'Alte Website-Buttons, Cliparts und Diagramme im GIF-Format sind typische Kandidaten: Als PNG lassen sie sich überall öffnen und ohne Verlust nachbearbeiten. Auch große Sammlungen wandelst du in einem Rutsch um und lädst sie als ZIP herunter.',
+    ],
+    faq: [
+      {
+        q: 'Ist die Umwandlung von GIF in PNG verlustfrei?',
+        a: 'Ja. Beide Formate sind verlustfrei, jedes Pixel des Bildes bleibt also exakt erhalten.',
+      },
+      {
+        q: 'Was passiert mit einem animierten GIF, das ich in PNG umwandle?',
+        a: 'Du bekommst das erste Bild als statisches PNG, und die Dateikarte weist darauf hin, dass das GIF animiert war.',
+      },
+      {
+        q: 'Behält das PNG den transparenten Hintergrund meines GIFs?',
+        a: 'Ja. Transparente Pixel bleiben transparent, und PNG könnte sogar weichere, halbtransparente Kanten speichern.',
+      },
+      {
+        q: 'Warum ist PNG zum Bearbeiten besser als GIF?',
+        a: 'PNG hat keine Grenze von 256 Farben und wird von jedem Bildprogramm unterstützt, du kannst also retuschieren, umfärben und wieder speichern, ohne Qualität zu verlieren.',
+      },
+    ],
+    updated: '2026-12-05',
+  },
+  'ico-to-png': {
+    title: 'ICO in PNG umwandeln – kostenlos & privat',
+    description:
+      'Im Browser ein PNG-Bild aus einem ICO-Icon oder Favicon holen, Transparenz bleibt erhalten. Kostenlos, ohne Anmeldung, ohne Upload.',
+    answer:
+      'Um ICO in PNG umzuwandeln, zieh die ICO-Dateien auf ImgAlchemy und lade die PNGs herunter. Die Transparenz bleibt erhalten, und die Umwandlung läuft auf deinem Gerät.',
+    explainer: [
+      'ICO ist das Icon-Format von Windows und das Format der klassischen favicon.ico-Datei von Websites. Eine ICO-Datei enthält meist dasselbe Icon in mehreren Größen, von 16 bis 256 Pixel, damit jede Stelle, an der es erscheint, die schärfste Version wählen kann. Außerhalb von Icons wird das Format aber kaum unterstützt: Bildbearbeitung, Präsentationsprogramme und Designtools lehnen es oft ab.',
+      'Beim Umwandeln von ICO in PNG wird das Icon zu einem normalen Bild, das sich überall öffnen lässt, mit intaktem transparentem Hintergrund. Du bekommst eine der Größen aus der Datei, meist die größte, was die beste Qualität ergibt, wenn du das Bild danach skalierst. PNG ist verlustfrei, das Ergebnis sieht also genau aus wie das Icon.',
+      'Das ist praktisch, um das Logo einer Website aus ihrem Favicon zu holen, ein Programm-Icon in eine Dokumentation oder Präsentation einzufügen oder ein Icon zu bearbeiten und aus dem geänderten PNG mit dem PNG-in-ICO-Konverter ein neues ICO zu bauen.',
+      'Ein ganzer Ordner mit Icons wird in einem Durchgang umgewandelt und als ZIP heruntergeladen, praktisch, wenn du ein altes Icon-Set in ein modernes Designtool übernimmst.',
+    ],
+    faq: [
+      {
+        q: 'Welche Größe bekomme ich beim Umwandeln einer ICO-Datei?',
+        a: 'Eine der im Icon gespeicherten Größen, meist die größte. Die Dateikarte zeigt Breite und Höhe des Ergebnisses.',
+      },
+      {
+        q: 'Kann ich das Favicon einer Website als PNG bekommen?',
+        a: 'Ja. Speichere die favicon.ico-Datei der Website, zieh sie hierher, und du bekommst ein PNG mit transparentem Hintergrund.',
+      },
+      {
+        q: 'Bleibt bei ICO in PNG die Transparenz erhalten?',
+        a: 'Ja. Die transparenten Bereiche des Icons bleiben im PNG transparent.',
+      },
+      {
+        q: 'Wie mache ich aus dem PNG wieder ein Icon?',
+        a: 'Nimm den PNG-in-ICO-Konverter: Er erstellt aus deinem PNG eine ICO-Datei mit mehreren Größen.',
+      },
+    ],
+    updated: '2026-12-05',
+  },
+  'webp-to-avif': {
+    title: 'WebP in AVIF umwandeln – kostenlos & privat',
+    description:
+      'WebP-Bilder im Browser in AVIF umwandeln, das leichtere Format der nächsten Generation. Kostenlos, ohne Anmeldung, ohne Upload.',
+    answer:
+      'Um WebP in AVIF umzuwandeln, zieh die WebP-Bilder auf ImgAlchemy und lade die AVIF-Dateien herunter. Das ist kostenlos, und die Kodierung läuft auf deinem Gerät.',
+    explainer: [
+      'WebP und AVIF sind beide moderne Webformate, AVIF ist aber das neuere. Es basiert auf dem Videocodec AV1 und erzeugt bei gleicher sichtbarer Qualität meist 20 bis 30 % kleinere Dateien als WebP, mit weicheren Verläufen und weniger Blockartefakten in Himmel und Schatten. Alle aktuellen Browser zeigen es an.',
+      'Der Wechsel von WebP zu AVIF lohnt sich für Websites, die möglichst leichte Bilder wollen: Produktfotos, Banner und Blog-Illustrationen laden schneller, was den Core Web Vitals hilft. Bedenke, dass jede verlustbehaftete Umwandlung etwas Qualität kostet; wenn du das ursprüngliche JPG oder PNG noch hast, ergibt die Umwandlung davon ein etwas besseres Ergebnis.',
+      'AVIF zu kodieren ist aufwendiger als WebP: Große Bilder brauchen im Browser jeweils ein paar Sekunden. Die Einstellung Aufwand wägt Geschwindigkeit gegen Dateigröße ab, der Standardwert ist ein guter Kompromiss. Transparenz bleibt erhalten.',
+      'Wird ein AVIF größer als sein WebP, was bei schon stark komprimierten Bildern vorkommt, zeigt dir das die Dateikarte, und du behältst einfach das WebP.',
+    ],
+    faq: [
+      {
+        q: 'Ist AVIF kleiner als WebP?',
+        a: 'Meist um etwa 20 bis 30 % bei gleicher sichtbarer Qualität, vor allem bei Fotos. Sehr kleine oder bereits stark komprimierte WebP-Dateien gewinnen manchmal nichts.',
+      },
+      {
+        q: 'Warum dauert WebP in AVIF länger als andere Umwandlungen?',
+        a: 'Die AVIF-Kompression ist komplexer. Ein großes Foto kann ein paar Sekunden dauern; senke den Aufwand in den Einstellungen, damit es schneller geht.',
+      },
+      {
+        q: 'Zeigen alle Browser AVIF-Bilder an?',
+        a: 'Aktuelle Versionen von Chrome, Edge, Firefox und Safari schon. Sehr alte Browser nicht, deshalb behalten manche Websites ein WebP oder JPG als Ausweichlösung.',
+      },
+      {
+        q: 'Behält AVIF die Transparenz eines WebP?',
+        a: 'Ja. AVIF unterstützt volle Transparenz, auch halbtransparente Kanten.',
+      },
+    ],
+    updated: '2026-12-05',
+  },
+  'tiff-to-png': {
+    title: 'TIFF in PNG umwandeln – kostenlos & privat',
+    description:
+      'TIFF-Scans und -Grafiken im Browser verlustfrei in PNG umwandeln. Kostenlos, ohne Anmeldung, ohne Upload, Hinweis bei mehreren Seiten, ZIP.',
+    answer:
+      'Um TIFF in PNG umzuwandeln, zieh die TIFF-Dateien auf ImgAlchemy und lade die PNGs herunter. Das ist verlustfrei, kostenlos und läuft auf deinem Gerät.',
+    explainer: [
+      'TIFF ist das Format von Scannern, Faxgeräten, Druckereien und professioneller Bildbearbeitung. Es ist zuverlässig und verlustfrei, aber Browser zeigen es nicht an, die meisten Websites lehnen es ab, und viele Handy-Apps können es nicht öffnen.',
+      'PNG behält die verlustfreie Qualität von TIFF und lässt sich trotzdem überall öffnen. Damit ist es die richtige Wahl für gescannte Dokumente mit Text, Diagramme, Pläne, Screenshots und alles mit scharfen Kanten, wo die Artefakte von JPG auffallen würden. Eine eventuelle Transparenz im TIFF bleibt ebenfalls erhalten.',
+      'PNG-Dateien sind meist kleiner als unkomprimierte TIFFs, aber größer als JPGs. Für Fotos, die du nur teilen willst, ergibt TIFF in JPG leichtere Dateien; für Dokumente und Grafiken, die du weiter bearbeitest, ist PNG das bessere Ziel.',
+      'ImgAlchemy wandelt die erste Seite einer TIFF-Datei um. Enthält ein TIFF mehrere Seiten, etwa einen mehrseitigen Scan oder ein Fax, sagt dir das die Dateikarte.',
+      'Ein häufiger Fall ist ein Büro, das sein Papierarchiv vor Jahren als TIFF gescannt hat: Als PNG lassen sich die Seiten auf jedem Computer und Handy öffnen, an eine E-Mail hängen oder im Intranet zeigen, und der Text bleibt perfekt lesbar.',
+    ],
+    faq: [
+      {
+        q: 'Ist TIFF in PNG verlustfrei?',
+        a: 'Ja. PNG speichert jedes Pixel ohne Verlust, das Bild sieht also genau aus wie das TIFF.',
+      },
+      {
+        q: 'Soll ich meine Scans in PNG oder JPG umwandeln?',
+        a: 'In PNG für Text, Zeichnungen und Dokumente, die du bearbeiten willst; in JPG für Fotos, die du nur teilen möchtest, weil die Dateien viel kleiner sind.',
+      },
+      {
+        q: 'Und TIFF-Dateien mit mehreren Seiten?',
+        a: 'Die erste Seite wird umgewandelt, und die Dateikarte warnt dich, wenn das TIFF weitere Seiten hat.',
+      },
+      {
+        q: 'Warum ist mein PNG kleiner als das TIFF?',
+        a: 'Viele TIFF-Dateien sind unkomprimiert gespeichert, PNG komprimiert dagegen immer verlustfrei. Das Bild ist identisch, nur die Art der Speicherung ändert sich.',
+      },
+    ],
+    updated: '2026-12-05',
+  },
+  'bmp-to-png': {
+    title: 'BMP in PNG umwandeln – kostenlos & privat',
+    description:
+      'Schwere BMP-Bilder im Browser verlustfrei in PNG umwandeln. Kostenlos, unbegrenzt, ohne Upload, mit ZIP-Download für viele Dateien.',
+    answer:
+      'Um BMP in PNG umzuwandeln, zieh die BMP-Dateien auf ImgAlchemy und lade die PNGs herunter. Es geht nichts verloren, und die Umwandlung läuft auf deinem Gerät.',
+    explainer: [
+      'BMP ist das alte Bitmap-Format von Windows. Es speichert meist jedes Pixel unverändert und ohne Kompression, deshalb sind die Dateien riesig für das, was sie zeigen. Screenshots alter Systeme, Paint-Zeichnungen und Bilder aus Industrie- oder Laborsoftware liegen oft als BMP vor.',
+      'PNG speichert genau dieselben Pixel mit verlustfreier Kompression. Das Bild ist identisch, aber die Datei ist oft um ein Vielfaches kleiner und lässt sich auf jedem Handy, in jedem Browser und auf jeder Website öffnen. Für Screenshots, Diagramme, Pixel-Art und alles mit Text ist PNG besser als JPG, weil die Kanten perfekt scharf bleiben.',
+      'Hat ein BMP einen Alphakanal, bleibt die Transparenz im PNG erhalten. Du kannst auch Hunderte Dateien auf einmal umwandeln: Zieh einen ganzen Ordner auf die Seite und lade alles als ZIP herunter.',
+      'Ein typischer Fall ist ein Archiv alter Screenshots oder gescannter Formulare im BMP-Format: Als PNG braucht es nur einen Bruchteil des Speicherplatzes und lässt sich ohne spezielle Software teilen. Die Originale musst du dafür nirgendwo hochladen.',
+    ],
+    faq: [
+      {
+        q: 'Verliert man beim Umwandeln von BMP in PNG Qualität?',
+        a: 'Nein. PNG ist verlustfrei: Jedes Pixel des BMP bleibt exakt erhalten.',
+      },
+      {
+        q: 'Wie viel kleiner ist ein PNG als ein BMP?',
+        a: 'Das hängt vom Bild ab, aber Screenshots und Zeichnungen werden oft fünf- bis zehnmal kleiner; Fotos etwas weniger.',
+      },
+      {
+        q: 'PNG oder JPG für BMP-Dateien?',
+        a: 'PNG für Screenshots, Zeichnungen und Text, die scharf bleiben müssen; JPG für Fotos, wo es viel kleinere Dateien ergibt.',
+      },
+      {
+        q: 'Kann ich einen ganzen Ordner mit BMP-Dateien in PNG umwandeln?',
+        a: 'Ja. Wähle einen Ordner oder zieh ihn auf die Seite: Alle Bilder werden umgewandelt und lassen sich als ZIP herunterladen.',
+      },
+    ],
+    updated: '2026-12-05',
+  },
+  'jpg-to-ico': {
+    title: 'JPG in ICO umwandeln – Favicons gratis',
+    description:
+      'Aus einem JPG-Logo oder -Foto im Browser ein ICO-Icon oder Favicon mit mehreren Größen erstellen: 16 bis 256 px in einer Datei. Kostenlos.',
+    answer:
+      'Um JPG in ICO umzuwandeln, zieh ein JPG auf ImgAlchemy und lade die ICO-Datei mit den Größen 16, 32, 48 und 256 Pixel herunter. Das ist kostenlos und läuft in deinem Browser.',
+    explainer: [
+      'Eine ICO-Datei nutzt Windows für Programm- und Verknüpfungs-Icons, und Browser suchen sie als favicon.ico im Hauptverzeichnis einer Website. Eine ICO-Datei enthält dasselbe Bild in mehreren Größen, sodass der Browser-Tab mit 16 Pixeln genauso eine scharfe Version bekommt wie die Desktop-Verknüpfung mit 256 Pixeln.',
+      'ImgAlchemy baut diese Datei aus deinem JPG. Jede Größe wird in ein Quadrat eingepasst, mit transparenten Streifen, wenn das Bild nicht quadratisch ist, und als PNG in der ICO gespeichert, was alle aktuellen Systeme lesen. Standardmäßig bekommst du 16, 32, 48 und 256 Pixel, andere Größen wählst du in den Einstellungen.',
+      'JPG hat keine Transparenz, der Hintergrund deines Bildes bleibt im Icon also sichtbar. Für ein sauberes Favicon nimmst du am besten ein einfaches, quadratisches Bild mit kräftiger Form und wenig Details: Bei 16 Pixeln verschwinden dünne Schrift und kleine Elemente. Gibt es dein Logo als PNG mit transparentem Hintergrund, liefert der PNG-in-ICO-Konverter ein schöneres Ergebnis.',
+      'Typische Einsätze: das Favicon einer kleinen Website oder eines Blogs, ein Icon für eine Desktop-Verknüpfung oder ein eigenes Ordner-Icon unter Windows.',
+    ],
+    faq: [
+      {
+        q: 'Kann ich aus einem JPG-Foto ein Favicon machen?',
+        a: 'Ja. Zieh es hierher, und du bekommst eine favicon.ico mit mehreren Größen. Schneide das Foto vorher quadratisch zu, dann wird das Ergebnis am besten.',
+      },
+      {
+        q: 'Hat mein Icon aus einem JPG einen transparenten Hintergrund?',
+        a: 'Nein. JPG hat keine Transparenz, der Hintergrund des Bildes bleibt also im Icon. Nimm ein PNG mit transparentem Hintergrund, wenn du einen brauchst.',
+      },
+      {
+        q: 'Welche Icon-Größen enthält die ICO-Datei?',
+        a: 'Standardmäßig 16, 32, 48 und 256 Pixel, für Browser-Tabs, Verknüpfungen und hochauflösende Bildschirme. Die Auswahl änderst du in den Einstellungen.',
+      },
+      {
+        q: 'Wie binde ich die favicon.ico in meine Website ein?',
+        a: 'Leg die Datei ins Hauptverzeichnis, damit sie unter /favicon.ico erreichbar ist, oder verweise im Seitenkopf mit einem link rel="icon"-Tag darauf.',
+      },
+    ],
+    updated: '2026-12-05',
+  },
+  'jpg-to-pdf': {
+    title: 'JPG in PDF umwandeln — kostenlos, ohne Upload',
+    description:
+      'JPG-Fotos im Browser in PDF umwandeln, eine Datei pro Foto oder alles in einem Dokument. A4, US Letter oder Bildgröße. Kostenlos, ohne Upload.',
+    answer:
+      'Um JPG in PDF umzuwandeln, zieh deine Fotos mit ausgewähltem PDF auf ImgAlchemy und lade jedes PDF einzeln oder alle als ein Dokument herunter. Das ist kostenlos, und die Dateien verlassen nie dein Gerät.',
+    explainer: [
+      'PDF ist das Format, das Formulare, Behörden und Online-Portale verlangen: ein gescannter Ausweis, ein Beleg für die Reisekostenabrechnung, unterschriebene Seiten für einen Antrag oder mehrere Fotos, die als ein einziger Anhang verschickt werden sollen. Ein JPG ist schon ein Bild, aber ein PDF legt die Seitengröße fest, druckt überall gleich und öffnet sich in jedem PDF-Reader, vom Handy bis zum Drucker.',
+      'ImgAlchemy legt jedes Foto auf eine Seite und speichert es als hochwertiges JPEG im PDF, sodass das Dokument ungefähr so groß bleibt wie das Original. Die Seite wählst du in den Einstellungen: die Größe des Bilds selbst, A4 oder US Letter, mit einem Rand von bis zu 50 mm. Bei A4 und US Letter bekommt ein Querformat-Foto eine Seite im Querformat, und jedes Bild wird zentriert, ohne vergrößert zu werden.',
+      'Ab zwei Fotos bietet die Liste „Als ein PDF herunterladen“ an: Die Seiten folgen der Reihenfolge der Liste, füge die Dateien also in der gewünschten Reihenfolge hinzu. Alles passiert in deinem Browser, was bei Ausweisen und Rechnungen zählt, und das PDF enthält weder Autor noch Datum noch Kameradaten.',
+    ],
+    faq: [
+      {
+        q: 'Wie fasse ich mehrere JPGs in einem PDF zusammen?',
+        a: 'Zieh alle Fotos auf einmal mit ausgewähltem PDF hinein und klick dann auf „Als ein PDF herunterladen“. Die Seiten folgen der Reihenfolge der Liste.',
+      },
+      {
+        q: 'Kann ich A4- oder US-Letter-Seiten wählen?',
+        a: 'Ja. Wähl in den Einstellungen A4 oder US Letter statt der Bildgröße und füg einen Rand hinzu, wenn das Dokument gedruckt wird.',
+      },
+      {
+        q: 'Wird das PDF größer als mein JPG?',
+        a: 'Meist etwa gleich groß, weil jedes Foto darin als hochwertiges JPEG gespeichert wird. Aus einem stark komprimierten JPG kann ein etwas größeres PDF werden.',
+      },
+      {
+        q: 'Kann ich Ausweisdokumente hier sicher in PDF umwandeln?',
+        a: 'Ja. Die Umwandlung läuft in deinem Browser und nichts wird hochgeladen, Scans von Pässen, Gehaltsabrechnungen oder Rechnungen bleiben also auf deinem Gerät.',
+      },
+    ],
+    updated: '2026-12-05',
+  },
+  'png-to-pdf': {
+    title: 'PNG in PDF umwandeln — kostenlos & privat',
+    description:
+      'PNG-Screenshots und Grafiken im Browser in PDF umwandeln, einzeln oder zu einem zusammengefasst. Transparenz wird weiß. Kostenlos.',
+    answer:
+      'Um PNG in PDF umzuwandeln, zieh die PNG-Dateien auf ImgAlchemy, wähl PDF und lade die Dokumente einzeln oder als ein PDF herunter. Das ist kostenlos und läuft komplett in deinem Browser.',
+    explainer: [
+      'PNG ist das übliche Format von Screenshots, Diagrammen, Seiten aus Scan-Apps und Grafiken aus Designprogrammen. Sie in PDF umzuwandeln lohnt sich, wenn du ein Dokument statt eines Bilds verschicken musst: eine Quittung, eine Folie aus einem Meeting, ein Diagramm für einen Bericht oder mehrere Screenshots, die in einer festen Reihenfolge gelesen werden sollen.',
+      'Im PDF bekommt jedes PNG eine eigene Seite. Transparente Bereiche werden weiß gedruckt, weil eine Dokumentseite weiß ist, und Text und Linien eines Screenshots bleiben scharf, denn das Bild behält seine volle Auflösung bei hochwertiger Kompression. Die Seite kann die Größe des Bilds haben, A4 oder US Letter, mit optionalem Rand, und ein sehr breiter Screenshot bekommt eine Seite im Querformat.',
+      'Liegen mehrere PNG-Dateien in der Liste, fügt „Als ein PDF herunterladen“ sie in der Reihenfolge der Liste zu einem einzigen Dokument zusammen, bereit für den E-Mail-Anhang oder ein Portal, das nur eine Datei annimmt. Die Dateien werden auf deinem Gerät verarbeitet und nie hochgeladen.',
+    ],
+    faq: [
+      {
+        q: 'Was passiert mit dem transparenten Hintergrund meines PNG?',
+        a: 'Er wird weiß, wie die Seite eines gedruckten Dokuments. Alles, was nicht transparent ist, behält seine Farben.',
+      },
+      {
+        q: 'Kann ich mehrere Screenshots zu einem PDF zusammenfassen?',
+        a: 'Ja. Füg sie in der gewünschten Reihenfolge hinzu, wähl PDF und nutz nach der Umwandlung „Als ein PDF herunterladen“.',
+      },
+      {
+        q: 'Kann ich den Text eines Screenshots im PDF durchsuchen?',
+        a: 'Nein. Das PDF enthält das Bild, nicht seinen Text; um Wörter zu markieren oder zu suchen, brauchst du ein separates OCR-Programm.',
+      },
+      {
+        q: 'Verliert ein PNG bei der Umwandlung in PDF an Qualität?',
+        a: 'Kaum. Das Bild behält seine volle Auflösung und wird hochwertig komprimiert, Text und Linien bleiben also scharf.',
+      },
+    ],
+    updated: '2026-12-05',
   },
 };

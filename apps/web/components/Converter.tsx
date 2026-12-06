@@ -16,7 +16,7 @@ export function Converter({
   /** Resize / compress pages: their settings, applied to every file. */
   tool?: Tool;
   /** Privacy promise of the page's conversion (pair pages); the home page converts locally first. */
-  where?: 'device' | 'cloud' | 'safari';
+  where?: 'device' | 'cloud';
 }) {
   return (
     <div className="flex w-full flex-col items-center gap-5">

@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { browserDecoders } from './capabilities.ts';
 import { poolSize } from './pool.ts';
 import { planConversion } from './router.ts';
 
@@ -22,19 +21,19 @@ describe('planConversion', () => {
     expect(planConversion('psd', 'png', {})).toEqual({ kind: 'cloud' });
   });
 
-  it('reads TIFF everywhere and HEIC only where the browser can', () => {
+  it('reads TIFF and HEIC in every browser', () => {
     expect(planConversion('tiff', 'png', {})).toEqual({ kind: 'local', engine: 'wasm' });
-    expect(planConversion('heic', 'jpg', {})).toEqual({ kind: 'cloud' });
-    browserDecoders.add('heic');
-    try {
-      expect(planConversion('heic', 'jpg', {})).toEqual({ kind: 'local', engine: 'native' });
-      expect(planConversion('heic', 'webp', { lossless: true })).toEqual({
-        kind: 'local',
-        engine: 'wasm',
-      });
-    } finally {
-      browserDecoders.delete('heic');
-    }
+    expect(planConversion('heic', 'jpg', {})).toEqual({ kind: 'local', engine: 'native' });
+    expect(planConversion('heic', 'webp', { lossless: true })).toEqual({
+      kind: 'local',
+      engine: 'wasm',
+    });
+  });
+
+  it('writes PDF on the device from any image the browser reads', () => {
+    expect(planConversion('jpg', 'pdf', {})).toEqual({ kind: 'local', engine: 'wasm' });
+    expect(planConversion('svg', 'pdf', {})).toEqual({ kind: 'local', engine: 'wasm' });
+    expect(planConversion('pdf', 'jpg', {})).toEqual({ kind: 'cloud' });
   });
 
   it('sends server-only pairs to the cloud', () => {

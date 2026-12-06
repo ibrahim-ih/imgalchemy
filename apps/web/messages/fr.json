@@ -81,7 +81,10 @@
     "manyFiles": "Cela fait beaucoup de fichiers ({count}). La conversion prendra un moment, et vous pouvez continuer à utiliser la page.",
     "downloadAll": "Tout télécharger (ZIP)",
     "zipping": "Préparation du ZIP…",
-    "zipError": "Le ZIP n'a pas pu être créé. Réessayez."
+    "zipError": "Le ZIP n'a pas pu être créé. Réessayez.",
+    "downloadOnePdf": "Télécharger en un seul PDF",
+    "merging": "Préparation du PDF…",
+    "mergeError": "Le PDF n'a pas pu être créé. Réessayez."
   },
   "card": {
     "remove": "Retirer {name}",
@@ -142,8 +145,7 @@
       "offline": "Vous êtes hors ligne — nouvel essai dès votre retour.",
       "expired": "Le fichier converti a déjà été supprimé de notre serveur. Convertissez-le à nouveau.",
       "timeout": "La conversion a pris trop de temps. Essayez avec un fichier plus petit.",
-      "soon": "La conversion de {from} en {to} arrive bientôt.",
-      "heicSoon": "Le HEIC se convertit sur votre appareil dans Safari. Les autres navigateurs arrivent bientôt."
+      "soon": "La conversion de {from} en {to} arrive bientôt."
     },
     "targetMissed": "Toujours au-dessus de la taille visée, même à la qualité minimale : choisissez une taille plus grande ou réduisez les dimensions de l’image."
   },
@@ -174,7 +176,14 @@
     "lossless": "Sans perte",
     "effort": "Effort",
     "icoSizes": "Tailles",
-    "colors": "Couleurs"
+    "colors": "Couleurs",
+    "pageSize": "Format de page",
+    "marginMm": "Marge (mm)",
+    "pageSizes": {
+      "fit": "Taille de l’image",
+      "a4": "A4",
+      "letter": "Lettre US"
+    }
   },
   "cloud": {
     "notice": "{count, plural, one {# fichier nécessite notre serveur sécurisé.} other {# fichiers nécessitent notre serveur sécurisé.}} Ils sont supprimés sous 1 heure.",
@@ -187,7 +196,6 @@
     "h1": "Convertir {from} en {to}",
     "whereDevice": "Vos fichiers ne quittent jamais votre appareil",
     "whereCloud": "Envoi sécurisé, suppression sous 1 heure",
-    "whereSafari": "Sur votre appareil dans Safari ; les autres navigateurs utilisent notre serveur sécurisé, qui supprime les fichiers sous 1 heure",
     "howTo": "Comment convertir {from} en {to}",
     "step1": "Déposez vos fichiers {from} sur le convertisseur ci-dessus, ou choisissez-les sur votre appareil.",
     "step2Device": "{to} est déjà sélectionné. Ajustez la qualité ou d’autres options dans Réglages si vous le souhaitez.",
@@ -221,7 +229,6 @@
     "convertFrom": "Convertir le {format} vers un autre format",
     "convertTo": "Convertir d’autres formats en {format}",
     "guideLink": "À propos du {format}",
-    "whereSafariLocal": "Sur votre appareil dans Safari ; les autres navigateurs arrivent bientôt",
     "soonTitle": "Bientôt disponible",
     "soonText": "Convertir du {from} en {to} demande notre serveur sécurisé, qui n’est pas encore ouvert. En attendant, ces conversions fonctionnent directement dans votre navigateur :",
     "hubSoonText": "Convertir en {to} demande notre serveur sécurisé, qui n’est pas encore ouvert. En attendant, ces formats sont créés directement dans votre navigateur :",

@@ -16,6 +16,8 @@ export interface SitemapPage {
 
 /** Date of the app pages (home, formats list): the latest content update. */
 const SITE_UPDATED = '2026-11-30';
+/** Date of the home page text (answer and FAQ). */
+const HOME_UPDATED = '2026-12-05';
 /** Date of the contact page. */
 const CONTACT_UPDATED = '2026-12-05';
 
@@ -30,7 +32,7 @@ export async function sitemapPages(): Promise<SitemapPage[]> {
     return { locales: found.map(([l]) => l), lastModified: dates.at(-1) ?? SITE_UPDATED };
   };
   const pages: SitemapPage[] = [
-    { path: '/', locales: [...LOCALE_CODES], lastModified: SITE_UPDATED },
+    { path: '/', locales: [...LOCALE_CODES], lastModified: HOME_UPDATED },
     { path: '/formats', locales: [...LOCALE_CODES], lastModified: SITE_UPDATED },
     // v1: pages of conversions that need the server are noindex and stay out (lib/flags.ts).
     ...LIVE_PAIRS.map((p) => ({ path: `/${p.slug}`, ...where((c) => c.pairs[p.slug]) })),

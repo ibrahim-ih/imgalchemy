@@ -169,7 +169,10 @@ function Summary({ format, parts }: { format: FormatId; parts: SummaryPart[] }) 
   const text = parts.map((part) => {
     switch (part.kind) {
       case 'value':
-        return t('settings.summary.value', { label: t(part.labelKey), value: part.value });
+        return t('settings.summary.value', {
+          label: t(part.labelKey),
+          value: part.valueKey ? t(part.valueKey) : part.value,
+        });
       case 'flag':
         return t(part.labelKey);
       case 'background':
