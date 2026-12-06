@@ -14,7 +14,8 @@ const sourceDirs = ['app', 'components', 'lib', 'i18n'];
 
 /** Key prefixes built at runtime (e.g. `errors.${code}`), always counted as used. */
 // `options.*` are the registry's OptionDef labelKeys, read by the settings panel.
-const DYNAMIC_PREFIXES = ['options.'];
+// `tools.resize.preset.*` and `tools.resize.fits.*` follow the presets and fits of ToolControls.
+const DYNAMIC_PREFIXES = ['options.', 'tools.resize.preset.', 'tools.resize.fits.'];
 
 function flatten(tree, prefix = '', out = new Map()) {
   for (const [key, value] of Object.entries(tree)) {

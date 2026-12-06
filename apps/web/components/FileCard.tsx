@@ -263,6 +263,11 @@ function ConversionStatus({
             <span className="tabular-nums">
               <bdi>{formatBytes(conversion.size, locale)}</bdi>
             </span>
+            {conversion.width && conversion.height && (
+              <span className="tabular-nums" dir="ltr">
+                {formatDimensions(conversion.width, conversion.height, locale)}
+              </span>
+            )}
             {change < 0 && (
               <span className="font-semibold tabular-nums">{t('status.smaller', { percent })}</span>
             )}
@@ -274,9 +279,15 @@ function ConversionStatus({
               </span>
             )}
           </p>
-          {change > 0 && (
+          {change > 0 && !conversion.targetMissed && (
             <p className="mt-0.5 text-xs text-amber-800 dark:text-amber-300">
               {t('status.largerTip')}
+            </p>
+          )}
+          {conversion.targetMissed && (
+            <p className="mt-0.5 flex items-center gap-1 text-xs text-amber-800 dark:text-amber-300">
+              <TriangleAlert className="size-3.5 shrink-0" aria-hidden="true" />
+              {t('status.targetMissed')}
             </p>
           )}
           {conversion.frames && (

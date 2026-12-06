@@ -95,6 +95,8 @@ export interface ConvertOptions {
     fit: 'contain' | 'cover' | 'inside' | 'fill';
     withoutEnlargement: boolean;
   };
+  /** Compress tool: largest output in bytes (JPEG, WebP, AVIF), reached by lowering the quality. */
+  maxBytes?: number;
   rotate?: 0 | 90 | 180 | 270;
   flip?: 'h' | 'v';
   pages?: 'all' | number[];

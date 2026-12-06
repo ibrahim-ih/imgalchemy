@@ -1,4 +1,4 @@
-import { type FormatId, getFormat, isFormatId } from '@imgalchemy/formats';
+import { type ConvertOptions, type FormatId, getFormat, isFormatId } from '@imgalchemy/formats';
 import { create } from 'zustand';
 
 import { LOCAL_ENCODABLE } from './engine/capabilities.ts';
@@ -70,6 +70,11 @@ export type Conversion =
       pages?: number;
       /** Frames in an animated input (GIF): only the first one was kept. */
       frames?: number;
+      /** Output size in pixels, when a tool resized the image. */
+      width?: number;
+      height?: number;
+      /** Compress tool: even the lowest quality is above the target size. */
+      targetMissed?: boolean;
       /** Converted by our server: its job, for "Delete from our server now". */
       cloudJobId?: string;
       cloudDeleted?: boolean;
@@ -111,6 +116,17 @@ export interface RejectedFile {
   reason: 'unsupported' | 'empty' | 'unreadable';
 }
 
+export type ResizeSpec = NonNullable<ConvertOptions['resize']>;
+
+/** What the resize and compress tools add to every conversion (spec Phase 2). */
+export interface Transform {
+  resize: ResizeSpec | null;
+  /** Target file size in bytes (JPEG, WebP, AVIF). */
+  maxBytes: number | null;
+}
+
+export const NO_TRANSFORM: Transform = { resize: null, maxBytes: null };
+
 export interface QueueState {
   items: QueueItem[];
   rejected: RejectedFile[];
@@ -118,6 +134,8 @@ export interface QueueState {
   target: FormatId | null;
   /** Output settings per format (spec §8.3), remembered on the device. */
   settings: Settings;
+  /** Resize / compress tools: applied to every conversion on their page, never remembered. */
+  transform: Transform;
   /** Section 3, rule 4: convert as soon as files and a target exist (default on). */
   autoConvert: boolean;
   /** Output name pattern (spec §8.3), e.g. "{name}.{ext}". Naming only: nothing re-runs. */
@@ -132,6 +150,8 @@ export interface QueueState {
   setTarget: (format: FormatId) => void;
   /** Pair/hub pages: start on their format without saving it as the last choice (null: undo). */
   presetTarget: (format: FormatId | null) => void;
+  /** Tool pages: change the resize box or the target size (re-converts what was done). */
+  setTransform: (transform: Partial<Transform>) => void;
   setOption: (format: FormatId, key: string, value: OptionValue) => void;
   resetOptions: (format: FormatId) => void;
   setAutoConvert: (on: boolean) => void;
@@ -352,7 +372,12 @@ export const useQueue = create<QueueState>()((set, get) => {
 
   const convertOne = async (item: QueueItem, engineModule: typeof Engine) => {
     const to = targetFor(get());
-    const options = optionsFor(to, get().settings[to]);
+    const { resize, maxBytes } = get().transform;
+    const options = {
+      ...optionsFor(to, get().settings[to]),
+      ...(resize ? { resize } : {}),
+      ...(maxBytes ? { maxBytes } : {}),
+    };
     const plan = planConversion(item.format, to, options);
     if (plan.kind === 'cloud') {
       await viaCloud(item, to, options);
@@ -396,6 +421,8 @@ export const useQueue = create<QueueState>()((set, get) => {
                   format: to,
                   ...(result.pages && result.pages > 1 ? { pages: result.pages } : {}),
                   ...(result.frames && result.frames > 1 ? { frames: result.frames } : {}),
+                  ...(resize ? { width: result.width, height: result.height } : {}),
+                  ...(result.targetMissed ? { targetMissed: true } : {}),
                 },
               }
             : i,
@@ -588,6 +615,7 @@ export const useQueue = create<QueueState>()((set, get) => {
     rejected: [],
     target: null,
     settings: stored.settings,
+    transform: NO_TRANSFORM,
     autoConvert: stored.autoConvert,
     rename: stored.rename,
     converting: false,
@@ -637,6 +665,13 @@ export const useQueue = create<QueueState>()((set, get) => {
       const before = targetFor(get());
       set({ target: format });
       if (targetFor(get()) !== before) invalidate();
+    },
+
+    setTransform: (patch) => {
+      const next = { ...get().transform, ...patch };
+      if (JSON.stringify(next) === JSON.stringify(get().transform)) return;
+      set({ transform: next });
+      invalidate();
     },
 
     setOption: (format, key, value) => {

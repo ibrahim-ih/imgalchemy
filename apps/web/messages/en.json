@@ -12,7 +12,9 @@
       "label": "Main",
       "tools": "Tools",
       "converter": "Image converter",
-      "formats": "Formats"
+      "formats": "Formats",
+      "compress": "Compress images",
+      "resize": "Resize images"
     }
   },
   "language": {
@@ -144,7 +146,8 @@
       "expired": "The converted file was already deleted from our server. Convert it again.",
       "timeout": "The conversion took too long. Try a smaller file.",
       "soon": "Converting {from} to {to} is coming soon."
-    }
+    },
+    "targetMissed": "Still above the target size at the lowest quality: choose a larger size or make the image smaller."
   },
   "settings": {
     "title": "{format} settings",
@@ -228,7 +231,8 @@
     "guideLink": "About {format}",
     "soonTitle": "Coming soon",
     "soonText": "Converting {from} to {to} needs our secure server, which isn’t open yet. In the meantime, these conversions work right in your browser:",
-    "hubSoonText": "Converting to {to} needs our secure server, which isn’t open yet. In the meantime, these formats are written right in your browser:"
+    "hubSoonText": "Converting to {to} needs our secure server, which isn’t open yet. In the meantime, these formats are written right in your browser:",
+    "howItWorks": "How it works"
   },
   "legal": {
     "pending": "to be completed",
@@ -282,5 +286,35 @@
     "refuse": "Refuse",
     "more": "Privacy policy",
     "label": "Cookie consent"
+  },
+  "tools": {
+    "resize": {
+      "title": "Resize",
+      "presets": "Presets",
+      "preset": {
+        "instagramPost": "Instagram post",
+        "instagramStory": "Instagram story",
+        "fullHd": "Full HD",
+        "uhd": "4K",
+        "product": "Product photo"
+      },
+      "width": "Width (px)",
+      "height": "Height (px)",
+      "auto": "Auto",
+      "fit": "Fit",
+      "fits": {
+        "inside": "Fit inside",
+        "cover": "Crop to fill",
+        "fill": "Stretch"
+      },
+      "noEnlarge": "Don't enlarge smaller images",
+      "hint": "Leave the width or the height empty to keep the proportions. Pick the output format below."
+    },
+    "compress": {
+      "title": "Target size per image",
+      "custom": "Other (KB)",
+      "hint": "Each image gets the best quality that fits. Works with JPG, WebP and AVIF.",
+      "notLossy": "This format has no quality to lower: choose JPG, WebP or AVIF below to aim for a size."
+    }
   }
 }

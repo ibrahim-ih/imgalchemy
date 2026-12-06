@@ -87,12 +87,15 @@ const NO_UPLOAD: Record<(typeof LOCALE_CODES)[number], RegExp> = {
 /** Spec §12.1 and §13.3 rules for every page written, in every language. */
 describe.each(LOCALE_CODES)('content in %s', (locale) => {
   it('respects the page template limits', async () => {
-    const { pairs, formats, hubs } = await seoContent(locale);
+    const { pairs, formats, hubs, tools } = await seoContent(locale);
     // Every violation at once, so a writer fixes them in one pass.
     const problems: string[] = [];
     const check = (ok: boolean, message: string) => ok || problems.push(message);
-    for (const [slug, page] of Object.entries(pairs)) {
-      check((PAIR_SLUGS as readonly string[]).includes(slug), `${slug}: not a priority pair`);
+    for (const [slug, page] of [...Object.entries(pairs), ...Object.entries(tools)]) {
+      check(
+        (PAIR_SLUGS as readonly string[]).includes(slug) || slug in tools,
+        `${slug}: not a priority pair`,
+      );
       check(
         fullTitle(page.title).length <= 60,
         `${slug}: title ${fullTitle(page.title).length} > 60`,
@@ -120,10 +123,10 @@ describe.each(LOCALE_CODES)('content in %s', (locale) => {
   });
 
   it('never repeats a paragraph or a question across pages', async () => {
-    const { pairs, formats } = await seoContent(locale);
+    const { pairs, formats, tools } = await seoContent(locale);
     const seen = new Map<string, string>();
     const texts = [
-      ...Object.entries(pairs).flatMap(([slug, p]) => [
+      ...[...Object.entries(pairs), ...Object.entries(tools)].flatMap(([slug, p]) => [
         ...[p.answer, ...p.explainer].map((t) => [slug, t] as const),
         ...p.faq.flatMap(({ q, a }) => [[slug, q] as const, [slug, a] as const]),
       ]),
@@ -302,6 +305,8 @@ describe('hreflang and sitemap', () => {
     expect(paths).toContain('/heic-to-jpg');
     expect(paths).toContain('/convert/webp');
     expect(paths).toContain('/formats/heic');
+    expect(paths).toContain('/compress');
+    expect(paths).toContain('/resize');
     expect(paths).toContain('/jpg-to-pdf');
     // v1: pages of conversions that need our server stay out of the sitemap.
     expect(paths).not.toContain('/raw-to-jpg');

@@ -32,6 +32,8 @@ German, Portuguese and Arabic.
   in parallel without freezing the page, as soon as a format is chosen.
 - **Settings per format**: quality, lossless, effort, colors, background, icon sizes… with a
   summary of what will be applied and the size saved on each file.
+- **Tools**: [compress to a target size](https://imgalchemy.com/compress) (such as 100 KB) and
+  [resize](https://imgalchemy.com/resize) with presets for Instagram, Full HD and 4K.
 - **Downloads**: one file at a time or everything as a ZIP, with a renaming pattern.
 - **Clean files**: location, camera details and other metadata are removed.
 - **Six languages**, right-to-left Arabic included, light and dark themes, keyboard navigation
