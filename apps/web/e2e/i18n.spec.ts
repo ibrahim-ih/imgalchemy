@@ -107,3 +107,17 @@ for (const { code, dir } of LOCALES) {
     await expect(page.locator('header a[hreflang]')).toHaveCount(LOCALES.length);
   });
 }
+
+test.describe('on a small phone', () => {
+  test.use({ viewport: { width: 375, height: 700 } });
+  for (const { code } of LOCALES) {
+    test(`the header fits the screen in ${code}`, async ({ page }) => {
+      await page.goto(code === 'en' ? '/' : `/${code}`);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBe(0);
+      await expect(page.locator('header').getByRole('button').last()).toBeInViewport({ ratio: 1 });
+    });
+  }
+});
