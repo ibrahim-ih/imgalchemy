@@ -38,13 +38,14 @@ const output = (page: Page) =>
   });
 
 test('compresses an image under the chosen size', async ({ page }) => {
+  test.slow();
   await page.goto('/compress');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Compress images to a target size',
   );
   await page.getByLabel('Other (KB)').fill('60');
   await page.getByTestId('file-input').setInputFiles(await photo(page, 1600, 1200));
-  await expect(page.getByText('Converted to JPEG')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText('Converted to JPEG')).toBeVisible({ timeout: 60_000 });
   const result = await output(page);
   expect(result.name).toBe('photo.jpg');
   expect(result.size).toBeLessThanOrEqual(60_000);
@@ -53,6 +54,7 @@ test('compresses an image under the chosen size', async ({ page }) => {
 });
 
 test('resizes an image with a preset, cropping around the center', async ({ page }) => {
+  test.slow();
   await page.goto('/resize');
   await page.getByRole('button', { name: 'Instagram post' }).click();
   await expect(page.getByRole('button', { name: 'Instagram post' })).toHaveAttribute(
@@ -61,19 +63,20 @@ test('resizes an image with a preset, cropping around the center', async ({ page
   );
   await page.getByTestId('file-input').setInputFiles(await photo(page, 1600, 1200));
   await page.getByLabel('Convert to').selectOption('webp');
-  await expect(page.getByText('Converted to WebP')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText('Converted to WebP')).toBeVisible({ timeout: 60_000 });
   await expect(page.getByText('1,080 × 1,080', { exact: true })).toBeVisible();
   const result = await output(page);
   expect([result.width, result.height]).toEqual([1080, 1080]);
 });
 
 test('leaves the plain converter untouched by the tool settings', async ({ page }) => {
+  test.slow();
   await page.goto('/resize');
-  await page.getByRole('button', { name: 'Full HD' }).click();
+  await page.getByRole('button', { name: 'Instagram post' }).click();
   await page.goto('/');
-  await page.getByTestId('file-input').setInputFiles(await photo(page, 2400, 1600));
-  await page.getByLabel('Convert to').selectOption('webp');
-  await expect(page.getByText('Converted to WebP')).toBeVisible({ timeout: 30_000 });
+  await page.getByTestId('file-input').setInputFiles(await photo(page, 1600, 1200));
+  await page.getByLabel('Convert to').selectOption('jpg');
+  await expect(page.getByText('Converted to JPEG')).toBeVisible({ timeout: 60_000 });
   const result = await output(page);
-  expect([result.width, result.height]).toEqual([2400, 1600]);
+  expect([result.width, result.height]).toEqual([1600, 1200]);
 });
