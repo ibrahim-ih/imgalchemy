@@ -4,6 +4,34 @@ All notable changes to ImgAlchemy are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-06
+
+### Tools
+
+- Compress to a target size (`/compress`): pick 50 KB to 2 MB, or any size, and each image gets
+  the highest JPG, WebP or AVIF quality that fits. The file card says when even the lowest
+  quality is too big.
+- Resize (`/resize`): presets for Instagram posts and stories, product photos, Full HD and 4K, or
+  any width and height, with fit inside, crop to fill or stretch, and no enlarging by default.
+- Image to PDF: JPG, PNG and the other formats become a PDF on the device (fit to the image, A4
+  or Letter, with a margin), and converted PDFs can be downloaded as one document.
+
+### Formats
+
+- HEIC and HEIF are read in every browser, not only in Safari (libheif, loaded only when needed).
+
+### Pages and search
+
+- Nine new conversion pages: JPG to PDF, PNG to PDF, SVG to JPG, GIF to PNG, ICO to PNG, WebP to
+  AVIF, TIFF to PNG, BMP to PNG and JPG to ICO, in the six languages.
+- A short answer and a FAQ on the home page and on the format hubs, with FAQ structured data.
+- Contact page in the six languages.
+- README with screenshots, a contributing guide and a code of conduct.
+
+### Fixes
+
+- The header no longer overflows small phones in German, Spanish and Portuguese.
+
 ## [1.1.0] - 2026-12-05
 
 ### Analytics and privacy
@@ -61,5 +89,6 @@ First public release, at https://imgalchemy.com.
 - Static site on Cloudflare Pages; the conversion API (Fastify, sharp, libvips, LibRaw, PDFium,
   ImageMagick) is ready in this repository for v2, behind `NEXT_PUBLIC_CLOUD_ENABLED`.
 
+[1.2.0]: https://github.com/ibrahim-ih/imgalchemy/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/ibrahim-ih/imgalchemy/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/ibrahim-ih/imgalchemy/releases/tag/v1.0.0
