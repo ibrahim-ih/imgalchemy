@@ -46,6 +46,35 @@ test('converts LZW and multi-page TIFFs, and says only the first page was kept',
   ).toHaveCount(1);
 });
 
+test('writes a PDF on the device', async ({ page }) => {
+  await page.evaluate(() => localStorage.setItem('imgalchemy:target', 'pdf'));
+  await page.reload();
+  await page.getByTestId('file-input').setInputFiles(await fixture('sunset.tif', 'image/tiff'));
+  await expect(page.getByText('Converted to PDF')).toBeVisible();
+  expect((await outputHead(page)).slice(0, 5)).toBe('%PDF-');
+  await expect(page.getByRole('link', { name: 'Download sunset.pdf' })).toBeVisible();
+});
+
+test('joins converted PDFs into one document', async ({ page }) => {
+  await page.evaluate(() => localStorage.setItem('imgalchemy:target', 'pdf'));
+  await page.reload();
+  await page
+    .getByTestId('file-input')
+    .setInputFiles([
+      await fixture('sunset.tif', 'image/tiff'),
+      await fixture('sunset-lzw.tif', 'image/tiff'),
+    ]);
+  await expect(page.getByText('Converted to PDF')).toHaveCount(2);
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Download as one PDF' }).click(),
+  ]);
+  expect(download.suggestedFilename()).toMatch(/^imgalchemy-\d{4}-\d{2}-\d{2}\.pdf$/);
+  const body = (await readFile(await download.path())).toString('latin1');
+  expect(body.startsWith('%PDF-')).toBe(true);
+  expect(body).toContain('/Count 2');
+});
+
 test('decodes JPEG XL on the device', async ({ page }) => {
   await page.getByTestId('file-input').setInputFiles(await fixture('sunset.jxl', 'image/jxl'));
   await page.getByLabel('Convert to').selectOption('png');

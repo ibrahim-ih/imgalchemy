@@ -79,7 +79,10 @@
     "manyFiles": "Das sind viele Dateien ({count}). Die Umwandlung dauert etwas, du kannst die Seite weiter nutzen.",
     "downloadAll": "Alle herunterladen (ZIP)",
     "zipping": "ZIP wird erstellt…",
-    "zipError": "Das ZIP konnte nicht erstellt werden. Versuche es erneut."
+    "zipError": "Das ZIP konnte nicht erstellt werden. Versuche es erneut.",
+    "downloadOnePdf": "Als ein PDF herunterladen",
+    "merging": "PDF wird erstellt…",
+    "mergeError": "Das PDF konnte nicht erstellt werden. Versuche es erneut."
   },
   "card": {
     "remove": "{name} entfernen",
@@ -170,7 +173,14 @@
     "lossless": "Verlustfrei",
     "effort": "Aufwand",
     "icoSizes": "Größen",
-    "colors": "Farben"
+    "colors": "Farben",
+    "pageSize": "Seitenformat",
+    "marginMm": "Rand (mm)",
+    "pageSizes": {
+      "fit": "Bildgröße",
+      "a4": "A4",
+      "letter": "US Letter"
+    }
   },
   "cloud": {
     "notice": "{count, plural, one {# Datei braucht unseren sicheren Server.} other {# Dateien brauchen unseren sicheren Server.}} Sie werden innerhalb von 1 Stunde gelöscht.",

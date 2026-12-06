@@ -8,6 +8,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { MAX_PATTERN_LENGTH, renderName } from '@/lib/naming.ts';
 import {
   type OptionValue,
+  choiceKey,
   choiceLabel,
   isDefault,
   valueOf,
@@ -148,11 +149,14 @@ function OptionControl({
             onChange={(e) => onChange(e.target.value)}
             className="min-h-11 rounded-lg border border-zinc-300 bg-white px-3 text-sm focus-visible:outline-2 focus-visible:outline-accent dark:border-zinc-700 dark:bg-zinc-900"
           >
-            {def.choices.map((choice) => (
-              <option key={choice} value={choice}>
-                {choiceLabel(def, choice)}
-              </option>
-            ))}
+            {def.choices.map((choice) => {
+              const key = choiceKey(def, choice);
+              return (
+                <option key={choice} value={choice}>
+                  {key ? t(key) : choiceLabel(def, choice)}
+                </option>
+              );
+            })}
           </select>
         </div>
       );

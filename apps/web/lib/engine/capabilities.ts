@@ -32,6 +32,7 @@ export const LOCAL_TARGETS = [
   'gif',
   'ico',
   'bmp',
+  'pdf',
 ] as const satisfies readonly FormatId[];
 
 export const LOCAL_ENCODABLE: ReadonlySet<FormatId> = new Set(LOCAL_TARGETS);

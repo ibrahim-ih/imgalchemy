@@ -1081,4 +1081,66 @@ export const pairs: SeoContent['pairs'] = {
     ],
     updated: '2026-12-05',
   },
+  'jpg-to-pdf': {
+    title: 'Converter JPG para PDF — Grátis, sem upload',
+    description:
+      'Transforme fotos JPG em PDF no navegador, um arquivo por foto ou tudo em um documento. A4, Carta ou tamanho da imagem. Grátis, sem upload.',
+    answer:
+      'Para converter JPG em PDF, solte suas fotos no ImgAlchemy com PDF selecionado e baixe cada PDF, ou todos juntos em um único documento. É grátis e os arquivos nunca saem do seu dispositivo.',
+    explainer: [
+      'O PDF é o formato que formulários, repartições e portais online pedem: um RG escaneado, um comprovante para reembolso de despesas, páginas assinadas para um processo ou várias fotos que precisam ir em um único anexo. Um JPG já é uma imagem, mas o PDF fixa o tamanho da página, imprime igual em qualquer lugar e abre em qualquer leitor de PDF, do celular à impressora.',
+      'O ImgAlchemy coloca cada foto em uma página e a guarda como JPEG de alta qualidade dentro do PDF, então o documento fica com um tamanho parecido com o do original. Escolha a página nas configurações: o tamanho da própria imagem, A4 ou Carta (EUA), com margem de até 50 mm. Em A4 e Carta, uma foto na horizontal ganha uma página na horizontal, e cada imagem é centralizada sem ser ampliada.',
+      'Com duas fotos ou mais, a lista oferece “Baixar em um único PDF”: as páginas seguem a ordem da lista, então adicione os arquivos na ordem que você quer. Tudo acontece no seu navegador, o que faz diferença com documentos de identidade e notas fiscais, e o PDF não leva autor, data nem dados da câmera.',
+    ],
+    faq: [
+      {
+        q: 'Como juntar vários JPGs em um único PDF?',
+        a: 'Solte todas as fotos de uma vez com PDF selecionado e clique em “Baixar em um único PDF”. As páginas seguem a ordem da lista.',
+      },
+      {
+        q: 'Posso escolher páginas A4 ou Carta?',
+        a: 'Sim. Nas configurações, escolha A4 ou Carta em vez do tamanho da imagem e adicione uma margem se o documento for impresso.',
+      },
+      {
+        q: 'O PDF vai ficar maior que meu JPG?',
+        a: 'Normalmente fica quase do mesmo tamanho, porque cada foto é guardada dentro como JPEG de alta qualidade. Um JPG muito comprimido pode gerar um PDF um pouco maior.',
+      },
+      {
+        q: 'É seguro transformar documentos de identidade em PDF aqui?',
+        a: 'Sim. A conversão acontece no seu navegador e nada é enviado, então digitalizações de passaporte, holerite ou nota fiscal ficam no seu dispositivo.',
+      },
+    ],
+    updated: '2026-12-05',
+  },
+  'png-to-pdf': {
+    title: 'Converter PNG para PDF — Grátis e privado',
+    description:
+      'Converta capturas de tela e gráficos PNG em PDF no navegador, separados ou em um só. A transparência fica branca. Grátis, sem cadastro.',
+    answer:
+      'Para converter PNG em PDF, solte os arquivos PNG no ImgAlchemy, escolha PDF e baixe os documentos, separados ou em um único PDF. É grátis e tudo acontece no seu navegador.',
+    explainer: [
+      'O PNG é o formato comum de capturas de tela, diagramas, páginas salvas por apps de digitalização e gráficos exportados de programas de design. Transformá-los em PDF faz sentido quando você precisa enviar um documento, não uma imagem: um recibo, um slide de reunião, um gráfico para um relatório ou várias capturas que devem ser lidas em uma ordem definida.',
+      'No PDF, cada PNG ganha uma página própria. As áreas transparentes são impressas em branco, porque a página de um documento é branca, e o texto e as linhas de uma captura continuam nítidos, já que a imagem mantém a resolução total com compressão de alta qualidade. A página pode ter o tamanho da imagem, A4 ou Carta (EUA), com margem opcional, e uma captura muito larga ganha uma página na horizontal.',
+      'Quando a lista tem vários PNGs, “Baixar em um único PDF” junta tudo em um só documento, na ordem da lista, pronto para anexar a um e-mail ou enviar a um portal que aceita apenas um arquivo. Os arquivos são processados no seu dispositivo e nunca são enviados.',
+    ],
+    faq: [
+      {
+        q: 'O que acontece com o fundo transparente do meu PNG?',
+        a: 'Ele fica branco, como a página de um documento impresso. Tudo o que não é transparente mantém as cores.',
+      },
+      {
+        q: 'Posso juntar várias capturas de tela em um único PDF?',
+        a: 'Sim. Adicione na ordem que quiser, escolha PDF e use “Baixar em um único PDF” quando a conversão terminar.',
+      },
+      {
+        q: 'Dá para pesquisar o texto de uma captura no PDF?',
+        a: 'Não. O PDF contém a imagem, não o texto; para selecionar ou pesquisar palavras, você precisa de uma ferramenta de OCR separada.',
+      },
+      {
+        q: 'Converter PNG em PDF reduz a qualidade?',
+        a: 'Muito pouco. A imagem mantém a resolução total e é guardada com compressão de alta qualidade, então texto e linhas continuam nítidos.',
+      },
+    ],
+    updated: '2026-12-05',
+  },
 };

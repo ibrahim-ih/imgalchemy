@@ -1080,4 +1080,66 @@ export const pairs: SeoContent['pairs'] = {
     ],
     updated: '2026-12-05',
   },
+  'jpg-to-pdf': {
+    title: 'JPG to PDF Converter — Free, No Upload',
+    description:
+      'Turn JPG photos into PDF in your browser, one file per photo or merged into one document. A4, Letter or image size. Free, no upload.',
+    answer:
+      'To convert JPG to PDF, drop your photos on ImgAlchemy with PDF selected and download each PDF, or all of them as one document. It is free and the files never leave your device.',
+    explainer: [
+      'PDF is the format that forms, offices and online portals ask for: a scanned ID card, a receipt for an expense report, signed pages for an administration, or a set of photos to send as one attachment. A JPG is already an image, but a PDF fixes the page size, prints the same way everywhere and opens in any PDF reader, from a phone to a printer.',
+      'ImgAlchemy places each photo on a page and stores it as a high-quality JPEG inside the PDF, so the document stays close to the size of the original. Choose the page in Settings: the size of the image itself, A4 or US Letter, with a margin of up to 50 mm. On A4 and Letter, a landscape photo gets a landscape page, and every image is centered without being enlarged.',
+      'With two or more photos, the queue offers Download as one PDF: the pages follow the order of the list, so add the files in the order you want them. Everything happens in your browser, which matters for identity documents and invoices, and the PDF carries no author, date or camera information.',
+    ],
+    faq: [
+      {
+        q: 'How do I combine several JPGs into one PDF?',
+        a: 'Drop all the photos at once with PDF selected, then click Download as one PDF. The pages follow the order of the list.',
+      },
+      {
+        q: 'Can I choose A4 or Letter pages?',
+        a: 'Yes. In Settings, pick A4 or US Letter instead of the image size, and add a margin if the document will be printed.',
+      },
+      {
+        q: 'Will the PDF be bigger than my JPG?',
+        a: 'Usually about the same size, since each photo is stored as a high-quality JPEG inside. A JPG that was heavily compressed can come out somewhat larger.',
+      },
+      {
+        q: 'Is it safe to turn ID documents into a PDF here?',
+        a: 'Yes. The conversion runs in your browser and nothing is uploaded, so scans of passports, payslips or invoices stay on your device.',
+      },
+    ],
+    updated: '2026-12-05',
+  },
+  'png-to-pdf': {
+    title: 'PNG to PDF Converter — Free & Private',
+    description:
+      'Convert PNG screenshots and graphics to PDF in your browser, one per file or merged into one. Transparent areas print on white. Free, no sign-up.',
+    answer:
+      'To convert PNG to PDF, drop the PNG files on ImgAlchemy, choose PDF and download the documents, separately or as one PDF. It is free and runs entirely in your browser.',
+    explainer: [
+      'PNG is the usual format of screenshots, diagrams, pages saved by scanning apps and graphics exported from design tools. Turning them into PDF makes sense when you need to send a document rather than a picture: a receipt, a slide from a meeting, a chart for a report, or several screenshots that should be read in a fixed order.',
+      'In the PDF, each PNG gets its own page. Transparent areas are printed on white, since a document page is white, and the text and lines of a screenshot stay sharp because the image keeps its full resolution with high-quality compression. The page can take the size of the image, A4 or US Letter, with an optional margin, and a wide screenshot gets a landscape page.',
+      'When the queue holds several PNG files, Download as one PDF joins them into a single document in the order of the list, ready to attach to an email or to upload to a portal that accepts only one file. The files are processed on your device and never uploaded.',
+    ],
+    faq: [
+      {
+        q: 'What happens to the transparent background of my PNG?',
+        a: 'It becomes white, like the page of a printed document. Everything that is not transparent keeps its colors.',
+      },
+      {
+        q: 'Can I merge several screenshots into one PDF?',
+        a: 'Yes. Add them in the order you want, choose PDF, then use Download as one PDF once they are converted.',
+      },
+      {
+        q: 'Can I search the text of a screenshot in the PDF?',
+        a: 'No. The PDF holds the image, not its text; to select or search the words, you would need a separate OCR tool.',
+      },
+      {
+        q: 'Does converting PNG to PDF reduce quality?',
+        a: 'Very little. The image keeps its full resolution and is stored with high-quality compression, so text and lines stay sharp.',
+      },
+    ],
+    updated: '2026-12-05',
+  },
 };

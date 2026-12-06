@@ -44,7 +44,7 @@ German, Portuguese and Arabic.
 | On your device | Formats                                                                                  |
 | -------------- | ---------------------------------------------------------------------------------------- |
 | Read           | JPG, PNG, WebP, AVIF, GIF (first frame), BMP, TIFF (first page), ICO, SVG, JPEG XL, HEIC |
-| Write          | WebP, JPG, PNG, AVIF, GIF, ICO, BMP                                                      |
+| Write          | WebP, JPG, PNG, AVIF, GIF, ICO, BMP, PDF                                                 |
 
 Formats that need a server (camera RAW, PSD, PDF, JPEG XL output) are shown
 as coming soon. The conversion API that handles them is in this repository (`apps/api`) and is

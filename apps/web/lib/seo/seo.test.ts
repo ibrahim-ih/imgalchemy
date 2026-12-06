@@ -37,7 +37,7 @@ const heicToJpg = () => {
 
 describe('pairs', () => {
   it('parses the priority pairs, slug aliases included', () => {
-    expect(PAIRS).toHaveLength(34);
+    expect(PAIRS).toHaveLength(36);
     expect(findPair('nef-to-jpg')).toMatchObject({
       from: 'raw',
       to: 'jpg',
@@ -47,7 +47,8 @@ describe('pairs', () => {
     expect(findPair('jfif-to-jpg')).toMatchObject({ from: 'jpg', fromLabel: 'JFIF' });
     expect(findPair('webp-to-png')).toMatchObject({ fromLabel: 'WebP', toLabel: 'PNG' });
     expect(findPair('jxl-to-jpg')).toMatchObject({ fromLabel: 'JPEG XL' });
-    expect(findPair('jpg-to-pdf')).toBeNull();
+    expect(findPair('jpg-to-pdf')).toMatchObject({ from: 'jpg', to: 'pdf', where: 'device' });
+    expect(findPair('png-to-pdf')?.where).toBe('device');
     expect(findPair('nope')).toBeNull();
   });
 
@@ -301,7 +302,7 @@ describe('hreflang and sitemap', () => {
     expect(paths).toContain('/heic-to-jpg');
     expect(paths).toContain('/convert/webp');
     expect(paths).toContain('/formats/heic');
-    expect(paths).not.toContain('/jpg-to-pdf');
+    expect(paths).toContain('/jpg-to-pdf');
     // v1: pages of conversions that need our server stay out of the sitemap.
     expect(paths).not.toContain('/raw-to-jpg');
     expect(paths).not.toContain('/convert/jxl');

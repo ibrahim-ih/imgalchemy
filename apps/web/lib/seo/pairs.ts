@@ -4,8 +4,7 @@ import { LOCAL_DECODABLE, LOCAL_ENCODABLE } from '../engine/capabilities.ts';
 import { CLOUD_ENABLED } from '../flags.ts';
 
 /**
- * Priority pair pages (spec §12.1), in the spec's order. `jpg-to-pdf` waits for the image → PDF
- * tool (Phase 2): a page promising a conversion we can't do yet would mislead.
+ * Priority pair pages (spec §12.1), in the spec's order, then the image → PDF pairs (Phase 2).
  */
 export const PAIR_SLUGS = [
   'heic-to-jpg',
@@ -35,6 +34,8 @@ export const PAIR_SLUGS = [
   'pdf-to-jpg',
   'jxl-to-jpg',
   'jpg-to-jxl',
+  'jpg-to-pdf',
+  'png-to-pdf',
   'svg-to-jpg',
   'gif-to-png',
   'ico-to-png',

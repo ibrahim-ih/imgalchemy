@@ -1092,4 +1092,66 @@ export const pairs: SeoContent['pairs'] = {
     ],
     updated: '2026-12-05',
   },
+  'jpg-to-pdf': {
+    title: 'JPG in PDF umwandeln — kostenlos, ohne Upload',
+    description:
+      'JPG-Fotos im Browser in PDF umwandeln, eine Datei pro Foto oder alles in einem Dokument. A4, US Letter oder Bildgröße. Kostenlos, ohne Upload.',
+    answer:
+      'Um JPG in PDF umzuwandeln, zieh deine Fotos mit ausgewähltem PDF auf ImgAlchemy und lade jedes PDF einzeln oder alle als ein Dokument herunter. Das ist kostenlos, und die Dateien verlassen nie dein Gerät.',
+    explainer: [
+      'PDF ist das Format, das Formulare, Behörden und Online-Portale verlangen: ein gescannter Ausweis, ein Beleg für die Reisekostenabrechnung, unterschriebene Seiten für einen Antrag oder mehrere Fotos, die als ein einziger Anhang verschickt werden sollen. Ein JPG ist schon ein Bild, aber ein PDF legt die Seitengröße fest, druckt überall gleich und öffnet sich in jedem PDF-Reader, vom Handy bis zum Drucker.',
+      'ImgAlchemy legt jedes Foto auf eine Seite und speichert es als hochwertiges JPEG im PDF, sodass das Dokument ungefähr so groß bleibt wie das Original. Die Seite wählst du in den Einstellungen: die Größe des Bilds selbst, A4 oder US Letter, mit einem Rand von bis zu 50 mm. Bei A4 und US Letter bekommt ein Querformat-Foto eine Seite im Querformat, und jedes Bild wird zentriert, ohne vergrößert zu werden.',
+      'Ab zwei Fotos bietet die Liste „Als ein PDF herunterladen“ an: Die Seiten folgen der Reihenfolge der Liste, füge die Dateien also in der gewünschten Reihenfolge hinzu. Alles passiert in deinem Browser, was bei Ausweisen und Rechnungen zählt, und das PDF enthält weder Autor noch Datum noch Kameradaten.',
+    ],
+    faq: [
+      {
+        q: 'Wie fasse ich mehrere JPGs in einem PDF zusammen?',
+        a: 'Zieh alle Fotos auf einmal mit ausgewähltem PDF hinein und klick dann auf „Als ein PDF herunterladen“. Die Seiten folgen der Reihenfolge der Liste.',
+      },
+      {
+        q: 'Kann ich A4- oder US-Letter-Seiten wählen?',
+        a: 'Ja. Wähl in den Einstellungen A4 oder US Letter statt der Bildgröße und füg einen Rand hinzu, wenn das Dokument gedruckt wird.',
+      },
+      {
+        q: 'Wird das PDF größer als mein JPG?',
+        a: 'Meist etwa gleich groß, weil jedes Foto darin als hochwertiges JPEG gespeichert wird. Aus einem stark komprimierten JPG kann ein etwas größeres PDF werden.',
+      },
+      {
+        q: 'Kann ich Ausweisdokumente hier sicher in PDF umwandeln?',
+        a: 'Ja. Die Umwandlung läuft in deinem Browser und nichts wird hochgeladen, Scans von Pässen, Gehaltsabrechnungen oder Rechnungen bleiben also auf deinem Gerät.',
+      },
+    ],
+    updated: '2026-12-05',
+  },
+  'png-to-pdf': {
+    title: 'PNG in PDF umwandeln — kostenlos & privat',
+    description:
+      'PNG-Screenshots und Grafiken im Browser in PDF umwandeln, einzeln oder zu einem zusammengefasst. Transparenz wird weiß. Kostenlos.',
+    answer:
+      'Um PNG in PDF umzuwandeln, zieh die PNG-Dateien auf ImgAlchemy, wähl PDF und lade die Dokumente einzeln oder als ein PDF herunter. Das ist kostenlos und läuft komplett in deinem Browser.',
+    explainer: [
+      'PNG ist das übliche Format von Screenshots, Diagrammen, Seiten aus Scan-Apps und Grafiken aus Designprogrammen. Sie in PDF umzuwandeln lohnt sich, wenn du ein Dokument statt eines Bilds verschicken musst: eine Quittung, eine Folie aus einem Meeting, ein Diagramm für einen Bericht oder mehrere Screenshots, die in einer festen Reihenfolge gelesen werden sollen.',
+      'Im PDF bekommt jedes PNG eine eigene Seite. Transparente Bereiche werden weiß gedruckt, weil eine Dokumentseite weiß ist, und Text und Linien eines Screenshots bleiben scharf, denn das Bild behält seine volle Auflösung bei hochwertiger Kompression. Die Seite kann die Größe des Bilds haben, A4 oder US Letter, mit optionalem Rand, und ein sehr breiter Screenshot bekommt eine Seite im Querformat.',
+      'Liegen mehrere PNG-Dateien in der Liste, fügt „Als ein PDF herunterladen“ sie in der Reihenfolge der Liste zu einem einzigen Dokument zusammen, bereit für den E-Mail-Anhang oder ein Portal, das nur eine Datei annimmt. Die Dateien werden auf deinem Gerät verarbeitet und nie hochgeladen.',
+    ],
+    faq: [
+      {
+        q: 'Was passiert mit dem transparenten Hintergrund meines PNG?',
+        a: 'Er wird weiß, wie die Seite eines gedruckten Dokuments. Alles, was nicht transparent ist, behält seine Farben.',
+      },
+      {
+        q: 'Kann ich mehrere Screenshots zu einem PDF zusammenfassen?',
+        a: 'Ja. Füg sie in der gewünschten Reihenfolge hinzu, wähl PDF und nutz nach der Umwandlung „Als ein PDF herunterladen“.',
+      },
+      {
+        q: 'Kann ich den Text eines Screenshots im PDF durchsuchen?',
+        a: 'Nein. Das PDF enthält das Bild, nicht seinen Text; um Wörter zu markieren oder zu suchen, brauchst du ein separates OCR-Programm.',
+      },
+      {
+        q: 'Verliert ein PNG bei der Umwandlung in PDF an Qualität?',
+        a: 'Kaum. Das Bild behält seine volle Auflösung und wird hochwertig komprimiert, Text und Linien bleiben also scharf.',
+      },
+    ],
+    updated: '2026-12-05',
+  },
 };

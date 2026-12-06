@@ -128,14 +128,20 @@ test('every pair page answers, with valid structured data', async ({ request }) 
 test('every language has its pages, and unknown pairs are 404', async ({ request }) => {
   for (const url of [
     '/foo-to-bar',
-    '/jpg-to-pdf',
+    '/pdf-to-png',
     '/de/foo-to-bar',
     '/convert/heic',
     '/formats/nope',
   ]) {
     expect((await request.get(url)).status(), url).toBe(404);
   }
-  for (const url of ['/convert/webp', '/convert/jxl', '/formats/heic', '/formats/raw']) {
+  for (const url of [
+    '/convert/webp',
+    '/convert/jxl',
+    '/formats/heic',
+    '/formats/raw',
+    '/jpg-to-pdf',
+  ]) {
     expect((await request.get(url)).status(), url).toBe(200);
   }
   for (const locale of ['fr', 'es', 'de', 'pt', 'ar']) {

@@ -115,6 +115,7 @@ const MIME: Partial<Record<FormatId, string>> = {
   bmp: 'image/bmp',
   ico: 'image/x-icon',
   gif: 'image/gif',
+  pdf: 'application/pdf',
 };
 
 export function mimeOf(format: FormatId): string {
@@ -137,6 +138,9 @@ async function nativeEncode(
   );
   return blob.type === type ? blob.arrayBuffer() : null;
 }
+
+/** JPEG quality inside PDFs: documents are read and printed, so detail matters more than size. */
+const PDF_JPEG_QUALITY = 92;
 
 const num = (value: unknown, fallback: number) =>
   typeof value === 'number' && Number.isFinite(value) ? value : fallback;
@@ -214,6 +218,22 @@ export async function encode(
       return encodeBmp(img).buffer;
     case 'ico':
       return encodeIco(img, options);
+    case 'pdf': {
+      // A PDF page holds the image as a JPEG, so transparency goes on a white page.
+      flattenAlpha(img, options.background);
+      const jpeg =
+        (await nativeEncode(img, 'image/jpeg', PDF_JPEG_QUALITY)) ??
+        (await (
+          await import('@jsquash/jpeg/encode')
+        ).default(img as ImageData, {
+          quality: PDF_JPEG_QUALITY,
+        }));
+      const { buildPdf } = await import('./pdf.ts');
+      const size =
+        options.pageSize === 'a4' || options.pageSize === 'letter' ? options.pageSize : 'fit';
+      return buildPdf(new Uint8Array(jpeg), img.width, img.height, size, num(options.margin, 0))
+        .buffer as ArrayBuffer;
+    }
     default:
       throw new EngineError('UNSUPPORTED_PAIR', `No local encoder for ${to}.`);
   }

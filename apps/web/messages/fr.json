@@ -79,7 +79,10 @@
     "manyFiles": "Cela fait beaucoup de fichiers ({count}). La conversion prendra un moment, et vous pouvez continuer à utiliser la page.",
     "downloadAll": "Tout télécharger (ZIP)",
     "zipping": "Préparation du ZIP…",
-    "zipError": "Le ZIP n'a pas pu être créé. Réessayez."
+    "zipError": "Le ZIP n'a pas pu être créé. Réessayez.",
+    "downloadOnePdf": "Télécharger en un seul PDF",
+    "merging": "Préparation du PDF…",
+    "mergeError": "Le PDF n'a pas pu être créé. Réessayez."
   },
   "card": {
     "remove": "Retirer {name}",
@@ -170,7 +173,14 @@
     "lossless": "Sans perte",
     "effort": "Effort",
     "icoSizes": "Tailles",
-    "colors": "Couleurs"
+    "colors": "Couleurs",
+    "pageSize": "Format de page",
+    "marginMm": "Marge (mm)",
+    "pageSizes": {
+      "fit": "Taille de l’image",
+      "a4": "A4",
+      "letter": "Lettre US"
+    }
   },
   "cloud": {
     "notice": "{count, plural, one {# fichier nécessite notre serveur sécurisé.} other {# fichiers nécessitent notre serveur sécurisé.}} Ils sont supprimés sous 1 heure.",

@@ -79,7 +79,10 @@
     "manyFiles": "That's a lot of files ({count}). Conversion will take a while, and you can keep using the page.",
     "downloadAll": "Download all (ZIP)",
     "zipping": "Preparing the ZIP…",
-    "zipError": "The ZIP couldn't be created. Try again."
+    "zipError": "The ZIP couldn't be created. Try again.",
+    "downloadOnePdf": "Download as one PDF",
+    "merging": "Preparing the PDF…",
+    "mergeError": "The PDF couldn't be created. Try again."
   },
   "card": {
     "remove": "Remove {name}",
@@ -170,7 +173,14 @@
     "lossless": "Lossless",
     "effort": "Effort",
     "icoSizes": "Sizes",
-    "colors": "Colors"
+    "colors": "Colors",
+    "pageSize": "Page size",
+    "marginMm": "Margin (mm)",
+    "pageSizes": {
+      "fit": "Image size",
+      "a4": "A4",
+      "letter": "US Letter"
+    }
   },
   "cloud": {
     "notice": "{count, plural, one {# file needs our secure server.} other {# files need our secure server.}} They're deleted within 1 hour.",
