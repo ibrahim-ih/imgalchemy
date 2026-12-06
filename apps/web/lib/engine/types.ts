@@ -23,6 +23,8 @@ export interface ConvertResult {
   pages?: number;
   /** Frames in an animated input (GIF): only the first is converted. */
   frames?: number;
+  /** A target file size was asked for and even the lowest quality is above it. */
+  targetMissed?: boolean;
 }
 
 /** Error codes shared with the API (section 9), so the UI translates both the same way. */

@@ -1,10 +1,7 @@
 import type { ConvertOptions, FormatId } from '@imgalchemy/formats';
 
-import { BROWSER_ONLY_INPUTS } from './capabilities.ts';
 import { WorkerPool } from './pool.ts';
-import { type ConvertResult, EngineError, type LocalEngine } from './types.ts';
-
-export { probeBrowserDecoders } from './probe.ts';
+import type { ConvertResult, LocalEngine } from './types.ts';
 
 let pool: WorkerPool | null = null;
 
@@ -45,15 +42,10 @@ export async function convertLocally(
   const bitmap =
     from === 'svg'
       ? await rasterizeSvg(file)
-      : // HEIC & co.: only the page's own decoder can read them (it applies the EXIF rotation).
-        // A file it refuses (another HEVC profile…) goes to the cloud path, not "damaged".
-        BROWSER_ONLY_INPUTS.has(from)
-        ? await createImageBitmap(file).catch(() => {
-            throw new EngineError(
-              'NEEDS_SERVER',
-              `This browser could not decode this ${from} file.`,
-            );
-          })
+      : // HEIC: Safari decodes it on the page (fast, rotation applied); everywhere else the
+        // worker decodes the bytes with libheif (lib/engine/local/heic.ts).
+        from === 'heic'
+        ? await createImageBitmap(file).catch(() => undefined)
         : undefined;
   const input = bitmap ? new ArrayBuffer(0) : await file.arrayBuffer();
   return getPool().run({ input, from, to, engine, options, bitmap }, signal);

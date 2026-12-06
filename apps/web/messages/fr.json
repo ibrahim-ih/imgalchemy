@@ -12,7 +12,9 @@
       "label": "Principal",
       "tools": "Outils",
       "converter": "Convertisseur d'images",
-      "formats": "Formats"
+      "formats": "Formats",
+      "compress": "Compresser des images",
+      "resize": "Redimensionner des images"
     }
   },
   "language": {
@@ -34,7 +36,8 @@
     "terms": "Conditions d’utilisation",
     "legal": "Mentions légales",
     "legalNav": "Informations légales",
-    "cookies": "Gestion des cookies"
+    "cookies": "Gestion des cookies",
+    "contact": "Contact"
   },
   "home": {
     "hero": {
@@ -78,7 +81,10 @@
     "manyFiles": "Cela fait beaucoup de fichiers ({count}). La conversion prendra un moment, et vous pouvez continuer à utiliser la page.",
     "downloadAll": "Tout télécharger (ZIP)",
     "zipping": "Préparation du ZIP…",
-    "zipError": "Le ZIP n'a pas pu être créé. Réessayez."
+    "zipError": "Le ZIP n'a pas pu être créé. Réessayez.",
+    "downloadOnePdf": "Télécharger en un seul PDF",
+    "merging": "Préparation du PDF…",
+    "mergeError": "Le PDF n'a pas pu être créé. Réessayez."
   },
   "card": {
     "remove": "Retirer {name}",
@@ -139,9 +145,9 @@
       "offline": "Vous êtes hors ligne — nouvel essai dès votre retour.",
       "expired": "Le fichier converti a déjà été supprimé de notre serveur. Convertissez-le à nouveau.",
       "timeout": "La conversion a pris trop de temps. Essayez avec un fichier plus petit.",
-      "soon": "La conversion de {from} en {to} arrive bientôt.",
-      "heicSoon": "Le HEIC se convertit sur votre appareil dans Safari. Les autres navigateurs arrivent bientôt."
-    }
+      "soon": "La conversion de {from} en {to} arrive bientôt."
+    },
+    "targetMissed": "Toujours au-dessus de la taille visée, même à la qualité minimale : choisissez une taille plus grande ou réduisez les dimensions de l’image."
   },
   "settings": {
     "title": "Réglages {format}",
@@ -170,7 +176,14 @@
     "lossless": "Sans perte",
     "effort": "Effort",
     "icoSizes": "Tailles",
-    "colors": "Couleurs"
+    "colors": "Couleurs",
+    "pageSize": "Format de page",
+    "marginMm": "Marge (mm)",
+    "pageSizes": {
+      "fit": "Taille de l’image",
+      "a4": "A4",
+      "letter": "Lettre US"
+    }
   },
   "cloud": {
     "notice": "{count, plural, one {# fichier nécessite notre serveur sécurisé.} other {# fichiers nécessitent notre serveur sécurisé.}} Ils sont supprimés sous 1 heure.",
@@ -183,7 +196,6 @@
     "h1": "Convertir {from} en {to}",
     "whereDevice": "Vos fichiers ne quittent jamais votre appareil",
     "whereCloud": "Envoi sécurisé, suppression sous 1 heure",
-    "whereSafari": "Sur votre appareil dans Safari ; les autres navigateurs utilisent notre serveur sécurisé, qui supprime les fichiers sous 1 heure",
     "howTo": "Comment convertir {from} en {to}",
     "step1": "Déposez vos fichiers {from} sur le convertisseur ci-dessus, ou choisissez-les sur votre appareil.",
     "step2Device": "{to} est déjà sélectionné. Ajustez la qualité ou d’autres options dans Réglages si vous le souhaitez.",
@@ -217,10 +229,10 @@
     "convertFrom": "Convertir le {format} vers un autre format",
     "convertTo": "Convertir d’autres formats en {format}",
     "guideLink": "À propos du {format}",
-    "whereSafariLocal": "Sur votre appareil dans Safari ; les autres navigateurs arrivent bientôt",
     "soonTitle": "Bientôt disponible",
     "soonText": "Convertir du {from} en {to} demande notre serveur sécurisé, qui n’est pas encore ouvert. En attendant, ces conversions fonctionnent directement dans votre navigateur :",
-    "hubSoonText": "Convertir en {to} demande notre serveur sécurisé, qui n’est pas encore ouvert. En attendant, ces formats sont créés directement dans votre navigateur :"
+    "hubSoonText": "Convertir en {to} demande notre serveur sécurisé, qui n’est pas encore ouvert. En attendant, ces formats sont créés directement dans votre navigateur :",
+    "howItWorks": "Comment ça marche"
   },
   "legal": {
     "pending": "à compléter",
@@ -241,11 +253,68 @@
       "intro": "Ces mentions sont exigées par la loi française."
     }
   },
+  "contact": {
+    "title": "Contact",
+    "description": "Signalez un bug, proposez un format ou écrivez à ImgAlchemy. Un projet gratuit et open source : chaque message est lu.",
+    "heading": "Contacter ImgAlchemy",
+    "intro": "ImgAlchemy est un projet gratuit et open source mené par un seul développeur, sans entreprise ni service client derrière. Chaque message est lu, et le moyen le plus rapide de faire corriger un bug est un ticket GitHub.",
+    "githubNote": "Les tickets demandent un compte GitHub gratuit. L’e-mail fonctionne sans.",
+    "bug": {
+      "title": "Signaler un bug",
+      "text": "Un fichier qui ne se convertit pas, un résultat faux, une page qui casse : indiquez votre navigateur et les formats utilisés.",
+      "action": "Ouvrir un rapport de bug"
+    },
+    "feature": {
+      "title": "Proposer un format ou une fonctionnalité",
+      "text": "Il manque un format, une option ou une langue ? Dites-nous à quoi cela vous servirait.",
+      "action": "Proposer une idée"
+    },
+    "email": {
+      "title": "Nous écrire",
+      "text": "Questions, demandes liées à vos données, presse ou autre :"
+    },
+    "security": {
+      "title": "Signaler une faille de sécurité",
+      "text": "N’ouvrez pas de ticket public : signalez-la en privé sur GitHub, comme l’explique notre politique de sécurité.",
+      "action": "Signaler en privé"
+    },
+    "privacy": "ImgAlchemy convertit vos fichiers dans votre navigateur : nous ne les voyons jamais. N’envoyez pas d’images privées ; si un fichier est nécessaire pour reproduire un bug, partagez-en un sans contenu personnel."
+  },
   "consent": {
     "message": "ImgAlchemy utilise les cookies de Google Analytics, seulement si vous acceptez, pour savoir quelles pages et quels formats sont utiles. Vos images et noms de fichiers ne sont jamais envoyés.",
     "accept": "Accepter",
     "refuse": "Refuser",
     "more": "Politique de confidentialité",
     "label": "Consentement aux cookies"
+  },
+  "tools": {
+    "resize": {
+      "title": "Redimensionner",
+      "presets": "Préréglages",
+      "preset": {
+        "instagramPost": "Post Instagram",
+        "instagramStory": "Story Instagram",
+        "fullHd": "Full HD",
+        "uhd": "4K",
+        "product": "Photo produit"
+      },
+      "width": "Largeur (px)",
+      "height": "Hauteur (px)",
+      "auto": "Auto",
+      "fit": "Ajustement",
+      "fits": {
+        "inside": "Tenir dans le cadre",
+        "cover": "Recadrer pour remplir",
+        "fill": "Étirer"
+      },
+      "noEnlarge": "Ne pas agrandir les images plus petites",
+      "hint": "Laissez la largeur ou la hauteur vide pour garder les proportions. Choisissez le format de sortie plus bas."
+    },
+    "compress": {
+      "title": "Taille visée par image",
+      "custom": "Autre (Ko)",
+      "hint": "Chaque image reçoit la meilleure qualité qui tient dans cette taille. Fonctionne avec JPG, WebP et AVIF.",
+      "notLossy": "Ce format n’a pas de qualité à baisser : choisissez JPG, WebP ou AVIF plus bas pour viser une taille."
+    }
   }
 }

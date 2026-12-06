@@ -1,6 +1,6 @@
 {
   "name": "@imgalchemy/web",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -26,6 +26,7 @@
     "client-zip": "2.5.1",
     "comlink": "4.4.2",
     "gifenc": "1.0.3",
+    "libheif-js": "1.23.5",
     "lucide-react": "1.84.0",
     "next": "16.4.6",
     "next-intl": "4.16.2",

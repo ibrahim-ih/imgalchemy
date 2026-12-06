@@ -18,6 +18,7 @@ export type AnalyticsEvent =
   | { name: 'convert_error'; props: { code: string } }
   | { name: 'image_download'; props: { format: string } }
   | { name: 'zip_download'; props: { count: number } }
+  | { name: 'pdf_merge_download'; props: { count: number } }
   | { name: 'cloud_notice'; props: { action: 'continue' | 'skip' } }
   | { name: 'pair_page_view'; props: { pair: string } };
 

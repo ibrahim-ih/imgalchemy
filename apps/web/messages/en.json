@@ -12,7 +12,9 @@
       "label": "Main",
       "tools": "Tools",
       "converter": "Image converter",
-      "formats": "Formats"
+      "formats": "Formats",
+      "compress": "Compress images",
+      "resize": "Resize images"
     }
   },
   "language": {
@@ -34,7 +36,8 @@
     "terms": "Terms",
     "legal": "Legal notice",
     "legalNav": "Legal",
-    "cookies": "Cookie settings"
+    "cookies": "Cookie settings",
+    "contact": "Contact"
   },
   "home": {
     "hero": {
@@ -78,7 +81,10 @@
     "manyFiles": "That's a lot of files ({count}). Conversion will take a while, and you can keep using the page.",
     "downloadAll": "Download all (ZIP)",
     "zipping": "Preparing the ZIP…",
-    "zipError": "The ZIP couldn't be created. Try again."
+    "zipError": "The ZIP couldn't be created. Try again.",
+    "downloadOnePdf": "Download as one PDF",
+    "merging": "Preparing the PDF…",
+    "mergeError": "The PDF couldn't be created. Try again."
   },
   "card": {
     "remove": "Remove {name}",
@@ -139,9 +145,9 @@
       "offline": "You're offline — will retry when you're back.",
       "expired": "The converted file was already deleted from our server. Convert it again.",
       "timeout": "The conversion took too long. Try a smaller file.",
-      "soon": "Converting {from} to {to} is coming soon.",
-      "heicSoon": "HEIC converts on your device in Safari. Other browsers are coming soon."
-    }
+      "soon": "Converting {from} to {to} is coming soon."
+    },
+    "targetMissed": "Still above the target size at the lowest quality: choose a larger size or make the image smaller."
   },
   "settings": {
     "title": "{format} settings",
@@ -170,7 +176,14 @@
     "lossless": "Lossless",
     "effort": "Effort",
     "icoSizes": "Sizes",
-    "colors": "Colors"
+    "colors": "Colors",
+    "pageSize": "Page size",
+    "marginMm": "Margin (mm)",
+    "pageSizes": {
+      "fit": "Image size",
+      "a4": "A4",
+      "letter": "US Letter"
+    }
   },
   "cloud": {
     "notice": "{count, plural, one {# file needs our secure server.} other {# files need our secure server.}} They're deleted within 1 hour.",
@@ -183,7 +196,6 @@
     "h1": "Convert {from} to {to}",
     "whereDevice": "Your files never leave your device",
     "whereCloud": "Uploaded securely, deleted within 1 hour",
-    "whereSafari": "On your device in Safari; other browsers use our secure server, which deletes files within 1 hour",
     "howTo": "How to convert {from} to {to}",
     "step1": "Drop your {from} files on the converter above, or choose them from your device.",
     "step2Device": "{to} is already selected. Adjust the quality or other options in Settings if you like.",
@@ -217,10 +229,10 @@
     "convertFrom": "Convert {format} to another format",
     "convertTo": "Convert other formats to {format}",
     "guideLink": "About {format}",
-    "whereSafariLocal": "On your device in Safari; other browsers coming soon",
     "soonTitle": "Coming soon",
     "soonText": "Converting {from} to {to} needs our secure server, which isn’t open yet. In the meantime, these conversions work right in your browser:",
-    "hubSoonText": "Converting to {to} needs our secure server, which isn’t open yet. In the meantime, these formats are written right in your browser:"
+    "hubSoonText": "Converting to {to} needs our secure server, which isn’t open yet. In the meantime, these formats are written right in your browser:",
+    "howItWorks": "How it works"
   },
   "legal": {
     "pending": "to be completed",
@@ -241,11 +253,68 @@
       "intro": "French law requires this notice. It is written in French, the language of the law it follows."
     }
   },
+  "contact": {
+    "title": "Contact",
+    "description": "Report a bug, suggest a format or write to ImgAlchemy. A free, open-source project: every message is read.",
+    "heading": "Contact ImgAlchemy",
+    "intro": "ImgAlchemy is a free, open-source project run by one developer, with no company or support team behind it. Every message is read, and the quickest way to get a bug fixed is a GitHub issue.",
+    "githubNote": "Issues need a free GitHub account. Email works without one.",
+    "bug": {
+      "title": "Report a bug",
+      "text": "A file that won’t convert, a wrong result, a page that breaks: say which browser and which formats you used.",
+      "action": "Open a bug report"
+    },
+    "feature": {
+      "title": "Suggest a format or a feature",
+      "text": "Missing a format, an option or a language? Tell us what you would use it for.",
+      "action": "Suggest an idea"
+    },
+    "email": {
+      "title": "Write to us",
+      "text": "Questions, privacy requests, press or anything else:"
+    },
+    "security": {
+      "title": "Report a security issue",
+      "text": "Please don’t open a public issue: report it privately on GitHub, as our security policy explains.",
+      "action": "Report it privately"
+    },
+    "privacy": "ImgAlchemy converts your files in your browser, so we never see them. Don’t send us private images: if a file is needed to reproduce a bug, share one without personal content."
+  },
   "consent": {
     "message": "ImgAlchemy uses Google Analytics cookies, only if you accept, to see which pages and formats help. Your images and file names are never sent.",
     "accept": "Accept",
     "refuse": "Refuse",
     "more": "Privacy policy",
     "label": "Cookie consent"
+  },
+  "tools": {
+    "resize": {
+      "title": "Resize",
+      "presets": "Presets",
+      "preset": {
+        "instagramPost": "Instagram post",
+        "instagramStory": "Instagram story",
+        "fullHd": "Full HD",
+        "uhd": "4K",
+        "product": "Product photo"
+      },
+      "width": "Width (px)",
+      "height": "Height (px)",
+      "auto": "Auto",
+      "fit": "Fit",
+      "fits": {
+        "inside": "Fit inside",
+        "cover": "Crop to fill",
+        "fill": "Stretch"
+      },
+      "noEnlarge": "Don't enlarge smaller images",
+      "hint": "Leave the width or the height empty to keep the proportions. Pick the output format below."
+    },
+    "compress": {
+      "title": "Target size per image",
+      "custom": "Other (KB)",
+      "hint": "Each image gets the best quality that fits. Works with JPG, WebP and AVIF.",
+      "notLossy": "This format has no quality to lower: choose JPG, WebP or AVIF below to aim for a size."
+    }
   }
 }

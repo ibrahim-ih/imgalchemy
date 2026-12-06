@@ -37,7 +37,7 @@ const heicToJpg = () => {
 
 describe('pairs', () => {
   it('parses the priority pairs, slug aliases included', () => {
-    expect(PAIRS).toHaveLength(27);
+    expect(PAIRS).toHaveLength(36);
     expect(findPair('nef-to-jpg')).toMatchObject({
       from: 'raw',
       to: 'jpg',
@@ -47,13 +47,14 @@ describe('pairs', () => {
     expect(findPair('jfif-to-jpg')).toMatchObject({ from: 'jpg', fromLabel: 'JFIF' });
     expect(findPair('webp-to-png')).toMatchObject({ fromLabel: 'WebP', toLabel: 'PNG' });
     expect(findPair('jxl-to-jpg')).toMatchObject({ fromLabel: 'JPEG XL' });
-    expect(findPair('jpg-to-pdf')).toBeNull();
+    expect(findPair('jpg-to-pdf')).toMatchObject({ from: 'jpg', to: 'pdf', where: 'device' });
+    expect(findPair('png-to-pdf')?.where).toBe('device');
     expect(findPair('nope')).toBeNull();
   });
 
   it('knows where each pair is converted (badge and HowTo step)', () => {
     expect(whereFor('png', 'webp')).toBe('device');
-    expect(whereFor('heic', 'jpg')).toBe('safari');
+    expect(whereFor('heic', 'jpg')).toBe('device');
     expect(whereFor('raw', 'jpg')).toBe('cloud');
     expect(whereFor('psd', 'png')).toBe('cloud');
     expect(whereFor('jpg', 'jxl')).toBe('cloud');
@@ -86,12 +87,15 @@ const NO_UPLOAD: Record<(typeof LOCALE_CODES)[number], RegExp> = {
 /** Spec §12.1 and §13.3 rules for every page written, in every language. */
 describe.each(LOCALE_CODES)('content in %s', (locale) => {
   it('respects the page template limits', async () => {
-    const { pairs, formats, hubs } = await seoContent(locale);
+    const { pairs, formats, hubs, tools } = await seoContent(locale);
     // Every violation at once, so a writer fixes them in one pass.
     const problems: string[] = [];
     const check = (ok: boolean, message: string) => ok || problems.push(message);
-    for (const [slug, page] of Object.entries(pairs)) {
-      check((PAIR_SLUGS as readonly string[]).includes(slug), `${slug}: not a priority pair`);
+    for (const [slug, page] of [...Object.entries(pairs), ...Object.entries(tools)]) {
+      check(
+        (PAIR_SLUGS as readonly string[]).includes(slug) || slug in tools,
+        `${slug}: not a priority pair`,
+      );
       check(
         fullTitle(page.title).length <= 60,
         `${slug}: title ${fullTitle(page.title).length} > 60`,
@@ -119,10 +123,10 @@ describe.each(LOCALE_CODES)('content in %s', (locale) => {
   });
 
   it('never repeats a paragraph or a question across pages', async () => {
-    const { pairs, formats } = await seoContent(locale);
+    const { pairs, formats, tools } = await seoContent(locale);
     const seen = new Map<string, string>();
     const texts = [
-      ...Object.entries(pairs).flatMap(([slug, p]) => [
+      ...[...Object.entries(pairs), ...Object.entries(tools)].flatMap(([slug, p]) => [
         ...[p.answer, ...p.explainer].map((t) => [slug, t] as const),
         ...p.faq.flatMap(({ q, a }) => [[slug, q] as const, [slug, a] as const]),
       ]),
@@ -169,7 +173,7 @@ const SERVER_WORD: Record<(typeof LOCALE_CODES)[number], RegExp> = {
 describe.each(LOCALE_CODES)('v1 without the cloud, in %s', (locale) => {
   it('keeps the HEIC pages and the live hubs free of any server promise', () => {
     const v1 = forMode(rawSeoContent(locale), false);
-    for (const pair of PAIRS.filter((p) => p.where === 'safari')) {
+    for (const pair of PAIRS.filter((p) => p.from === 'heic')) {
       const page = v1.pairs[pair.slug];
       const text = [
         page?.description,
@@ -198,6 +202,19 @@ describe('v1 page set', () => {
     const slugs = LIVE_PAIRS.map((p) => p.slug);
     expect(slugs).toContain('heic-to-jpg');
     expect(slugs).toContain('jxl-to-jpg');
+    // Added for search demand: all of them convert on the device, so they are indexable in v1.
+    for (const slug of [
+      'svg-to-jpg',
+      'gif-to-png',
+      'ico-to-png',
+      'webp-to-avif',
+      'tiff-to-png',
+      'bmp-to-png',
+      'jpg-to-ico',
+    ]) {
+      expect(slugs).toContain(slug);
+      expect(findPair(slug)?.where).toBe('device');
+    }
     for (const slug of ['raw-to-jpg', 'nef-to-jpg', 'psd-to-png', 'pdf-to-jpg', 'jpg-to-jxl']) {
       expect(slugs).not.toContain(slug);
     }
@@ -288,7 +305,9 @@ describe('hreflang and sitemap', () => {
     expect(paths).toContain('/heic-to-jpg');
     expect(paths).toContain('/convert/webp');
     expect(paths).toContain('/formats/heic');
-    expect(paths).not.toContain('/jpg-to-pdf');
+    expect(paths).toContain('/compress');
+    expect(paths).toContain('/resize');
+    expect(paths).toContain('/jpg-to-pdf');
     // v1: pages of conversions that need our server stay out of the sitemap.
     expect(paths).not.toContain('/raw-to-jpg');
     expect(paths).not.toContain('/convert/jxl');

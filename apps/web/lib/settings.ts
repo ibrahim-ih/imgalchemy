@@ -92,7 +92,7 @@ export function isDefault(format: FormatId, values: FormatSettings | undefined):
 
 /** One piece of the collapsed summary line ("Quality 82 · No metadata · White background"). */
 export type SummaryPart =
-  | { kind: 'value'; labelKey: string; value: string }
+  | { kind: 'value'; labelKey: string; value: string; valueKey?: string }
   | { kind: 'flag'; labelKey: string }
   | { kind: 'background'; color: string }
   | { kind: 'noMetadata' };
@@ -111,7 +111,13 @@ export function summaryParts(format: FormatId, values: FormatSettings | undefine
     } else if (def.type === 'color') {
       parts.push({ kind: 'background', color: String(value) });
     } else {
-      parts.push({ kind: 'value', labelKey: def.labelKey, value: choiceLabel(def, value) });
+      const valueKey = choiceKey(def, value);
+      parts.push({
+        kind: 'value',
+        labelKey: def.labelKey,
+        value: choiceLabel(def, value),
+        ...(valueKey ? { valueKey } : {}),
+      });
     }
   }
   parts.push({ kind: 'noMetadata' });
@@ -122,4 +128,9 @@ export function summaryParts(format: FormatId, values: FormatSettings | undefine
 export function choiceLabel(def: OptionDef, value: OptionValue): string {
   if (def.key === 'sizes') return `${String(value).split(',').join(', ')} px`;
   return String(value);
+}
+
+/** Choices that are words, not numbers, read from the messages: PDF page sizes. */
+export function choiceKey(def: OptionDef, value: OptionValue): string | undefined {
+  return def.key === 'pageSize' ? `options.pageSizes.${String(value)}` : undefined;
 }

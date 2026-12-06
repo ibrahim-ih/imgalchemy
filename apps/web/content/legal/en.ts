@@ -12,7 +12,7 @@ const en: LegalContent = {
         heading: 'Your images',
         body: [
           'Most conversions run entirely in your browser: the file is read and converted on your device and never sent to us. The converter shows, for each file, whether it stays on your device or needs our secure server.',
-          'Some formats cannot be converted in a browser (camera RAW, PSD, PDF, HEIC outside Safari, JPEG XL output…). For those, we ask before anything is sent. If you agree, the file travels over an encrypted connection to our server, is converted right away, and:',
+          'Some formats cannot be converted in a browser (camera RAW, PSD, PDF, JPEG XL output…). For those, we ask before anything is sent. If you agree, the file travels over an encrypted connection to our server, is converted right away, and:',
           {
             list: [
               'the original file is deleted as soon as the conversion ends;',
@@ -127,7 +127,7 @@ const en: LegalContent = {
       0: [
         'Every conversion runs entirely in your browser: the file is read and converted on your device and never sent to us. There is no upload, so there is nothing for us to store, look at or delete.',
         'Location, camera details and other metadata are removed from the converted file.',
-        'Some formats need more than a browser can do (camera RAW, PSD, PDF, HEIC outside Safari, JPEG XL output). They are announced as coming soon, and nothing is sent anywhere in the meantime.',
+        'Some formats need more than a browser can do (camera RAW, PSD, PDF, JPEG XL output). They are announced as coming soon, and nothing is sent anywhere in the meantime.',
       ],
       1: [
         'ImgAlchemy has no server that receives your files. Like any website, the pages are delivered by our host and its network, which process technical data such as your IP address only to serve the pages and protect them against attacks.',

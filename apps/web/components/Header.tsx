@@ -25,12 +25,12 @@ export async function Header() {
           <ToolsMenu />
           <Link
             href="/formats"
-            className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-zinc-700 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-accent dark:text-zinc-300 dark:hover:bg-zinc-800"
+            className="flex min-h-11 items-center rounded-lg px-2 text-sm font-medium text-zinc-700 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-accent sm:px-3 dark:text-zinc-300 dark:hover:bg-zinc-800"
           >
             {t('header.nav.formats')}
           </Link>
         </nav>
-        <LanguageSwitcher />
+        <LanguageSwitcher compact />
         <ThemeToggle />
       </div>
     </header>

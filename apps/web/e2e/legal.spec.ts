@@ -69,3 +69,32 @@ test('the legal notice is in French on every language version', async ({ page })
     '/fr/privacy',
   );
 });
+
+test('the contact page exists in every language and points to email and GitHub', async ({
+  page,
+  request,
+}) => {
+  for (const prefix of LOCALES) {
+    expect((await request.get(`${prefix}/contact`)).status(), `${prefix}/contact`).toBe(200);
+  }
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  expect(sitemap).toContain('<loc>http://localhost:3000/fr/contact</loc>');
+
+  await page.goto('/fr');
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Contact' }).click();
+  await expect(page).toHaveURL(/\/fr\/contact$/);
+  await expect(page).toHaveTitle('Contact | ImgAlchemy');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Contacter ImgAlchemy');
+  await expect(page.getByRole('link', { name: 'contact@imgalchemy.com' })).toHaveAttribute(
+    'href',
+    'mailto:contact@imgalchemy.com',
+  );
+  await expect(page.getByRole('link', { name: 'Ouvrir un rapport de bug' })).toHaveAttribute(
+    'href',
+    'https://github.com/ibrahim-ih/imgalchemy/issues/new?template=bug.yml',
+  );
+  await expect(page.getByRole('link', { name: 'Signaler en privé' })).toHaveAttribute(
+    'href',
+    'https://github.com/ibrahim-ih/imgalchemy/security/advisories/new',
+  );
+});

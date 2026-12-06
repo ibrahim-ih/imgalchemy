@@ -95,5 +95,6 @@ describe('helpers', () => {
 
   it('dates the ZIP', () => {
     expect(zipName(new Date(2026, 10, 30, 23, 59))).toBe('imgalchemy-2026-11-30.zip');
+    expect(zipName(new Date(2026, 0, 2), 'pdf')).toBe('imgalchemy-2026-01-02.pdf');
   });
 });
